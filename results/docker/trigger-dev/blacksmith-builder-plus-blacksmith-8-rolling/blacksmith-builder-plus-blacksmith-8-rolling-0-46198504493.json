@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "trigger-dev",
+  "lane": "blacksmith-builder-plus",
+  "provider": "blacksmith",
+  "level": "plus",
+  "runner": "blacksmith-8",
+  "runner_label": "blacksmith-8vcpu-ubuntu-2404",
+  "machine": "blacksmith 8c",
+  "phase": "rolling",
+  "step": 0,
+  "scope": "blacksmith-builder-plus-blacksmith-8-rolling",
+  "cache_scope": "blacksmith-builder-plus-blacksmith-8-rolling",
+  "cache_seeded": false,
+  "repo": "triggerdotdev/trigger.dev",
+  "sha": "31f05d25b8de024b40dca7aa713746bd23fe2ead",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46198504493",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 152.305,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 8,
+      "memory_mb": 31689,
+      "disk_gb": 245,
+      "disk_free_gb": 171
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-trigger-dev/docker-trigger-dev-blacksmith-builder-plus-blacksmith-8-rolling:31f05d25b8de024b40dca7aa713746bd23fe2ead",
+      "digest": "sha256:efa9b421be4932c5485ee1c150e50658debe259f326545227b849aad4e6f6f9f"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx106tkb",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx106tkb0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "369040bb2fee6060747775e31bc929aa2f0f3764",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T22:50:09Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46198504493/job/141145320967",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T22:49:46Z",
+  "job_completed_at": "2026-11-28T22:52:50Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 184.0,
+  "post_job_save_seconds": 3.407
+}
