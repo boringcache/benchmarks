@@ -1,0 +1,19 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "uv-base-docker"
+no-git = true
+metadata-hints = ["benchmark=uv-base", "upstream-job=docker-build-base"]
+mount-cache = true
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/Dockerfile",
+  "--platform", "linux/amd64",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "uv-base-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

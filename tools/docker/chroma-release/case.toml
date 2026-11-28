@@ -1,0 +1,13 @@
+repo = "chroma-core/chroma"
+branch = "main"
+start_sha = "4cf0f92971b67d500dda2b00a102bea153164b2a"
+setup = ["ghcr"]
+prepare = [
+  "ruby overlay/prepare-cache.rb",
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare chroma-release',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/arm64'
+
+[runs]
+blacksmith-builder = ["blacksmith-arm-16"]
+boringcache-docker-plus = ["github-arm"]

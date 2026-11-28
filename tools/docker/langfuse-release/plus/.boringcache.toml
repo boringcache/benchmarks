@@ -1,0 +1,20 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "langfuse-release-docker"
+no-git = true
+metadata-hints = ["benchmark=langfuse-release", "upstream-job=build-docker-image-release-web-arm64"]
+mount-cache = true
+tool-cache = ["turbo:langfuse-release-turbo","go:langfuse-release-go"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/web/Dockerfile",
+  "--platform", "linux/arm64",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "langfuse-release-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

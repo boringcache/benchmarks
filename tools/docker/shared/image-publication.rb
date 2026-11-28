@@ -1,9 +1,10 @@
+require "fileutils"
 require "json"
 require "open3"
 require "toml-rb"
 
 module DockerImagePublication
-  def self.prepare(package, env = ENV)
+  def self.prepare(package, env = ENV, revision_args = [])
     repository = env.fetch("GITHUB_REPOSITORY")
     scope = env.fetch("BENCH_SCOPE")
     raise "Invalid GitHub repository" unless repository.match?(%r{\A[a-z0-9-]+/[a-z0-9_.-]+\z})
@@ -12,14 +13,22 @@ module DockerImagePublication
     sha, status = Open3.capture2("git", "-C", "upstream", "rev-parse", "HEAD")
     raise "Could not resolve the upstream commit" unless status.success? && sha.strip.match?(/\A[0-9a-f]{40}\z/)
 
-    image = "ghcr.io/#{repository}-#{package}/#{scope}:#{sha.strip}"
+    revision = sha.strip
+    image = "ghcr.io/#{repository}-#{package}/#{scope}:#{revision}"
     plan = TomlRB.load_file(".boringcache.toml")
     command = plan.fetch("adapters").fetch("docker").fetch("command")
     index = command.index("--tag") or raise "The build has no image tag"
     raise "The build must push its output image" unless command.include?("--push") && !command.include?("--load")
 
     command[index + 1] = image
+    args = revision_args.flat_map do |name|
+      raise "Invalid revision build argument" unless name.match?(/\A[A-Z][A-Z0-9_]*\z/)
+
+      ["--build-arg", "#{name}=#{revision}"]
+    end
+    command.insert(command.length - 1, *args)
     File.write(".boringcache.toml", TomlRB.dump(plan))
+    FileUtils.mkdir_p("overlay")
     File.write("overlay/image.txt", image + "\n")
   end
 
@@ -48,7 +57,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   case ARGV.fetch(0)
-  when "prepare" then DockerImagePublication.prepare(ARGV.fetch(1))
+  when "prepare" then DockerImagePublication.prepare(ARGV.fetch(1), ENV, ARGV.drop(2))
   when "check" then DockerImagePublication.verify(ARGV.fetch(1))
   else raise "Expected prepare or check"
   end
