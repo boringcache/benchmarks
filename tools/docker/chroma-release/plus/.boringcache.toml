@@ -1,0 +1,22 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "chroma-release-docker"
+no-git = true
+metadata-hints = ["benchmark=chroma-release", "upstream-job=build-image-arm64"]
+mount-cache = true
+tool-cache = ["sccache:chroma-release-sccache"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/rust/Dockerfile",
+  "--platform", "linux/arm64",
+  "--target", "cli",
+  "--build-arg", "RELEASE_MODE=1",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "chroma-release-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

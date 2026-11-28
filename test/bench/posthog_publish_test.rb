@@ -53,4 +53,18 @@ class PosthogPublishTest < Minitest::Test
       end
     end
   end
+
+  def test_sets_langfuse_build_ids_to_the_checked_out_revision
+    plan = TomlRB.load_file(File.join(Bench::ROOT, "tools/docker/langfuse-release/.boringcache.toml"))
+    write ".boringcache.toml", TomlRB.dump(plan)
+
+    Dir.chdir(@root) do
+      DockerImagePublication.prepare("langfuse-release",
+        { "GITHUB_REPOSITORY" => "example/benchmarks", "BENCH_SCOPE" => "langfuse-arm64" },
+        %w[BUILD_ID NEXT_PUBLIC_BUILD_ID])
+      command = TomlRB.load_file(".boringcache.toml").dig("adapters", "docker", "command")
+      assert_equal ["--build-arg", "BUILD_ID=#{@upstream_sha}", "--build-arg", "NEXT_PUBLIC_BUILD_ID=#{@upstream_sha}", "upstream"], command.last(5)
+      assert_equal "ghcr.io/example/benchmarks-langfuse-release/langfuse-arm64:#{@upstream_sha}", DockerImagePublication.image_tag
+    end
+  end
 end

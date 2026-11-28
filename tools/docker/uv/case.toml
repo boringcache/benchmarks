@@ -1,0 +1,13 @@
+repo = "astral-sh/uv"
+branch = "main"
+start_sha = "e3e7c1eacb980339352a5ad69affcd3b6c206c92"
+setup = ["ghcr"]
+prepare = [
+  "ruby overlay/prepare-cache.rb",
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare uv',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+blacksmith-builder = ["blacksmith-16"]
+boringcache-docker-plus = ["github"]

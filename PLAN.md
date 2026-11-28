@@ -44,6 +44,16 @@ Current procedures and comparison limits are in [tools/README.md](tools/README.m
 | --- | --- | --- |
 | Docker PostHog on vendor runners, `docker/posthog-runners` | 2026-11-23 | Compares BoringCache plus on each vendor's runner with that vendor's default Docker cache, on 8 vCPU / 32 GB runners: Depot (`depot-ubuntu-24.04-8`) against the Depot builder, Blacksmith (`blacksmith-8vcpu-ubuntu-2404`) against its sticky-disk builder, Namespace (profile `posthog-8x32`) against the Namespace Remote Builder (profile `posthog-8x32-builder`, which restores the Namespace builder lane removed on 2026-10-19), and Ubicloud (`ubicloud-standard-8`) and Incredibuild against `type=gha` with cache-dance mounts. Vendor builders keep their default sizes; the Depot builder is 16 CPU / 32 GB. Two lanes build with `boringcache docker --remote=NAME` from a GitHub runner: a Namespace 8x32 instance that the CLI allocates inside the timer, and one long-lived Hetzner CCX33 (8 dedicated vCPU, 32 GB, Ashburn) whose stored BuildKit state is deleted before each build, so both use BoringCache as their only cache. Every lane builds the plus overlay Dockerfile. All plan tags, the Depot project `posthog-runners` and the Blacksmith run-scope keys are new, so step 0 starts empty. The series starts at `07b327219000`, 100 first-parent commits behind PostHog `master` on this date, with stride 20: one seed and five steps. The case is not in `rolling.toml`; runs are dispatched with `mode=rolling`. |
 
+## Release image comparisons
+
+| Case | Measured output | Comparison |
+| --- | --- | --- |
+| Docker Langfuse release | ARM64 web image pushed to GHCR and verified by digest | BoringCache Plus on standard GitHub ARM64 and the upstream Dockerfile on Blacksmith ARM64, both 4 vCPU. Both lanes use the Dockerfile's public UBI base images. The release job uses authenticated Iron Bank bases. [Release workflow](https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/.github/workflows/pipeline.yml#L1959) |
+| Docker Chroma release | ARM64 CLI release image pushed to GHCR and verified by digest | BoringCache Plus on standard 4-vCPU GitHub ARM64 and the upstream Dockerfile on 16-vCPU Blacksmith ARM64. Both lanes preserve the upstream cargo-chef dependency layer. BoringCache Plus enables compiler cache and preserves dependency downloads. [Release workflow](https://github.com/chroma-core/chroma/blob/4cf0f92971b67d500dda2b00a102bea153164b2a/.github/workflows/_build_release_container.yml) |
+| Docker uv | AMD64 base image with the compiled uv and uvx binaries pushed to GHCR and verified by digest | BoringCache Plus on standard 4-vCPU GitHub AMD64 and the upstream Dockerfile on 16-vCPU Blacksmith AMD64. The upstream release uses Depot to save an AMD64 and ARM64 image with attestations. [Release workflow](https://github.com/astral-sh/uv/blob/e3e7c1eacb980339352a5ad69affcd3b6c206c92/.github/workflows/build-docker.yml) |
+
+Dispatch these cases manually. Each lane starts with an empty cache and reuses it for subsequent commits.
+
 ## Restarted series
 
 | Case | Restart | Reason |
