@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "uv",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 5,
+  "scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "astral-sh/uv",
+  "sha": "a1d8663dd4cb7eccf73681d146515fa54aedbaf1",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46180153186",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 294.07,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 638
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-uv/docker-uv-blacksmith-builder-blacksmith-16-rolling-2:a1d8663dd4cb7eccf73681d146515fa54aedbaf1",
+      "digest": "sha256:b28916050de96cf35cfcf988537059333a072b42a21f166aa47f23db44925c41"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0sjr4n",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0sjr4n0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c274142e238090c300ab232a7a2d1b03d9a26373",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T19:16:16Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46180153186/job/141087935834",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T19:15:54Z",
+  "job_completed_at": "2026-11-28T19:21:17Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 323.0,
+  "post_job_save_seconds": 1.141
+}
