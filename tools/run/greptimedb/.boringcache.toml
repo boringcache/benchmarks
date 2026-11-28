@@ -1,0 +1,20 @@
+workspace = "boringcache/benchmarks"
+
+[entries.cargo-registry]
+tag = "greptimedb-cargo-registry"
+path = "cargo-registry"
+
+[entries.cargo-git]
+tag = "greptimedb-cargo-git"
+path = "cargo-git"
+
+[entries.cargo-target]
+tag = "greptimedb-nightly-cargo-target"
+path = "upstream/target"
+
+[profiles.build]
+entries = ["cargo-registry", "cargo-git", "cargo-target"]
+command = [
+  "make", "-C", "upstream", "build-by-dev-builder",
+  "CARGO_PROFILE=nightly", "FEATURES=servers/dashboard", "BASE_IMAGE=ubuntu",
+]

@@ -1,0 +1,12 @@
+repo = "vllm-project/vllm"
+branch = "main"
+start_sha = "d9c167204953cfa654e512b96453524f756e64e6"
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare vllm-cpu',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/arm64'
+
+[runs]
+ghcr = ["blacksmith-arm-16"]
+boringcache-docker-plus = ["blacksmith-arm-16"]

@@ -1,0 +1,21 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "vllm-cpu-docker"
+no-git = true
+metadata-hints = ["benchmark=vllm-cpu", "upstream-job=cpu-arm-test-image"]
+mount-cache = true
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/docker/Dockerfile.cpu",
+  "--platform", "linux/arm64",
+  "--target", "vllm-test",
+  "--build-arg", "max_jobs=16",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "vllm-cpu-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

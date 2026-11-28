@@ -1,0 +1,19 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "meilisearch-docker"
+no-git = true
+metadata-hints = ["benchmark=meilisearch", "upstream-job=community-docker-release"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/Dockerfile",
+  "--platform", "linux/amd64",
+  "--build-arg", "GIT_TAG=main",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "meilisearch-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]
