@@ -1,0 +1,12 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.nx]
+fail-on-cache-error = true
+tag = "twenty-storybook-nx"
+no-platform = true
+no-git = true
+metadata-hints = ["benchmark=twenty-storybook", "upstream-job=front-sb-test-modules"]
+command = [
+  "bash", "-ec",
+  "corepack yarn nx build twenty-shared && corepack yarn nx build twenty-ui && corepack yarn nx build twenty-front-component-renderer && corepack yarn nx reset:env twenty-front && corepack yarn nx storybook:test:no-coverage twenty-front --configuration=modules --shard=1/8",
+]

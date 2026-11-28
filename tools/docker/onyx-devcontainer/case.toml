@@ -1,0 +1,12 @@
+repo = "onyx-dot-app/onyx"
+branch = "main"
+start_sha = "812777132076cc3fc148feaba7acfa02d024ae04"
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare onyx-devcontainer',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+ghcr-min = ["blacksmith-8"]
+boringcache-docker = ["blacksmith-8"]

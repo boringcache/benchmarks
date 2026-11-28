@@ -1,0 +1,23 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "trigger-dev-docker"
+no-git = true
+metadata-hints = ["benchmark=trigger-dev", "upstream-job=publish-webapp"]
+mount-cache = true
+tool-cache = ["turbo:trigger-dev-webapp"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/docker/Dockerfile",
+  "--platform", "linux/amd64",
+  "--build-arg", "BUILD_GIT_REF_NAME=main",
+  "--build-arg", "SKIP_SENTRY_SOURCEMAP_UPLOAD=true",
+  "--secret", "id=sentry_auth_token,src=overlay/empty-sentry-token",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "trigger-dev-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

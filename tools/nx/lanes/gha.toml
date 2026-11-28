@@ -1,5 +1,5 @@
 provider = "github-actions-cache"
 level = "base"
 actions_only = true
-runners = ["github"]
+runners = ["github", "blacksmith-8"]
 paths = ["upstream/.nx/cache", "upstream/.nx/workspace-data"]

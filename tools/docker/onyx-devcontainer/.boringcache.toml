@@ -1,0 +1,18 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "onyx-devcontainer-docker"
+no-git = true
+metadata-hints = ["benchmark=onyx-devcontainer", "upstream-job=devcontainer-image-build"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/.devcontainer/Dockerfile",
+  "--platform", "linux/amd64",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "onyx-devcontainer-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream/.devcontainer",
+]

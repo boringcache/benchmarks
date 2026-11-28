@@ -1,6 +1,7 @@
 require "fileutils"
 require "json"
 require "open3"
+require "time"
 require "toml-rb"
 
 module DockerImagePublication
@@ -21,10 +22,20 @@ module DockerImagePublication
     raise "The build must push its output image" unless command.include?("--push") && !command.include?("--load")
 
     command[index + 1] = image
-    args = revision_args.flat_map do |name|
+    args = revision_args.flat_map do |entry|
+      name, field = entry.split("=", 2)
       raise "Invalid revision build argument" unless name.match?(/\A[A-Z][A-Z0-9_]*\z/)
 
-      ["--build-arg", "#{name}=#{revision}"]
+      value = case field
+      when nil then revision
+      when "epoch", "iso"
+        timestamp, result = Open3.capture2("git", "-C", "upstream", "show", "-s", "--format=%ct", revision)
+        raise "Could not resolve the upstream commit timestamp" unless result.success? && timestamp.strip.match?(/\A[0-9]+\z/)
+
+        field == "iso" ? Time.at(timestamp.to_i).utc.iso8601 : timestamp.strip
+      else raise "Unknown revision build argument source #{field.inspect}"
+      end
+      ["--build-arg", "#{name}=#{value}"]
     end
     command.insert(command.length - 1, *args)
     File.write(".boringcache.toml", TomlRB.dump(plan))

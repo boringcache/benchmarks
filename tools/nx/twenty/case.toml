@@ -1,0 +1,21 @@
+repo = "twentyhq/twenty"
+branch = "main"
+start_sha = "037adf06b6d4e2051fc6a4ebedc22193efbe0df9"
+directory = "upstream"
+prepare = [
+  "mise trust && mise install",
+  "cd upstream && corepack yarn install --immutable",
+  "cd upstream/packages/twenty-front && node ../../node_modules/@playwright/test/cli.js install chromium",
+]
+check = "test -d upstream/packages/twenty-shared/dist && test -d upstream/packages/twenty-ui/dist && test -d upstream/packages/twenty-front-component-renderer/dist"
+
+[env]
+NX_NO_CLOUD = "true"
+NX_DAEMON = "false"
+CI = "true"
+REACT_APP_SERVER_BASE_URL = "http://localhost:3000"
+STORYBOOK_URL = "http://localhost:6006"
+
+[runs]
+boringcache-nx = ["blacksmith-8"]
+gha = ["blacksmith-8"]

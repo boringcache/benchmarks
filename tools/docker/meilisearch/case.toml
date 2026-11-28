@@ -1,0 +1,13 @@
+repo = "meilisearch/meilisearch"
+branch = "main"
+start_sha = "cdd2e6a7d04eaaf25c43de754d314c5aeb0e01e5"
+setup = ["ghcr"]
+prepare = [
+  'ruby overlay/prepare-cache.rb',
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare meilisearch COMMIT_SHA COMMIT_DATE=iso',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+gha-plus = ["github"]
+boringcache-docker-plus = ["github"]

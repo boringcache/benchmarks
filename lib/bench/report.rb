@@ -24,7 +24,7 @@ module Bench
 
     def write(out_dir)
       FileUtils.mkdir_p(out_dir)
-      File.write(File.join(out_dir, "results.json"), JSON.pretty_generate("rows" => rows, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
+      File.write(File.join(out_dir, "results.json"), JSON.generate("rows" => rows, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
       File.write(File.join(out_dir, "report.md"), markdown)
     end
 

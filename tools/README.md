@@ -2,6 +2,21 @@
 
 Each directory here is a BoringCache adapter command (`docker`, `cargo`, `turbo`, ...).
 
+The release and CI comparisons below start ten first-parent commits behind the
+recorded upstream head. Each rolling step uses the same source revision in
+every lane.
+
+| Case | Measured operation |
+| --- | --- |
+| RisingWave | AMD64 production profile with the release feature flags and initialized Debezium submodule. Build and push one GHCR image. Check the published digest and run the upstream playground smoke check after timing. The native lane uses a registry layer cache. |
+| GreptimeDB | Build the AMD64 Ubuntu nightly binary with the upstream dev-builder and dashboard features. Archive the host-mounted Cargo registry, git and target directories. Verify the executable. The full nightly also builds other artifacts and runs tests. |
+| Meilisearch | Build and push the AMD64 community image with revision metadata. Both Plus lanes use the same Cargo cache mounts and copy the two binaries out of the target mount. |
+| Onyx | Build and push the AMD64 devcontainer from the public base images. The native lane uses a registry cache. The comparison covers builds that execute, while upstream CI can skip this job when a published image already matches. |
+| vLLM | Build and push the ARM64 CPU test image, including its wheel build and test dependencies. The native lane uses a registry layer cache. The Plus lane persists cache mounts in the image recipe. The comparison uses benchmark registry credentials and covers image production. |
+| Dify | Build and push the AMD64 web image. Both Plus lanes use the same pnpm store and Next.js cache mounts. Upstream publishes through Depot, and the native comparison uses GitHub Actions. |
+| Trigger.dev | Build and push the AMD64 webapp image. Use commit time for reproducible build metadata and disable Sentry upload. Both Plus lanes retain the upstream pnpm mounts in the recipe. BoringCache also connects Turbo. Upstream publishes through Depot. |
+| Twenty | Run the native Nx dependencies and the first of eight Storybook modules shards. Install Yarn dependencies and Chromium before timing. Verify the three dependency build outputs. |
+
 Case `mise.toml` files pin Node 22.23.4, 24.22.1 or 26.12.1 and Go 1.27.3,
 which include the October 2026 certificate security updates. See the
 [Node security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)
