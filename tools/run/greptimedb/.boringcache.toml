@@ -14,7 +14,4 @@ path = "upstream/target"
 
 [profiles.build]
 entries = ["cargo-registry", "cargo-git", "cargo-target"]
-command = [
-  "bash", "-ec",
-  "cd upstream && exec make build-by-dev-builder CARGO_PROFILE=nightly FEATURES=servers/dashboard BASE_IMAGE=ubuntu",
-]
+command = ["bash", "overlay/build.sh"]
