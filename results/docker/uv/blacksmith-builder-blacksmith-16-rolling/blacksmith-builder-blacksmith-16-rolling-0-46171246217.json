@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "uv",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 0,
+  "scope": "blacksmith-builder-blacksmith-16-rolling",
+  "cache_scope": "blacksmith-builder-blacksmith-16-rolling",
+  "cache_seeded": false,
+  "repo": "astral-sh/uv",
+  "sha": "e3e7c1eacb980339352a5ad69affcd3b6c206c92",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46171246217",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 638.392,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 638
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-uv/docker-uv-blacksmith-builder-blacksmith-16-rolling:e3e7c1eacb980339352a5ad69affcd3b6c206c92",
+      "digest": "sha256:d103ea50d0dc214ae44ce7a4c671a32e4019223dacf3a20397db4bacec03bd82"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0oz0cj",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0oz0cj0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "8647fd76e5f6404fcb1031342ea90ddcaa83d40d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T17:36:08Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46171246217/job/141060141700",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T17:35:47Z",
+  "job_completed_at": "2026-11-28T17:46:52Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 665.0,
+  "post_job_save_seconds": 1.224
+}
