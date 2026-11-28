@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "onyx-devcontainer",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-8",
+  "runner_label": "blacksmith-8vcpu-ubuntu-2404",
+  "machine": "blacksmith 8c",
+  "phase": "rolling",
+  "step": 3,
+  "scope": "ghcr-min-blacksmith-8-rolling",
+  "cache_scope": "ghcr-min-blacksmith-8-rolling",
+  "cache_seeded": false,
+  "repo": "onyx-dot-app/onyx",
+  "sha": "a47324d5810242adcaffb17e8e6904e6b9cf2532",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46202448497",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 4.236,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 8,
+      "memory_mb": 31689,
+      "disk_gb": 245,
+      "disk_free_gb": 170
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-onyx-devcontainer/docker-onyx-devcontainer-ghcr-min-blacksmith-8-rolling:a47324d5810242adcaffb17e8e6904e6b9cf2532",
+      "digest": "sha256:64ab3f583e4d830e32dd1fa1f725de26f57b3f1529485e1171742cdf17f4ccb4"
+    },
+    "buildx_builder": {
+      "name": "builder-172ea140-43e2-4a2e-8a5a-7a39859ed644",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-172ea140-43e2-4a2e-8a5a-7a39859ed6440",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "8d7a28bec62ec9cf5b86ba7db45047f03856b8db",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T23:38:19Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46202448497/job/141157699112",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T23:37:50Z",
+  "job_completed_at": "2026-11-28T23:38:29Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 39.0
+}
