@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "uv",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 1,
+  "scope": "blacksmith-builder-blacksmith-16-rolling",
+  "cache_scope": "blacksmith-builder-blacksmith-16-rolling",
+  "cache_seeded": false,
+  "repo": "astral-sh/uv",
+  "sha": "9bf01bef71c76643290ca17635970076fab1bd0d",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46173241482",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3.752,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 638
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-uv/docker-uv-blacksmith-builder-blacksmith-16-rolling:9bf01bef71c76643290ca17635970076fab1bd0d",
+      "digest": "sha256:d103ea50d0dc214ae44ce7a4c671a32e4019223dacf3a20397db4bacec03bd82"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0psd0f",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0psd0f0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "40b4aed50eb40aff4966a32ad88f728a065b1a67",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T17:58:59Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46173241482/job/141066342512",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T17:58:34Z",
+  "job_completed_at": "2026-11-28T17:59:08Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 34.0,
+  "post_job_save_seconds": 0.6
+}
