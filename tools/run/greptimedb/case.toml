@@ -1,8 +1,10 @@
 repo = "GreptimeTeam/greptimedb"
 branch = "main"
 start_sha = "8c861ced8b3287fec2277724658b68c9607fad13"
+rolling_series = 2
 prepare = ["mkdir -p cargo-registry cargo-git"]
 check = 'test -x upstream/target/nightly/greptime && file upstream/target/nightly/greptime | grep -Eq "ELF.*x86-64"'
+shared = ["cargo-registry", "cargo-git", "upstream/target"]
 
 [env]
 CARGO_REGISTRY_CACHE = "${BENCH_DIR}/cargo-registry"
