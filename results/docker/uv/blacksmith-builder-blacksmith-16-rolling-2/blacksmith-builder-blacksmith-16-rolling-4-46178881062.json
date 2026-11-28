@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "uv",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 4,
+  "scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "astral-sh/uv",
+  "sha": "a46b3db9c9a9c87081793a22a399a2f2ae76d3ce",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46178881062",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 316.335,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 638
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-uv/docker-uv-blacksmith-builder-blacksmith-16-rolling-2:a46b3db9c9a9c87081793a22a399a2f2ae76d3ce",
+      "digest": "sha256:dbb85785235c4db3dd5df08b247df94067f3bcbbede947755b05fec992c195ce"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0s1kyc",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0s1kyc0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "b53de38ee589bdeb4a8e137391aafb387e8619f8",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T19:02:08Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46178881062/job/141084006080",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T19:01:42Z",
+  "job_completed_at": "2026-11-28T19:07:31Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 349.0,
+  "post_job_save_seconds": 1.142
+}
