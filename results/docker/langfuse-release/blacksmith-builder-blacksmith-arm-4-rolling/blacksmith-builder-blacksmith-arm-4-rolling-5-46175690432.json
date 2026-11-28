@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "langfuse-release",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-arm-4",
+  "runner_label": "blacksmith-4vcpu-ubuntu-2404-arm",
+  "machine": "blacksmith arm 4c",
+  "phase": "rolling",
+  "step": 5,
+  "scope": "blacksmith-builder-blacksmith-arm-4-rolling",
+  "cache_scope": "blacksmith-builder-blacksmith-arm-4-rolling",
+  "cache_seeded": false,
+  "repo": "langfuse/langfuse",
+  "sha": "538bd15fbaf6046a9d265f919655e57b7db2418c",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46175690432",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 265.611,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Ampere-1a",
+      "cores": 4,
+      "memory_mb": 11939,
+      "disk_gb": 123,
+      "disk_free_gb": 63
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-langfuse-release/docker-langfuse-release-blacksmith-builder-blacksmith-arm-4-rolling:538bd15fbaf6046a9d265f919655e57b7db2418c",
+      "digest": "sha256:3e6f2fb3c6e6fcd660b94adbaecfbf281a57412f62e03441f50e24be7c2722ea"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0qqz63",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0qqz630",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "3fd04ac5fb483335baef9ad07e76e20355e50448",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T18:25:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46175690432/job/141073916733",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T18:25:22Z",
+  "job_completed_at": "2026-11-28T18:30:28Z",
+  "queue_seconds": 7.0,
+  "job_seconds": 306.0,
+  "post_job_save_seconds": 2.724
+}
