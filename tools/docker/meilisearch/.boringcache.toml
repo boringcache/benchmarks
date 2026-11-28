@@ -10,6 +10,7 @@ command = [
   "--file", "upstream/Dockerfile",
   "--platform", "linux/amd64",
   "--build-arg", "GIT_TAG=main",
+  "--build-arg", "EXTRA_ARGS=",
   "--provenance", "false",
   "--sbom", "false",
   "--tag", "meilisearch-benchmark:local",
