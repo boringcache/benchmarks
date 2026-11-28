@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "uv",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 10,
+  "scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_scope": "blacksmith-builder-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "astral-sh/uv",
+  "sha": "9bf01bef71c76643290ca17635970076fab1bd0d",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46191736535",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3.922,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 638
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-uv/docker-uv-blacksmith-builder-blacksmith-16-rolling-2:9bf01bef71c76643290ca17635970076fab1bd0d",
+      "digest": "sha256:d243b88f72e3ae0691593ada0bb6cc17e8ca26b01e7169f3b3ee73981c2e78db"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0xb3zm",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0xb3zm0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "0e862c7373ee37ac678e9c525a37fb1138d9cca8",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T21:29:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46191736535/job/141124064109",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T21:29:08Z",
+  "job_completed_at": "2026-11-28T21:29:40Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 32.0,
+  "post_job_save_seconds": 0.553
+}
