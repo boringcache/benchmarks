@@ -244,6 +244,13 @@ runs:
         ruby "$GITHUB_WORKSPACE/scripts/verify-checksums.rb" SHA256SUMS "${assets[@]}"
         install -m 0755 "${assets[0]}" "$dir/$executable"
         if [ "${#assets[@]}" -gt 1 ]; then install -m 0644 "${assets[1]}" "$dir/libboringcache_xcode_cas.dylib"; fi
+        if [ -n "${CANDIDATE_CLI_ARTIFACT:-}" ]; then
+          candidate="$RUNNER_TEMP/boringcache-candidate"
+          "$dir/$executable" ci run --oidc-provider github-actions -- \
+            "$dir/$executable" artifact pull "$CANDIDATE_CLI_ARTIFACT" "$candidate" --workspace boringcache/benchmarks
+          install -m 0755 "$candidate/${assets[0]}" "$dir/$executable"
+          "$dir/$executable" --version
+        fi
         if [ "$RUNNER_OS" = Windows ]; then dir=$(cygpath -m "$dir"); fi
         echo "$dir" >> "$GITHUB_PATH"
 
