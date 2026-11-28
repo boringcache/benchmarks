@@ -1,0 +1,59 @@
+{
+  "adapter_command": "run",
+  "case": "greptimedb",
+  "lane": "boringcache-run",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 0,
+  "scope": "boringcache-run-blacksmith-16-rolling-2",
+  "cache_scope": "boringcache-run-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "GreptimeTeam/greptimedb",
+  "sha": "8c861ced8b3287fec2277724658b68c9607fad13",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46200650145",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": null,
+  "seconds": 937.14,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 626
+    }
+  },
+  "evidence": [
+    "boringcache-run-blacksmith-16-rolling-0-46200650145.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.48.2"
+  },
+  "product_args": [
+    "--profile=build",
+    "--no-git",
+    "--fail-on-cache-error"
+  ],
+  "harness": {
+    "commit": "c8d9460fb0b812af2af2311cc235f6a2c49904a3",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T23:16:13Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46200650145/job/141152085392",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T23:15:48Z",
+  "job_completed_at": "2026-11-28T23:31:55Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 967.0
+}
