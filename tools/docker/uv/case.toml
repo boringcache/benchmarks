@@ -1,6 +1,7 @@
 repo = "astral-sh/uv"
 branch = "main"
-start_sha = "e3e7c1eacb980339352a5ad69affcd3b6c206c92"
+start_sha = "1e386a0864f0aefed2aed183e65ddc3191092b4f"
+rolling_series = 2
 setup = ["ghcr"]
 prepare = [
   "ruby overlay/prepare-cache.rb",
