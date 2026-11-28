@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "chroma-release",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-arm-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404-arm",
+  "machine": "blacksmith arm 16c",
+  "phase": "rolling",
+  "step": 3,
+  "scope": "blacksmith-builder-blacksmith-arm-16-rolling",
+  "cache_scope": "blacksmith-builder-blacksmith-arm-16-rolling",
+  "cache_seeded": false,
+  "repo": "chroma-core/chroma",
+  "sha": "1a3ac2c7c623adbd03ed2508dc27b98cdf26016d",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46180576251",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 7.561,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Ampere-1a",
+      "cores": 16,
+      "memory_mb": 48081,
+      "disk_gb": 737,
+      "disk_free_gb": 646
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-chroma-release/docker-chroma-release-blacksmith-builder-blacksmith-arm-16-rolling:1a3ac2c7c623adbd03ed2508dc27b98cdf26016d",
+      "digest": "sha256:88ec093de3022cdd3b021e9c1fb335beff9cfc697b794913d9bac09bccecb5e0"
+    },
+    "buildx_builder": {
+      "name": "blacksmith-mx0sq1h3",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx0sq1h30",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c2c731cf506224f57985d51c1619cb5830f7fac6",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-28T19:21:09Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46180576251/job/141089213280",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-28T19:20:40Z",
+  "job_completed_at": "2026-11-28T19:21:24Z",
+  "queue_seconds": 9.0,
+  "job_seconds": 44.0,
+  "post_job_save_seconds": 1.656
+}
