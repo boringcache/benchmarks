@@ -1,0 +1,18 @@
+repo = "GreptimeTeam/greptimedb"
+branch = "main"
+start_sha = "8c861ced8b3287fec2277724658b68c9607fad13"
+directory = "upstream"
+prepare = ['bash "$BENCH_ROOT/tools/shared/greptimedb/prepare-runner.sh"']
+check = 'test -x upstream/target/nightly/greptime && file upstream/target/nightly/greptime | grep -Eq "ELF.*x86-64"'
+shared = ["cargo-home/registry", "cargo-home/git", "upstream/target"]
+
+[env]
+CARGO_HOME = "${BENCH_DIR}/cargo-home"
+PROTOC = "${BENCH_DIR}/overlay/greptime-toolchain/bin/protoc"
+PROTOC_INCLUDE = "${BENCH_DIR}/overlay/greptime-toolchain/include"
+PATH = "${BENCH_DIR}/overlay/greptime-toolchain/bin:${PATH}"
+RUSTFLAGS = "-C link-arg=-fuse-ld=mold"
+
+[runs]
+boringcache-run = ["blacksmith-16"]
+gha = ["blacksmith-16"]
