@@ -1,0 +1,7 @@
+provider = "boringcache"
+level = "base"
+machine = "Luxor 4c 8 GiB AMD64"
+actions_only = true
+runners = ["github"]
+secrets = ["LUXOR_API_KEY"]
+cli_args = ["--remote=luxor", "--buildkit", "--profile=build", "--tracked-only", "--fail-on-cache-error"]

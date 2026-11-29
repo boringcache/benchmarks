@@ -46,6 +46,16 @@ inputs:
     required: false
     default: ""
 
+  luxor-api-key:
+    required: false
+    default: ""
+  avrea-token:
+    required: false
+    default: ""
+  avrea-org:
+    required: false
+    default: ""
+
 runs:
   using: composite
   steps:
@@ -368,6 +378,9 @@ runs:
       shell: bash
       env:
         PROVIDER: ${{ steps.prepare.outputs.provider }}
+        LUXOR_API_KEY: ${{ inputs.luxor-api-key }}
+        AVR_TOKEN: ${{ inputs.avrea-token }}
+        AVR_ORG: ${{ inputs.avrea-org }}
         STATIC_CACHE_AUTH: ${{ inputs.static-cache-auth == 'true' && steps.prepare.outputs.boringcache_version == '1.48.2' }}
         BORINGCACHE_RESTORE_TOKEN: ${{ steps.prepare.outputs.boringcache_version == '1.48.2' && inputs.cache-restore-token || '' }}
         BORINGCACHE_SAVE_TOKEN: ${{ steps.prepare.outputs.boringcache_version == '1.48.2' && inputs.cache-save-token || '' }}

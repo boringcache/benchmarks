@@ -1,0 +1,12 @@
+repo = "gohugoio/hugo"
+branch = "master"
+start_sha = "ec69d0e64931715e490ae411cba2b305636d20e0"
+setup = ["buildx", "ghcr"]
+prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare hugo-compute']
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+boringcache-docker = ["github"]
+boringcache-docker-luxor = ["github"]
+boringcache-docker-avrea = ["github"]
+gha = ["github"]

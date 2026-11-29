@@ -1,0 +1,22 @@
+workspace = "boringcache/benchmarks"
+
+[profiles.build]
+command = ["sh", "-ec", 'test "$(uname -m)" = x86_64; exec env CGO_ENABLED=0 go test -count=1 ./common/paths']
+
+[remotes.luxor]
+provider = "luxor"
+cpus = 4
+memory-mb = 8192
+disk-gb = 30
+fallback = "fail"
+
+[remotes.luxor.worker]
+timeout-seconds = 900
+
+[remotes.avrea]
+provider = "avrea"
+size = "4-vcpu-8gb"
+fallback = "fail"
+
+[remotes.avrea.worker]
+timeout-seconds = 900

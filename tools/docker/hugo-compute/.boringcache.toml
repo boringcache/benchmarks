@@ -1,0 +1,37 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "hugo-compute-docker"
+no-git = true
+metadata-hints = ["benchmark=hugo", "upstream-job=build-and-push"]
+command = [
+  "docker", "buildx", "build",
+  "--platform", "linux/amd64",
+  "--file", "upstream/Dockerfile",
+  "--build-arg", "HUGO_BUILD_TAGS=extended,withdeploy",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "hugo-compute-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]
+
+[remotes.luxor]
+provider = "luxor"
+cpus = 4
+memory-mb = 8192
+disk-gb = 30
+fallback = "fail"
+
+[remotes.luxor.worker]
+timeout-seconds = 900
+
+[remotes.avrea]
+provider = "avrea"
+size = "4-vcpu-8gb"
+fallback = "fail"
+
+[remotes.avrea.worker]
+timeout-seconds = 900

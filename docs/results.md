@@ -23,6 +23,8 @@ Experimental lanes are excluded from the report. A matched step must use the sam
 
 New Actions records set `cache_restore_tracked` when the harness ran an Actions cache restore. A missing key after that scope's first step is a seed failure even if the scope has never restored successfully. Older records lack that distinction; the report identifies their restoring scopes from successful restored keys. Providers without a tracked restored key cannot be classified by this field.
 
+Fresh runs normally seed and replay the same source commit. A manual fresh run can specify `seed-sha` and `warm-sha` to test reuse after an actual source change. Use full first-parent SHAs from the case's upstream branch, with the warm commit after the seed. The cold and warm records retain their own source SHAs and share the fresh run's cache scope. These records do not advance the rolling series.
+
 ## Runner samples
 
 Weekly and manual samples appear as individual runs in `samples` and the Runner samples table, apart from rolling medians. Rows retain source commit, cache source, observed CPU and cores, timed operations, exit status and output check. Missing post-job timing is unmeasured, not zero. The selected GitHub source run is metadata for a mutable cache tag, not an immutable version identifier.
