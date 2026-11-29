@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "risingwave",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 2,
+  "scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "risingwavelabs/risingwave",
+  "sha": "103d7a192c50a65013a3165e6b90793ee10a2f83",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46253156656",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 2194.153,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 599
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-risingwave/docker-risingwave-ghcr-min-blacksmith-16-rolling-2:103d7a192c50a65013a3165e6b90793ee10a2f83",
+      "digest": "sha256:8ede6aed032f10577ce64a277276806e311a048497ece39f3173d01442601dd4"
+    },
+    "buildx_builder": {
+      "name": "builder-1ba8b8af-27c2-4910-8ed8-08a3d9258c0f",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-1ba8b8af-27c2-4910-8ed8-08a3d9258c0f0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "e6b0c5e0ee384d7a1820cda2df9393147db74615",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T10:37:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46253156656/job/141315949874",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-29T10:37:26Z",
+  "job_completed_at": "2026-11-29T11:15:37Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 2291.0
+}
