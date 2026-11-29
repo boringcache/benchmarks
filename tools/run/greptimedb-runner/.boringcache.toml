@@ -1,0 +1,17 @@
+workspace = "boringcache/benchmarks"
+
+[entries.cargo-registry]
+tag = "greptimedb-runner-registry"
+path = "cargo-home/registry"
+
+[entries.cargo-git]
+tag = "greptimedb-runner-git"
+path = "cargo-home/git"
+
+[entries.cargo-target]
+tag = "greptimedb-runner-target"
+path = "upstream/target"
+
+[profiles.build]
+entries = ["cargo-registry", "cargo-git", "cargo-target"]
+command = ["cargo", "build", "-p", "cmd", "--locked", "--profile", "nightly", "--features", "servers/dashboard", "--bin", "greptime"]
