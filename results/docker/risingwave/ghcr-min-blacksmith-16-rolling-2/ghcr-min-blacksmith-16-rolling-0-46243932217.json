@@ -1,0 +1,60 @@
+{
+  "adapter_command": "docker",
+  "case": "risingwave",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 0,
+  "scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "risingwavelabs/risingwave",
+  "sha": "66e710f18a3b302d7df7161de09c9b117df458b2",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46243932217",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 553.984,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 637
+    },
+    "buildx_builder": {
+      "name": "builder-972b6f46-b155-4953-980f-a59f95a59970",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-972b6f46-b155-4953-980f-a59f95a599700",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "1f635aaab1e711508266ca759bce3c9691268b73",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T08:44:42Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46243932217/job/141286917192",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-11-29T08:44:14Z",
+  "job_completed_at": "2026-11-29T08:54:01Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 587.0
+}
