@@ -1,0 +1,53 @@
+{
+  "adapter_command": "cargo",
+  "case": "ferrum-fuzz",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-26",
+  "runner_label": "ubuntu-26.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 509,
+  "scope": "gha-plus-github-26-rolling",
+  "cache_scope": "gha-plus-github-26-rolling",
+  "cache_seeded": false,
+  "repo": "ferrum-edge/ferrum-edge",
+  "sha": "7660f403925b636b74665de538d9fb8795cfebe2",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46293840582",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": "cargo-ferrum-fuzz-gha-plus-github-26-rolling-508",
+  "cache_restore_tracked": true,
+  "seconds": 2626.295,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 71
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "4643d0279c62ed6b16068ac7ddd6cd71fcc657b2",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T18:15:32Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46293840582/job/141443546194",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-29T18:13:00Z",
+  "job_completed_at": "2026-11-29T18:59:27Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 2787.0
+}
