@@ -1,6 +1,7 @@
 repo = "risingwavelabs/risingwave"
 branch = "main"
 start_sha = "66e710f18a3b302d7df7161de09c9b117df458b2"
+rolling_series = 2
 setup = ["ghcr"]
 prepare = [
   'git -C upstream submodule update --init java/debezium',
