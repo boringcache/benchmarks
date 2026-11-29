@@ -29,6 +29,16 @@ on:
         description: sample only, full SHA of a newer upstream first-parent commit (optional)
         type: string
         default: ""
+      seed-sha:
+        description: fresh only, full first-parent commit SHA to seed (defaults to the case start)
+        type: string
+        required: false
+        default: ""
+      warm-sha:
+        description: fresh only, full first-parent commit SHA after the seed
+        type: string
+        required: false
+        default: ""
       cli:
         description: CLI release tag instead of the pinned version, for example vcli-canary-<sha> (optional, fresh and preflight only)
         type: string
@@ -76,6 +86,9 @@ jobs:
           SAMPLE: ${{ inputs.mode == 'sample' && 'true' || '' }}
           RUNNER: ${{ inputs.runner }}
           SHA: ${{ inputs.sha }}
+          SEED_SHA: ${{ inputs.seed-sha }}
+          WARM_SHA: ${{ inputs.warm-sha }}
+          MODE: ${{ inputs.mode }}
           REF: ${{ github.ref }}
         run: |
           if { [ -n "$ROLLING" ] || [ -n "$SAMPLE" ]; } && [ "$REF" != refs/heads/main ]; then
@@ -84,7 +97,8 @@ jobs:
           fi
           bash scripts/checkout-records.sh
           if [ -n "$RUNNER" ] && [ -n "$ROLLING" ]; then echo 'rolling runs use every configured runner' >&2; exit 1; fi
-          matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" ${ROLLING:+--rolling} ${SAMPLE:+--sample} ${RUNNER:+--runner "$RUNNER"} ${SHA:+--sha "$SHA"} ${LANE:+--lane "$LANE"} ${CLI:+--cli "$CLI"} ${STEP:+--step "$STEP"} --results results)
+          if [ "$MODE" != fresh ] && { [ -n "$SEED_SHA" ] || [ -n "$WARM_SHA" ]; }; then echo 'commit pairs require fresh mode' >&2; exit 1; fi
+          matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" ${ROLLING:+--rolling} ${SAMPLE:+--sample} ${RUNNER:+--runner "$RUNNER"} ${SHA:+--sha "$SHA"} ${SEED_SHA:+--seed-sha "$SEED_SHA"} ${WARM_SHA:+--warm-sha "$WARM_SHA"} ${LANE:+--lane "$LANE"} ${CLI:+--cli "$CLI"} ${STEP:+--step "$STEP"} --results results)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           if [ "$matrix" = '[]' ]; then
             echo 'No benchmark jobs are due for this selection.' >> "$GITHUB_STEP_SUMMARY"
@@ -146,7 +160,7 @@ jobs:
           setup: ${{ matrix.setup }}
           phase: ${{ (inputs.mode == 'preflight' || inputs.mode == 'sample') && inputs.mode || github.job }}
           run-id: ${{ github.run_id }}
-          sha: ${{ matrix.sha }}
+          sha: ${{ github.job == 'warm' && matrix.warm_sha || matrix.sha }}
           step: ${{ matrix.step }}
           cache-scope: ${{ matrix.cache_scope }}
           cli-release: ${{ matrix.cli }}

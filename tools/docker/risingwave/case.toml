@@ -11,5 +11,5 @@ prepare = [
 check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && ruby overlay/check-playground.rb'
 
 [runs]
-ghcr-min = ["blacksmith-16"]
-boringcache-docker-plus = ["blacksmith-16"]
+ghcr-min = ["github", "blacksmith-8", "blacksmith-16"]
+boringcache-docker-plus = ["github", "blacksmith-8", "blacksmith-16"]

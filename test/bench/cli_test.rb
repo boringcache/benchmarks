@@ -131,6 +131,21 @@ class CLITest < Minitest::Test
     refute report.fetch("latest").any? { it["lane"] == "remote" }
   end
 
+  def test_fresh_matrix_uses_one_seed_and_a_newer_warm_commit_for_every_lane
+    seed = commit_upstream("two")
+    warm = commit_upstream("three")
+    assert_equal [[seed, warm]], matrix("app", "--seed-sha", seed, "--warm-sha", warm).map { it.values_at("sha", "warm_sha") }.uniq
+    assert_equal [[@upstream_sha, warm]], matrix("app", "--warm-sha", warm).map { it.values_at("sha", "warm_sha") }.uniq
+    prepare_args = %W[prepare demo/app --lane gha --phase warm --sha #{warm} --work #{@root}/tmp/work --results #{@root}/tmp/results]
+    assert_equal 0, Bench::CLI.new(prepare_args, catalog:, out: StringIO.new).call
+    assert_equal warm, JSON.parse(File.read(File.join(@root, "tmp/work/demo/app/.bench-state.json"))).fetch("sha")
+
+    _, error = capture_io do
+      assert_equal 1, Bench::CLI.new(%W[matrix app --seed-sha #{warm} --warm-sha #{seed}], catalog:, out: StringIO.new).call
+    end
+    assert_includes error, "warm commit must follow the seed"
+  end
+
   def test_rolling_matrix_gives_every_lane_of_a_case_one_step_and_commit
     assert_equal [["0", @upstream_sha]], matrix("app", "--rolling").map { it.values_at("step", "sha") }.uniq
 

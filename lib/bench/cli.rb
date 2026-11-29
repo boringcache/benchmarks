@@ -13,7 +13,7 @@ module Bench
         bin/bench prune-cache-dance <tool>/<case> --lane LANE
         bin/bench probe <tool>/<case> --lane LANE [--runner KEY] [--run-id ID]
         bin/bench label <runner>
-        bin/bench matrix <project|tool/case> [--tool TOOL] [--lane LANES] [--runner KEYS] [--rolling | --sample | --cli TAG]
+        bin/bench matrix <project|tool/case> [--tool TOOL] [--lane LANES] [--runner KEYS] [--rolling | --sample | --cli TAG] [--seed-sha SHA --warm-sha SHA]
         bin/bench rolling-projects
         bin/bench image
         bin/bench report [--results DIR] [--out DIR]
@@ -151,6 +151,10 @@ module Bench
 
       def matrix
         options = parse(defaults.except(:runner))
+        paired_commits = options.values_at(:seed_sha, :warm_sha).any?
+        if paired_commits && (options[:rolling] || options[:sample] || !options[:warm_sha])
+          raise Error, "matrix commit pairs require a fresh run and --warm-sha"
+        end
         return sample_matrix(options) if options[:sample]
         raise Error, "matrix --sha requires --sample" if options[:sha]
         raise Error, "--cli takes a CLI release tag such as v1.41.0 or vcli-canary-<sha>" if options[:cli] && !options[:cli].match?(CLI_RELEASE)
@@ -172,6 +176,7 @@ module Bench
           next [] if rolling && position.nil?
 
           step, sha = position
+          pair = fresh_commit_pair(kase, options) if paired_commits
           kase.runs.flat_map do |lane_name, configured|
             lane = kase.tool.lane(lane_name)
             Array(configured).select { |runner| planned?(kase, lane, runner, rolling, rerun) }.filter_map do |runner|
@@ -180,13 +185,30 @@ module Bench
               { "case" => kase.id, "lane" => lane.name, "runner" => runner, "runs_on" => @catalog.runner_label(runner), "secrets" => lane.secrets, "setup" => kase.setups(lane).join(" "),
                 "label" => job_label(kase, lane, runner),
                 "step" => step&.to_s || "", "sha" => sha || "", "cache_scope" => rolling&.read_scope(lane, runner) || "", "continues" => rolling&.continues?(lane, runner) ? "true" : "",
-                "cadence" => rolling && kase.nightly?(lane.name, runner) ? "nightly" : "", "cli" => options[:cli] || @catalog.case_cli(kase) || "" }
+                "cadence" => rolling && kase.nightly?(lane.name, runner) ? "nightly" : "", "cli" => options[:cli] || @catalog.case_cli(kase) || "", **(pair || {}) }
             end
           end
         end
         lanes = options[:lane]&.split(/[\s,]+/)
         @out.puts JSON.generate(entries.select { (lanes.nil? || lanes.include?(it["lane"])) && (runners.nil? || runners.include?(it["runner"])) })
         0
+      end
+
+      def fresh_commit_pair(kase, options)
+        seed = options[:seed_sha] || kase.start_sha
+        warm = options.fetch(:warm_sha)
+        unless [seed, warm].all? { |sha| sha.match?(/\A[0-9a-f]{40}\z/) }
+          raise Error, "#{kase.id}: fresh commit pairs require full commit SHAs"
+        end
+
+        history = [kase.start_sha, *Upstream.new(kase, root: options[:work]).commits_after(kase.start_sha)]
+        seed_index = history.index(seed)
+        warm_index = history.index(warm)
+        unless seed_index && warm_index && seed_index < warm_index
+          raise Error, "#{kase.id}: the warm commit must follow the seed on #{kase.branch}'s first-parent history"
+        end
+
+        { "sha" => seed, "warm_sha" => warm }
       end
 
       def planned?(kase, lane, runner, rolling, rerun)
@@ -271,7 +293,7 @@ module Bench
             else "#{lane.name}-#{runner}-#{options[:run_id]}"
             end
             run = PhaseRun.new(kase, lane, phase:, runner:, scope:, work_root: options[:work], results_dir: options[:results],
-                               cache_scope: presence(entry["cache_scope"]), sha: presence(entry["sha"]) || kase.start_sha,
+                               cache_scope: presence(entry["cache_scope"]), sha: (phase == "warm" && presence(entry["warm_sha"])) || presence(entry["sha"]) || kase.start_sha,
                                step: presence(entry["step"])&.to_i, env:)
             details = job_details(job)
             if File.file?(run.record_path)
@@ -468,7 +490,9 @@ module Bench
                               sha: options[:sha], step: Integer(options.fetch(:step)), **common)
         end
         raise Error, "#{kase.id} #{lane.name} reads another lane's rolling cache, so it runs rolling steps only" if lane.reads && phase != ROLLING
-        return PhaseRun.new(kase, lane, scope: "#{lane.name}-#{options[:runner]}-#{options[:run_id]}", **common) unless phase == ROLLING
+        unless phase == ROLLING
+          return PhaseRun.new(kase, lane, scope: "#{lane.name}-#{options[:runner]}-#{options[:run_id]}", sha: options[:sha] || kase.start_sha, **common)
+        end
 
         rolling = Rolling.new(kase, results_dir: options[:results], work_root: options[:work])
         step, sha = options[:sha] ? [Integer(options[:step]), options[:sha]] : rolling.next_step
@@ -565,6 +589,8 @@ module Bench
             opts.on("--rolling") { options[:rolling] = true }
             opts.on("--sample") { options[:sample] = true }
             opts.on("--sha SHA") { options[:sha] = it }
+            opts.on("--seed-sha SHA") { options[:seed_sha] = it }
+            opts.on("--warm-sha SHA") { options[:warm_sha] = it }
             opts.on("--step N") { options[:step] = it }
             opts.on("--cache-scope SCOPE") { options[:cache_scope] = it }
             opts.on("--cli TAG") { options[:cli] = it }

@@ -16,4 +16,4 @@ PATH = "${BENCH_DIR}/overlay/greptime-toolchain/bin:${PATH}"
 RUSTFLAGS = "-C link-arg=-fuse-ld=mold"
 
 [runs]
-boringcache-cargo-plus = ["blacksmith-16"]
+boringcache-cargo-plus = ["github", "blacksmith-8", "blacksmith-16"]
