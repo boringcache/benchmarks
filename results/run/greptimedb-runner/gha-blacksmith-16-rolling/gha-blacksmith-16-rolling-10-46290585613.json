@@ -1,0 +1,51 @@
+{
+  "adapter_command": "run",
+  "case": "greptimedb-runner",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 10,
+  "scope": "gha-blacksmith-16-rolling",
+  "cache_scope": "gha-blacksmith-16-rolling",
+  "cache_seeded": false,
+  "repo": "GreptimeTeam/greptimedb",
+  "sha": "c7752a3ce635daf32a08a412023bce211d21303e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46290585613",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": "run-greptimedb-runner-gha-blacksmith-16-rolling-9",
+  "cache_restore_tracked": true,
+  "seconds": 548.334,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 627
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "fa155c26b96289611632cd79280201da16e27567",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T17:38:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46290585613/job/141433307340",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-29T17:37:53Z",
+  "job_completed_at": "2026-11-29T17:47:44Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 591.0
+}
