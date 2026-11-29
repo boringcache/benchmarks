@@ -1,0 +1,17 @@
+repo = "GreptimeTeam/greptimedb"
+branch = "main"
+start_sha = "8c861ced8b3287fec2277724658b68c9607fad13"
+script = ["ruby", "overlay/build.rb"]
+prepare = [
+  "mkdir -p cargo-registry cargo-git",
+  "mise trust && mise install",
+  "ruby overlay/prepare.rb",
+]
+check = 'test -x upstream/target/nightly/greptime && file upstream/target/nightly/greptime | grep -Eq "ELF.*x86-64"'
+
+[env]
+CARGO_REGISTRY_CACHE = "${BENCH_DIR}/cargo-registry"
+CARGO_GIT_CACHE = "${BENCH_DIR}/cargo-git"
+
+[runs]
+boringcache-cargo-plus = ["blacksmith-16"]

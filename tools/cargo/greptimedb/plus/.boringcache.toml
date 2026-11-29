@@ -1,0 +1,27 @@
+workspace = "boringcache/benchmarks"
+
+[entries.cargo-registry-cache]
+tag = "greptimedb-native-registry-cache"
+
+[entries.cargo-registry-index]
+tag = "greptimedb-native-registry-index"
+
+[entries.cargo-git-db]
+tag = "greptimedb-native-git-db"
+
+[entries.cargo-target]
+kind = "cargo-target"
+tag = "greptimedb-native-cargo-target"
+path = "target"
+
+[profiles.cargo-product]
+entries = ["cargo-registry-cache", "cargo-registry-index", "cargo-git-db", "cargo-target"]
+
+[adapters.cargo]
+tag = "greptimedb-native-compiler"
+profiles = ["cargo-product"]
+compiler-cache = "sccache"
+fail-on-cache-error = true
+no-git = true
+metadata-hints = ["benchmark=greptimedb", "upstream-job=nightly"]
+command = ["cargo", "build", "-p", "cmd", "--locked", "--profile", "nightly", "--features", "servers/dashboard", "--bin", "greptime"]
