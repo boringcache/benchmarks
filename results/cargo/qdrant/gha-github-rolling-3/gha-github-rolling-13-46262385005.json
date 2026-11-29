@@ -1,0 +1,50 @@
+{
+  "adapter_command": "cargo",
+  "case": "qdrant",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 13,
+  "scope": "gha-github-rolling-3",
+  "cache_scope": "gha-github-rolling-3",
+  "cache_seeded": false,
+  "repo": "qdrant/qdrant",
+  "sha": "00ec0dcd9d1e11b0b8c8e227bb47567f48549ca0",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46262385005",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 254.749,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "7c248ec42b655600c4ebfafa86b961cda602f303",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T12:29:36Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46262385005/job/141344999866",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-29T12:28:44Z",
+  "job_completed_at": "2026-11-29T12:33:56Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 312.0
+}
