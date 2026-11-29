@@ -1,0 +1,61 @@
+{
+  "adapter_command": "docker",
+  "case": "honeybeepf-llm",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 40,
+  "scope": "ghcr-github-rolling",
+  "cache_scope": "ghcr-github-rolling",
+  "cache_seeded": false,
+  "repo": "honeybee-studio/honeybeepf-llm",
+  "sha": "ac05f6e78f25f31fd8051c39adf8e4126160b269",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46232712701",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 234.034,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-98852155-1172-4d8e-8a13-2717e6c9676d",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-98852155-1172-4d8e-8a13-2717e6c9676d0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "ac9221790f5c926bcb6a5c209a5bb300bd09a8ed",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-29T06:17:24Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46232712701/job/141252008108",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-29T06:16:49Z",
+  "job_completed_at": "2026-11-29T06:21:31Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 282.0
+}
