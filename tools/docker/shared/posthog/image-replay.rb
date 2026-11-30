@@ -19,6 +19,9 @@ module PostHogImageReplay
     adapter = plan.fetch("adapters").fetch("docker")
     command = adapter.fetch("command")
     PostHogReplayPlus.prepare(command) if Array(adapter["tool-cache"]).any? { it.start_with?("turbo:") }
+    if env["BENCH_LANE"] == "boringcache-docker-plus-luxor-8x32"
+      plan.fetch("remotes").fetch("luxor").fetch("worker")["binary"] = env.fetch("POSTHOG_LUXOR_WORKER")
+    end
     if parent
       command.insert(-2, "--build-arg", "BASE_IMAGE=#{base_image(image_case, parent, env)}")
     end
