@@ -64,8 +64,8 @@ jobs:
           cli-version: runner
           mode: artifact
           trust-policy: publish
-          fail-on-cache-error: true
           artifact-command: push
+          artifact-workspace: boringcache/benchmarks
           artifact-path: web-test-compile.tar
           artifact-name: web-test-${{ inputs.sha }}
           artifact-retention-days: 1
@@ -89,8 +89,8 @@ jobs:
           cli-version: runner
           mode: artifact
           trust-policy: restore
-          fail-on-cache-error: true
           artifact-command: pull
+          artifact-workspace: boringcache/benchmarks
           artifact-id: ${{ needs.producer.outputs.artifact }}
           artifact-path: web-test-compile.tar
       - name: Restore outputs and generate Prisma

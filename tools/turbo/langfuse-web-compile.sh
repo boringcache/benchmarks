@@ -44,6 +44,7 @@ case "${1:?expected seed, compile, pack, restore or generate}" in
     for output in packages/*/dist worker/dist web/dist; do
       if [[ -d "$output" ]]; then outputs+=("$output"); fi
     done
+    du -sh "${outputs[@]}"
     tar -cf "$archive" "${outputs[@]}" -C "$RUNNER_TEMP" web-compile-identity.txt
     wc -c < "$archive"
     ;;

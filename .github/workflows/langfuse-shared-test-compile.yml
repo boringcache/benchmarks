@@ -1,4 +1,4 @@
-name: Langfuse web test compile replay
+name: Langfuse five-revision web test compile replay
 
 on:
   push:
