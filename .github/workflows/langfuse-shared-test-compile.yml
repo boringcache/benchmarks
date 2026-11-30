@@ -1,0 +1,53 @@
+name: Langfuse web test compile replay
+
+on:
+  push:
+    branches: [langfuse-shared-test-compile]
+    paths: [.github/workflows/langfuse-shared-test-compile.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      TURBO_SEED_TAG: langfuse-web-compile-seed-linux-x64-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/langfuse-web-compile/
+            /tools/turbo/langfuse-web-compile.sh
+      - uses: ./.github/actions/langfuse-web-compile
+        with:
+          sha: 55a26f28a2ac3ae01cedfa097cd60b3375ee023d
+      - name: Seed the common starting cache
+        run: time bash tools/turbo/langfuse-web-compile.sh seed
+
+  qualification:
+    name: Revision 1
+    needs: seed
+    uses: ./.github/workflows/langfuse-web-compile-revision.yml
+    with:
+      sha: 97d34227406e8dc2631557deab449a4032a1762c
+
+  replay:
+    name: Revision ${{ matrix.step }}
+    needs: qualification
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {step: 2, sha: 08e4e0a8898e583efed1b2e01104249b2a936006}
+          - {step: 3, sha: 3b3d3f2a39afb32230389592e1bc99fced9a0451}
+          - {step: 4, sha: 59ac76e987d66740c72ace2ba41de295212ea3e4}
+          - {step: 5, sha: 0c1e7443d344044e1d7e631068bccf61f9f0680e}
+    uses: ./.github/workflows/langfuse-web-compile-revision.yml
+    with:
+      sha: ${{ matrix.sha }}

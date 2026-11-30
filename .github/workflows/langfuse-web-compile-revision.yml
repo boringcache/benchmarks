@@ -1,0 +1,101 @@
+name: Langfuse shared web compile revision
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
+  TURBO_SEED_TAG: langfuse-web-compile-seed-linux-x64-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  control:
+    name: Control · ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix: &modes
+        mode: [plain, azure, redis-cluster]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: &checkout
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/langfuse-web-compile/
+            /tools/turbo/langfuse-web-compile.sh
+      - uses: ./.github/actions/langfuse-web-compile
+        with:
+          sha: ${{ inputs.sha }}
+      - name: Compile
+        run: time bash tools/turbo/langfuse-web-compile.sh compile
+      - name: Generate the mode-specific build
+        env:
+          DEPLOY_MODE: ${{ matrix.mode }}
+        run: time bash tools/turbo/langfuse-web-compile.sh generate
+
+  producer:
+    name: Shared compile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      artifact: ${{ steps.publish.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: *checkout
+      - uses: ./.github/actions/langfuse-web-compile
+        with:
+          sha: ${{ inputs.sha }}
+      - name: Compile
+        run: time bash tools/turbo/langfuse-web-compile.sh compile
+      - name: Pack test build outputs
+        run: time bash tools/turbo/langfuse-web-compile.sh pack
+      - id: publish
+        uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          cli-version: runner
+          mode: artifact
+          trust-policy: publish
+          fail-on-cache-error: true
+          artifact-command: push
+          artifact-path: web-test-compile.tar
+          artifact-name: web-test-${{ inputs.sha }}
+          artifact-retention-days: 1
+
+  consumer:
+    name: Shared result · ${{ matrix.mode }}
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix: *modes
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: *checkout
+      - uses: ./.github/actions/langfuse-web-compile
+        with:
+          sha: ${{ inputs.sha }}
+      - uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          cli-version: runner
+          mode: artifact
+          trust-policy: restore
+          fail-on-cache-error: true
+          artifact-command: pull
+          artifact-id: ${{ needs.producer.outputs.artifact }}
+          artifact-path: web-test-compile.tar
+      - name: Restore outputs and generate Prisma
+        run: time bash tools/turbo/langfuse-web-compile.sh restore
+      - name: Generate the mode-specific build
+        env:
+          DEPLOY_MODE: ${{ matrix.mode }}
+        run: time bash tools/turbo/langfuse-web-compile.sh generate

@@ -1,0 +1,48 @@
+name: Prepare a Langfuse web compile
+description: Check out a pinned revision and install its build tools
+
+inputs:
+  sha:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: langfuse/langfuse
+        ref: ${{ inputs.sha }}
+        path: source
+        persist-credentials: false
+    - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+      with:
+        node-version: 24.22.1
+        package-manager-cache: false
+    - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b
+      with:
+        working-directory: source
+        install: false
+        cache: false
+    - name: Install dependencies and record runner
+      shell: bash
+      working-directory: source
+      env:
+        NODE_ENV: test
+      run: |
+        test "$(nproc)" = 4
+        test "$(uname -m)" = x86_64
+        lscpu | grep -E '^(Architecture|CPU\(s\)|Model name):'
+        node --version
+        pnpm --version
+        pnpm install --frozen-lockfile
+        bash scripts/ci/write-web-test-env.sh .env.dev.example .env
+    - name: Install BoringCache CLI
+      shell: bash
+      run: |
+        mkdir "$RUNNER_TEMP/boringcache"
+        cd "$RUNNER_TEMP/boringcache"
+        release=https://github.com/boringcache/cli/releases/download/v1.50.0
+        curl --fail --silent --show-error --location --retry 3 --remote-name-all "$release/SHA256SUMS" "$release/boringcache-linux-amd64"
+        sha256sum --check --ignore-missing SHA256SUMS
+        install -m 0755 boringcache-linux-amd64 boringcache
+        echo "$PWD" >> "$GITHUB_PATH"
