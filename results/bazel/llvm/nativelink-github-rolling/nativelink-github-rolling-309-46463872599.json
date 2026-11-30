@@ -1,0 +1,50 @@
+{
+  "adapter_command": "bazel",
+  "case": "llvm",
+  "lane": "nativelink",
+  "provider": "nativelink",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 309,
+  "scope": "nativelink-github-rolling",
+  "cache_scope": "nativelink-github-rolling",
+  "cache_seeded": false,
+  "repo": "llvm/llvm-project",
+  "sha": "794e0f09e5f5ed0598c1fd2643f9d499dc6a5904",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46463872599",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3281.736,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "e2212384713d9c51b5da7a770d312781b31ced25",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T16:39:41Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46463872599/job/142008076992",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T16:38:06Z",
+  "job_completed_at": "2026-11-30T17:34:26Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 3380.0
+}
