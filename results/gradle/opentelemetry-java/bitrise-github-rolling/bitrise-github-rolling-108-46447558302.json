@@ -1,0 +1,51 @@
+{
+  "adapter_command": "gradle",
+  "case": "opentelemetry-java",
+  "lane": "bitrise",
+  "provider": "bitrise",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 108,
+  "scope": "bitrise-github-rolling",
+  "cache_scope": "bitrise-github-rolling",
+  "cache_seeded": false,
+  "repo": "open-telemetry/opentelemetry-java",
+  "sha": "acad35a16aa6de801ca6b1aa501fc55f950dffd1",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46447558302",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 851.618,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "03f79dfc5f675d684679ce89c6da92f2f0c7421a",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T15:13:36Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46447558302/job/141949523766",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T15:13:05Z",
+  "job_completed_at": "2026-11-30T15:27:52Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 887.0
+}
