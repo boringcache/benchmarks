@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "firecrawl",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 13,
+  "scope": "gha-plus-github-arm-rolling-3",
+  "cache_scope": "gha-plus-github-arm-rolling-3",
+  "cache_seeded": false,
+  "repo": "firecrawl/firecrawl",
+  "sha": "569d60ae17b43399b040db8d09b15402cf8de169",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46430250095",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-firecrawl-gha-plus-github-arm-rolling-3-12",
+  "cache_restore_tracked": true,
+  "seconds": 307.57,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 93
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-97b75d8d-027e-4cf0-bb84-4241c32000ee",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-97b75d8d-027e-4cf0-bb84-4241c32000ee0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "67f0e36a4ee4751b45cdb235ed9388d8ff24b791",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T13:38:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46430250095/job/141888345081",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T13:38:22Z",
+  "job_completed_at": "2026-11-30T13:47:13Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 531.0,
+  "post_job_save_seconds": 140.851
+}
