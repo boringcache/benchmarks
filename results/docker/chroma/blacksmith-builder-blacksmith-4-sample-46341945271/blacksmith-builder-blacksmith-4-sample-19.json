@@ -1,0 +1,63 @@
+{
+  "adapter_command": "docker",
+  "case": "chroma",
+  "lane": "blacksmith-builder",
+  "provider": "blacksmith",
+  "level": "base",
+  "runner": "blacksmith-4",
+  "runner_label": "blacksmith-4vcpu-ubuntu-2404",
+  "machine": "blacksmith 4c",
+  "phase": "sample",
+  "step": 19,
+  "scope": "blacksmith-builder-blacksmith-4-sample-46341945271",
+  "cache_scope": "blacksmith-builder-blacksmith-4-sample",
+  "cache_seeded": null,
+  "repo": "chroma-core/chroma",
+  "sha": "de23e66316caa9edbc571427c9d9e617a8abf458",
+  "cache_save_timing": "post-job",
+  "cadence": "sample",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46341945271",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 2169.146,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 4,
+      "memory_mb": 15788,
+      "disk_gb": 149,
+      "disk_free_gb": 80
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "blacksmith-mx2nro8t",
+      "driver": "remote",
+      "nodes": [
+        {
+          "name": "blacksmith-mx2nro8t0",
+          "endpoint": "tcp://127.0.0.1:1234"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "bf5d0bca295dab4de1b02613780f13c62f77579d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T02:37:58Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46341945271/job/141595702925",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T02:37:40Z",
+  "job_completed_at": "2026-11-30T03:14:14Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 2194.0,
+  "post_job_save_seconds": 2.186
+}
