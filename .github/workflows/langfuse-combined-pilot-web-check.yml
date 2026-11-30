@@ -1,0 +1,52 @@
+name: Langfuse combined pilot ARM64 web check
+
+on:
+  push:
+    branches: [langfuse-native-addon-replay]
+    paths: [.github/workflows/langfuse-combined-pilot-web-check.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  web:
+    name: Build and verify the fork branch
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    env:
+      BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/shared/swap.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: boringcache/langfuse
+          ref: fa8d15cb28d4690bd246532813a6ac95c9dbab2b
+          path: source
+          persist-credentials: false
+      - name: Prepare the runner and isolate cache tags
+        run: |
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" = 4
+          bash tools/shared/swap.sh
+          cd source
+          scope="combined-pilot-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          sed -e "s/langfuse-web-image-linux-arm64/langfuse-web-image-linux-arm64-$scope/g" \
+              -e "s/langfuse-web-tasks-linux-arm64/langfuse-web-tasks-linux-arm64-$scope/g" \
+              .boringcache.toml > .boringcache.pilot.toml
+          mv .boringcache.pilot.toml .boringcache.toml
+          echo "NEXT_PUBLIC_BUILD_ID=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Build and load the web image
+        uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          working-directory: source
+          mode: docker
+          trust-policy: publish
+          fail-on-cache-error: true
+      - name: Verify web image and service health
+        working-directory: source
+        run: bash scripts/ci/verify-web-cache-image.sh
