@@ -97,18 +97,19 @@
 
 | Lane | Cache backend | Runner | Cache from | Before | After | Source CPU | Consumer CPU | Version | Samples | Failed | Restore before s | Install s | Save s | Save network MB | Restore after s | Restore after network MB | Cache MB | Cache files |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| actions-cache | blacksmith | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 6.1.0 | 7 | 0 | 0.938 | 2.971 | 1.602 | 82 | 1.01 | 82 | 190 | 19550 |
+| actions-cache | blacksmith | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 6.1.0 | 8 | 0 | 0.907 | 2.976 | 1.601 | 82 | 0.942 | 82 | 190 | 19550.0 |
 | actions-cache | blacksmith | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | Intel(R) Xeon(R) Processor | 6.1.0 | 1 | 0 | 0.828 | 2.316 | 1.567 | 82 | 0.803 | 82 | 190 | 19550 |
 | actions-cache | blacksmith | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | Intel(R) Xeon(R) Processor | AMD EPYC | 6.1.0 | 1 | 0 | 0.844 | 1.837 | 1.554 | 82 | 0.827 | 82 | 190 | 19550 |
 | actions-cache | depot | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 | AMD EPYC 9R45 96-Core Processor | 6.1.0 | 1 | 0 | 1.6 | 2.185 | 1.648 | 85 | 1.214 | 85 | 190 | 19550 |
-| actions-cache | depot | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 6.1.0 | 8 | 0 | 1.105 | 2.532 | 1.644 | 85 | 1.089 | 86 | 190 | 19550.0 |
+| actions-cache | depot | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 6.1.0 | 9 | 0 | 1.087 | 2.562 | 1.592 | 85 | 1.072 | 86 | 190 | 19550 |
 | actions-cache | github | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 6.1.0 | 3 | 0 | 1.946 | 4.208 | 2.523 | 86 | 1.8 | 86 | 190 | 19550 |
 | actions-cache | github | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 9V74 80-Core Processor | 6.1.0 | 2 | 0 | 2.741 | 5.256 | 3.281 | 86 | 2.519 | 86 | 190 | 19550.0 |
+| actions-cache | github | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | INTEL(R) XEON(R) PLATINUM 8573C | 6.1.0 | 1 | 0 | 2.943 | 7.985 | 3.238 | 86 | 1.711 | 86 | 190 | 19550 |
 | actions-cache | github | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 6.1.0 | 2 | 0 | 2.325 | 5.791 | 3.242 | 86 | 2.205 | 86 | 190 | 19550.0 |
 | actions-cache | github | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 9V74 80-Core Processor | AMD EPYC 9V74 80-Core Processor | 6.1.0 | 2 | 1 | 3.191 | 4.155 | 4.497 | 86 | 3.376 | 86 | 190 | 19550 |
-| actions-cache | github | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 6.1.0 | 7 | 0 | 2.185 | 4.208 | 2.772 | 86 | 2.105 | 82 | 190 | 19550 |
+| actions-cache | github | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 6.1.0 | 8 | 0 | 2.315 | 4.369 | 2.907 | 86 | 2.04 | 82 | 190 | 19550.0 |
 | actions-cache | github | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 9V74 80-Core Processor | AMD EPYC | 6.1.0 | 1 | 0 | 3.191 | 4.155 | 4.497 | 86 | 2.103 | 82 | 190 | 19550 |
-| actions-cache | github | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 6.1.0 | 8 | 0 | 2.337 | 3.003 | 2.418 | 82 | 2.127 | 82 | 190 | 19550.0 |
+| actions-cache | github | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 6.1.0 | 9 | 0 | 2.207 | 3.007 | 2.4 | 82 | 2.141 | 82 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.43.1 | 1 | 0 | 2.884 | 2.502 | 3.857 | 7 | 3.618 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.43.2 | 1 | 0 | 3.262 | 2.924 | 3.767 | 5 | 3.14 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.44.0 | 1 | 0 | 3.957 | 2.602 | 3.885 | 5 | 3.46 | 84 | 190 | 19550 |
@@ -116,6 +117,7 @@
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.46.0 | 1 | 0 | 4.063 | 2.183 | 3.316 | 5 | 3.704 | 85 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.47.0 | 1 | 0 | 3.872 | 2.824 | 2.925 | 5 | 6.968 | 86 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.48.2 | 3 | 0 | 3.734 | 2.453 | 3.536 | 5 | 3.696 | 84 | 190 | 19550 |
+| boringcache | boringcache | blacksmith 4c | blacksmith-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.50.0 | 1 | 0 | 3.604 | 2.246 | 3.366 | 7 | 3.351 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.43.2 | 1 | 0 | 4.634 | 4.385 | 3.984 | 5 | 3.136 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.45.0 | 1 | 0 | 2.377 | 3.752 | 2.18 | 5 | 3.602 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.47.0 | 1 | 0 | 2.302 | 4.502 | 2.161 | 5 | 7.24 | 86 | 190 | 19550 |
@@ -123,6 +125,7 @@
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | Intel(R) Xeon(R) Processor | 1.43.1 | 1 | 0 | 6.453 | 4.199 | 4.154 | 5 | 3.092 | 87 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 9V74 80-Core Processor | AMD EPYC | 1.44.0 | 1 | 0 | 3.09 | 3.521 | 2.28 | 5 | 3.518 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC | 1.48.2 | 2 | 0 | 4.232 | 5.12 | 3.538 | 5 | 3.531 | 84 | 190 | 19550.0 |
+| boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC | 1.50.0 | 1 | 0 | 4.06 | 5.451 | 3.025 | 5 | 3.677 | 84 | 190 | 19550 |
 | boringcache | boringcache | blacksmith 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | Intel(R) Xeon(R) Processor | 1.46.0 | 1 | 0 | 3.802 | 3.399 | 2.902 | 5 | 6.948 | 87 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 | AMD EPYC 9R45 96-Core Processor | 1.43.1 | 1 | 0 | 2.144 | 2.315 | 2.317 | 5 | 1.741 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.43.2 | 1 | 0 | 1.673 | 2.905 | 2.156 | 5 | 1.589 | 88 | 190 | 19550 |
@@ -131,6 +134,7 @@
 | boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.46.0 | 1 | 0 | 1.686 | 2.429 | 1.899 | 5 | 1.52 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.47.0 | 1 | 0 | 2.118 | 2.433 | 1.754 | 5 | 1.799 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.48.2 | 3 | 0 | 1.664 | 2.873 | 1.643 | 5 | 1.608 | 88 | 190 | 19550 |
+| boringcache | boringcache | depot 4c | depot-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.50.0 | 1 | 0 | 1.565 | 2.53 | 2.74 | 5 | 3.86 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.43.1 | 1 | 0 | 6.453 | 4.199 | 4.154 | 5 | 1.62 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.43.2 | 1 | 0 | 4.634 | 4.385 | 3.984 | 5 | 1.758 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.45.0 | 1 | 0 | 2.377 | 3.752 | 2.18 | 5 | 1.492 | 88 | 190 | 19550 |
@@ -139,6 +143,7 @@
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 9V74 80-Core Processor | AMD EPYC 9R45 96-Core Processor | 1.44.0 | 1 | 0 | 3.09 | 3.521 | 2.28 | 5 | 1.571 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 9R45 96-Core Processor | 1.46.0 | 1 | 0 | 3.802 | 3.399 | 2.902 | 5 | 1.38 | 88 | 190 | 19550 |
 | boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 9R45 96-Core Processor | 1.48.2 | 2 | 0 | 4.232 | 5.12 | 3.538 | 5 | 1.772 | 89 | 190 | 19550.0 |
+| boringcache | boringcache | depot 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 9R45 96-Core Processor | 1.50.0 | 1 | 0 | 4.06 | 5.451 | 3.025 | 5 | 1.963 | 88 | 190 | 19550 |
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.43.2 | 1 | 0 | 4.634 | 4.385 | 3.984 | 5 | 2.485 | 88 | 190 | 19550 |
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.48.2 | 1 | 0 | 5.644 | 4.689 | 3.696 | 5 | 4.941 | 88 | 190 | 19550 |
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC 9V45 96-Core Processor | 1.43.1 | 1 | 0 | 6.453 | 4.199 | 4.154 | 5 | 2.501 | 88 | 190 | 19550 |
@@ -148,6 +153,7 @@
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 7763 64-Core Processor | 1.46.0 | 1 | 0 | 3.802 | 3.399 | 2.902 | 5 | 5.779 | 88 | 190 | 19550 |
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 7763 64-Core Processor | 1.48.2 | 1 | 0 | 3.069 | 5.219 | 2.579 | 5 | 2.062 | 88 | 190 | 19550 |
 | boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 9V45 96-Core Processor | 1.48.2 | 1 | 0 | 5.394 | 5.02 | 4.497 | 5 | 3.514 | 88 | 190 | 19550 |
+| boringcache | boringcache | github 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC 9V74 80-Core Processor | 1.50.0 | 1 | 0 | 4.06 | 5.451 | 3.025 | 5 | 5.989 | 88 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.43.1 | 1 | 0 | 6.453 | 4.199 | 4.154 | 5 | 3.977 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.43.2 | 1 | 0 | 4.634 | 4.385 | 3.984 | 5 | 2.561 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 7763 64-Core Processor | AMD EPYC | 1.45.0 | 1 | 0 | 2.377 | 3.752 | 2.18 | 5 | 2.618 | 84 | 190 | 19550 |
@@ -155,12 +161,14 @@
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | AMD EPYC 9V74 80-Core Processor | AMD EPYC | 1.44.0 | 1 | 0 | 3.09 | 3.521 | 2.28 | 5 | 2.619 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC | 1.46.0 | 1 | 0 | 3.802 | 3.399 | 2.902 | 5 | 2.672 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC | 1.48.2 | 2 | 0 | 4.232 | 5.12 | 3.538 | 5 | 1.791 | 84 | 190 | 19550.0 |
+| boringcache | boringcache | namespace 4c | github | 85cc1449181c | bcbf3651da6d | INTEL(R) XEON(R) PLATINUM 8573C | AMD EPYC | 1.50.0 | 1 | 0 | 4.06 | 5.451 | 3.025 | 5 | 4.337 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.43.1 | 1 | 0 | 2.814 | 2.854 | 2.798 | 5 | 2.185 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.43.2 | 1 | 0 | 2.94 | 3.232 | 2.4 | 5 | 2.163 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.44.0 | 1 | 0 | 2.942 | 3.695 | 2.305 | 5 | 2.157 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.45.0 | 1 | 0 | 3.11 | 2.773 | 2.357 | 5 | 2.951 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.46.0 | 1 | 0 | 3.358 | 3.326 | 2.322 | 5 | 2.622 | 84 | 190 | 19550 |
 | boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.48.2 | 3 | 0 | 1.979 | 3.213 | 1.663 | 5 | 2.115 | 84 | 190 | 19550 |
+| boringcache | boringcache | namespace 4c | namespace-4 | 85cc1449181c | bcbf3651da6d | AMD EPYC | AMD EPYC | 1.50.0 | 1 | 0 | 1.916 | 2.508 | 1.899 | 15 | 2.189 | 84 | 190 | 19550 |
 
 ## posthog-pnpm
 
