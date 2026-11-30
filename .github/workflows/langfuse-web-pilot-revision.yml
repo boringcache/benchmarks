@@ -1,0 +1,92 @@
+name: Langfuse web pilot revision
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  web:
+    strategy:
+      fail-fast: false
+      matrix:
+        cache: [boringcache, github]
+    name: ARM64 (${{ matrix.cache }})
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 24
+    env:
+      BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
+      CACHE_SCOPE: pilot-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/shared/swap.sh
+      - name: Check out Langfuse
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: langfuse/langfuse
+          ref: ${{ inputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Check out the pilot recipe
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: boringcache/langfuse
+          ref: 71fd6f9ce783949aacfbfc582b3f95c5fc984848
+          path: pilot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.boringcache.toml
+            /.dockerignore
+            /web/Dockerfile
+            /scripts/ci/verify-web-cache-image.sh
+      - name: Prepare the web image recipe
+        run: |
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" = 4
+          lscpu | grep -E '^(Architecture|CPU\(s\)|Model name):'
+          bash tools/shared/swap.sh
+          install -m 644 pilot/.dockerignore source/.dockerignore
+          install -m 644 pilot/web/Dockerfile source/web/Dockerfile
+          install -m 644 pilot/scripts/ci/verify-web-cache-image.sh source/scripts/ci/verify-web-cache-image.sh
+          sed -e "s/langfuse-web-image-linux-arm64/langfuse-web-image-linux-arm64-$CACHE_SCOPE/g" \
+              -e "s/langfuse-web-tasks-linux-arm64/langfuse-web-tasks-linux-arm64-$CACHE_SCOPE/g" \
+              pilot/.boringcache.toml > source/.boringcache.toml
+          echo "NEXT_PUBLIC_BUILD_ID=$(git -C source rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Set up native BuildKit
+        if: matrix.cache == 'github'
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Build and load web image (GitHub layer cache)
+        if: matrix.cache == 'github'
+        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf
+        with:
+          context: source
+          file: source/web/Dockerfile
+          platforms: linux/arm64
+          build-args: NEXT_PUBLIC_BUILD_ID
+          provenance: false
+          sbom: false
+          tags: langfuse-web-cache-pilot:local
+          load: true
+          cache-from: type=gha,scope=langfuse-web-${{ env.CACHE_SCOPE }}
+          cache-to: type=gha,scope=langfuse-web-${{ env.CACHE_SCOPE }},mode=max,ignore-error=false
+      - name: Build and load web image (BoringCache)
+        if: matrix.cache == 'boringcache'
+        uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          working-directory: source
+          mode: docker
+          trust-policy: publish
+          fail-on-cache-error: true
+      - name: Verify web image and service health
+        working-directory: source
+        run: bash scripts/ci/verify-web-cache-image.sh
