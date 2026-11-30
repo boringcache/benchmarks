@@ -7,6 +7,3 @@ runners = ["blacksmith-16"]
 
 [env]
 RISINGWAVE_EXTENDED_MOUNTS = "1"
-
-[warm.env]
-RISINGWAVE_CACHE_SEED = "46417321180"

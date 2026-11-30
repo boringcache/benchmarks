@@ -1,7 +1,7 @@
 repo = "risingwavelabs/risingwave"
 branch = "main"
-start_sha = "f8887c909677281ed9953448e3de45316b379a17"
-rolling_series = 2
+start_sha = "7a92b4ab030bccd0b53d9b7a19c3829b6fd117d1"
+rolling_series = 202611301
 setup = ["ghcr"]
 prepare = [
   'git -C upstream submodule update --init java/debezium',
@@ -11,6 +11,5 @@ prepare = [
 check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && ruby overlay/check-playground.rb'
 
 [runs]
-ghcr-min = ["blacksmith-16"]
 boringcache-docker-plus = ["blacksmith-16"]
 boringcache-risingwave-mounts = ["blacksmith-16"]

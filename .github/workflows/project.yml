@@ -43,7 +43,7 @@ on:
 run-name: ${{ inputs.tool }} - ${{ inputs.project }}${{ inputs.mode != 'fresh' && format(' ({0})', inputs.mode) || '' }}${{ inputs.step && format(' step {0}', inputs.step) || '' }}${{ inputs.cli && format(' [{0}]', inputs.cli) || '' }}
 
 concurrency:
-  group: ${{ (inputs.mode == 'rolling' || inputs.mode == 'sample') && format('rolling-{0}-{1}', inputs.tool, inputs.project) || format('run-{0}', github.run_id) }}
+  group: ${{ (inputs.mode == 'rolling' || inputs.mode == 'sample') && format('rolling-{0}-{1}{2}', inputs.tool, inputs.project, github.ref == 'refs/heads/risingwave-mount-rolling' && '-mount-evaluation' || '') || format('run-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -78,6 +78,22 @@ jobs:
           SHA: ${{ inputs.sha }}
           REF: ${{ github.ref }}
         run: |
+          if [ "$ROLLING" = true ] && [ "$REF" = refs/heads/risingwave-mount-rolling ] && [ "$TOOL" = Docker ] && [ "$PROJECT" = risingwave ]; then
+            case "$STEP" in
+              0) sha=7a92b4ab030bccd0b53d9b7a19c3829b6fd117d1 ;;
+              1) sha=efe40c2ae43ed825835597767e70749a973ea90c ;;
+              2) sha=056dde65bb16619e680a7dd13d52893b39af97cb ;;
+              *) echo "::error::Choose rolling step 0, 1, or 2."; exit 1 ;;
+            esac
+            series=$(bundle exec ruby -rtoml-rb -e 'puts TomlRB.load_file("tools/docker/risingwave/case.toml").fetch("rolling_series")')
+            matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" --runner blacksmith-16)
+            matrix=$(jq -c --arg sha "$sha" --arg step "$STEP" --arg series "$series" '
+              map(.sha = $sha | .step = $step | .cache_scope = "\(.lane)-\(.runner)-rolling-\($series)" |
+                .continues = (if $step == "0" then "" else "true" end))
+            ' <<< "$matrix")
+            echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if { [ -n "$ROLLING" ] || [ -n "$SAMPLE" ]; } && [ "$REF" != refs/heads/main ]; then
             echo "::error::Rolling and sample runs continue the series on main: they read its records, publish records only to main and write its cache scopes. Dispatch them with --ref main; this run used $REF."
             exit 1
@@ -92,7 +108,7 @@ jobs:
 
   cold:
     needs: plan
-    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' && !(inputs.mode == 'fresh' && github.ref == 'refs/heads/risingwave-cache-mounts' && inputs.project == 'risingwave' && inputs.lane == 'boringcache-risingwave-mounts') }}
+    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' }}
     name: "${{ inputs.mode == 'preflight' && 'preflight' || 'cold' }}: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 180
