@@ -1,0 +1,76 @@
+diff --git a/.dockerignore b/.dockerignore
+index 7a1df6e..b36012b 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -16,3 +16,23 @@ README.md
+ ai-gateway/target
+ packages/native/target
+ packages/native/*.node
++
++# `turbo prune` copies whole workspace directories into the build. Nothing the
++# images build or run reads the files below, so editing them must not
++# invalidate the web and worker builds.
++web/Dockerfile
++worker/Dockerfile
++**/AGENTS.md
++**/CLAUDE.md
++**/__tests__
++**/__e2e__
++**/*.servertest.ts
++**/*.clienttest.ts
++**/*.clienttest.tsx
++**/*.test.ts
++**/*.test.tsx
++**/*.spec.ts
++**/*.spec.tsx
++**/*.stories.tsx
++web/.storybook
++packages/native/proptest-regressions
+diff --git a/web/Dockerfile b/web/Dockerfile
+index 6915513..cca235a 100644
+--- a/web/Dockerfile
++++ b/web/Dockerfile
+@@ -145,6 +145,8 @@ RUN /usr/local/go/bin/go install -trimpath -tags 'clickhouse' -ldflags='-s -w' \
+ # CLICKHOUSE_AUTH_MODE=jwt run through this wrapper around the same driver.
+ # Its unit tests run here, for the build platform, because no CI job has a Go
+ # toolchain.
++COPY packages/shared/clickhouse/jwt-migrate/go.mod packages/shared/clickhouse/jwt-migrate/go.sum /src/clickhouse-jwt-migrate/
++RUN cd /src/clickhouse-jwt-migrate && /usr/local/go/bin/go mod download
+ COPY packages/shared/clickhouse/jwt-migrate /src/clickhouse-jwt-migrate
+ RUN cd /src/clickhouse-jwt-migrate && \
+     GOOS= GOARCH= /usr/local/go/bin/go test ./... && \
+@@ -230,11 +232,6 @@ ENV SENTRY_ORG=$SENTRY_ORG
+ ARG SENTRY_PROJECT
+ ENV SENTRY_PROJECT=$SENTRY_PROJECT
+
+-# Accept build id as NEXT_PUBLIC_BUILD_ID
+-ARG NEXT_PUBLIC_BUILD_ID
+-ENV NEXT_PUBLIC_BUILD_ID=$NEXT_PUBLIC_BUILD_ID
+-ENV SENTRY_RELEASE=$NEXT_PUBLIC_BUILD_ID
+-
+ # Copy source code of isolated subworkspace
+ COPY --from=pruner /app/out/full/ .
+
+@@ -258,7 +255,21 @@ ENV NEXT_MANUAL_SIG_HANDLE true
+ # set the CI flag to true to get CI specific logs
+ ENV CI true
+
+-RUN NODE_OPTIONS='--max-old-space-size-percentage=75' turbo run build --filter=web...
++# Dependency outputs are independent of the web build ID. Turbo restores
++# those outputs when the pruned source layer changes.
++ARG TARGETARCH
++RUN --mount=type=cache,id=langfuse-web-turbo-cache-${TARGETARCH},target=/app/.turbo/cache,sharing=locked \
++    NODE_OPTIONS='--max-old-space-size-percentage=75' turbo run build --filter='web^...'
++
++ARG NEXT_PUBLIC_BUILD_ID
++ENV NEXT_PUBLIC_BUILD_ID=$NEXT_PUBLIC_BUILD_ID
++ENV SENTRY_RELEASE=$NEXT_PUBLIC_BUILD_ID
++
++# .next/cache holds the Turbopack build cache and the incremental type-check
++# state. Both are keyed on file contents, so a cache from an older commit only
++# skips work for modules that did not change.
++RUN --mount=type=cache,id=langfuse-web-next-cache-${TARGETARCH},target=/app/web/.next/cache,sharing=locked \
++    NODE_OPTIONS='--max-old-space-size-percentage=75' pnpm --filter=web run build
+
+ # Next copies .next/server/pages into the standalone output wholesale, including
+ # the *.nft.json build traces (~300MB) that server.js never reads.

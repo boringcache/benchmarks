@@ -1,0 +1,91 @@
+name: Langfuse ARM64 web revision
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  docker-only:
+    name: Docker Plus
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 18
+    env:
+      CACHE_LANE: docker-only
+    steps: &image
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: &harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/docker/langfuse/arm-web-replay/
+            /tools/shared/swap.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: &source
+          repository: langfuse/langfuse
+          ref: ${{ inputs.sha }}
+          path: source
+          persist-credentials: false
+      - name: Prepare image recipe
+        run: |
+          bash tools/shared/swap.sh
+          bash tools/docker/langfuse/arm-web-replay/run.sh prepare
+      - name: Build and load the web image
+        uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          working-directory: source
+          mode: docker
+          trust-policy: publish
+          fail-on-cache-error: true
+      - name: Verify the loaded image
+        run: bash tools/docker/langfuse/arm-web-replay/run.sh verify
+
+  warm-turbo:
+    name: Seed Turbo on Ubuntu
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      CACHE_LANE: shared-turbo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: *harness
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: *source
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.1
+          package-manager-cache: false
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b
+        with:
+          working-directory: source
+          install: false
+          cache: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Install BoringCache CLI
+        run: |
+          mkdir "$RUNNER_TEMP/boringcache"
+          cd "$RUNNER_TEMP/boringcache"
+          release=https://github.com/boringcache/cli/releases/download/v1.50.0
+          curl --fail --silent --show-error --location --retry 3 --remote-name-all "$release/SHA256SUMS" "$release/boringcache-linux-arm64"
+          sha256sum --check --ignore-missing SHA256SUMS
+          install -m 0755 boringcache-linux-arm64 boringcache
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Prepare image recipe
+        run: bash tools/docker/langfuse/arm-web-replay/run.sh prepare
+      - name: Seed matching dependency tasks
+        run: time bash tools/docker/langfuse/arm-web-replay/run.sh warm
+
+  docker-shared-turbo:
+    name: Docker Plus with host Turbo seed
+    needs: warm-turbo
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 18
+    env:
+      CACHE_LANE: shared-turbo
+    steps: *image

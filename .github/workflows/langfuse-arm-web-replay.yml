@@ -1,0 +1,31 @@
+name: Langfuse ARM64 web replay
+
+on:
+  push:
+    branches: [langfuse-arm-web-replay]
+    paths: [.github/workflows/langfuse-arm-web-replay.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  seed:
+    name: Seed
+    uses: ./.github/workflows/langfuse-arm-web-revision.yml
+    with:
+      sha: 715a607569d94690a52563fd83d15e86abe5881e
+
+  release:
+    name: v4.90.0
+    needs: seed
+    uses: ./.github/workflows/langfuse-arm-web-revision.yml
+    with:
+      sha: a8c2943ebbade8ee6a1edadda4764d0e122ad2a7
+
+  main:
+    name: Next main commit
+    needs: release
+    uses: ./.github/workflows/langfuse-arm-web-revision.yml
+    with:
+      sha: b8bacc5be6d5081f944422e2a8bcd6ce20b2037c
