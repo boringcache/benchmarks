@@ -22,9 +22,17 @@ CacheOverlay.apply("upstream/docker/Dockerfile") do |dockerfile|
     dockerfile.replace(/^  cargo clean$/, "  du -sh /risingwave/target")
     script = "upstream/docker/build-with-dashboard.sh"
     body = File.read(script)
-    from = "pnpm install --frozen-lockfile"
-    abort "#{script}: expected one pnpm install" unless body.scan(from).size == 1
-    File.write(script, body.sub(from, "#{from} --store-dir /var/cache/pnpm"))
+    install_dashboard = "pnpm install --frozen-lockfile"
+    compile_rust = 'cargo build "$@"'
+    abort "#{script}: expected one pnpm install and one Cargo build" unless body.scan(install_dashboard).size == 1 && body.scan(compile_rust).size == 1
+
+    regenerate_protobuf = <<~'BASH'
+      if [[ ! -f src/prost/src/catalog.rs ]]; then
+        cargo clean --profile "${CARGO_PROFILE}" -p risingwave_pb
+      fi
+    BASH
+    File.write(script, body.sub(install_dashboard, "#{install_dashboard} --store-dir /var/cache/pnpm")
+      .sub(compile_rust, regenerate_protobuf + compile_rust))
   end
   mount_args = mounts.map { |id, target| "--mount=type=cache,id=risingwave-#{id},target=#{target},sharing=locked" }.join(" ")
   dockerfile.replace(%r{^RUN (cargo fetch &&|bash docker/build-with-dashboard\.sh)}, "RUN #{mount_args} \\1")
@@ -43,7 +51,15 @@ CacheOverlay.apply("upstream/docker/Dockerfile") do |dockerfile|
 
   if rebuild
     plan = TomlRB.load_file(".boringcache.toml")
-    command = plan.fetch("adapters").fetch("docker").fetch("command")
+    docker = plan.fetch("adapters").fetch("docker")
+    if phase == "warm" && (seed = ENV["RISINGWAVE_CACHE_SEED"])
+      current_run = ENV.fetch("BENCH_RUN_ID")
+      abort "Invalid cache seed for #{current_run}" unless seed.match?(/\A[0-9]+\z/) && seed != current_run
+      docker["tag"] = docker.fetch("tag").delete_suffix("-#{current_run}") + "-#{seed}"
+      docker["tool-cache"] = docker.fetch("tool-cache").map { |tag| tag.delete_suffix("-#{current_run}") + "-#{seed}" }
+      puts "Restoring RisingWave cache from run #{seed}"
+    end
+    command = docker.fetch("command")
     command.insert(command.length - 1, "--build-arg", "RISINGWAVE_BENCHMARK_PHASE=#{phase}")
     File.write(".boringcache.toml", TomlRB.dump(plan))
   end

@@ -92,7 +92,7 @@ jobs:
 
   cold:
     needs: plan
-    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' }}
+    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' && !(inputs.mode == 'fresh' && github.ref == 'refs/heads/risingwave-cache-mounts' && inputs.project == 'risingwave' && inputs.lane == 'boringcache-risingwave-mounts') }}
     name: "${{ inputs.mode == 'preflight' && 'preflight' || 'cold' }}: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 180
