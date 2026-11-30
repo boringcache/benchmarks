@@ -2,7 +2,7 @@
 set -eu
 umask 077
 
-tools="$(dirname "$0")/worker-tools"
+tools=/var/cache/boringcache/posthog-worker-tools
 if [ ! -x "$tools/buildkit-qemu-aarch64" ]; then
   mkdir -p "$tools"
   archive_line=$(awk '/^ARCHIVE_BELOW$/ { print NR + 1; exit }' "$0")
