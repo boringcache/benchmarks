@@ -1,0 +1,9 @@
+provider = "boringcache"
+label = "boringcache plus with added mounts"
+level = "plus"
+plan = "plus"
+experimental = true
+runners = ["blacksmith-16"]
+
+[env]
+RISINGWAVE_EXTENDED_MOUNTS = "1"

@@ -1,6 +1,6 @@
 repo = "risingwavelabs/risingwave"
 branch = "main"
-start_sha = "66e710f18a3b302d7df7161de09c9b117df458b2"
+start_sha = "f8887c909677281ed9953448e3de45316b379a17"
 rolling_series = 2
 setup = ["ghcr"]
 prepare = [
@@ -13,3 +13,4 @@ check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux
 [runs]
 ghcr-min = ["blacksmith-16"]
 boringcache-docker-plus = ["blacksmith-16"]
+boringcache-risingwave-mounts = ["blacksmith-16"]
