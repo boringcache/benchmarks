@@ -1,0 +1,22 @@
+repo = "langfuse/langfuse"
+branch = "main"
+start_sha = "582c10fb5de3517b8140d0355d0f52cc2f3235b4"
+directory = "upstream"
+prepare = [
+  "mise trust && mise install",
+  "cd upstream && bash scripts/ci/write-web-test-env.sh .env.dev.example .env",
+  "cd upstream && mise exec -- pnpm install --frozen-lockfile",
+]
+check = "ruby overlay/check.rb"
+
+[env]
+CI = "true"
+NEXT_DISABLE_BUILD_CACHE = "true"
+NEXT_IGNORE_BUILD_ERRORS = "true"
+NEXT_TELEMETRY_DISABLED = "1"
+NODE_ENV = "test"
+NODE_OPTIONS = "--max_old_space_size=8192"
+
+[runs]
+boringcache-turbo = ["github"]
+rharkor-github = ["github"]

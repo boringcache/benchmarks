@@ -1,0 +1,9 @@
+provider = "github-actions-cache"
+level = "base"
+actions_only = true
+runners = ["github"]
+setup = ["rharkor-turbo-cache"]
+post_job_save = ["rharkor-turbo-cache"]
+
+[warm.env]
+TURBO_CACHE = "local:rw,remote:r"

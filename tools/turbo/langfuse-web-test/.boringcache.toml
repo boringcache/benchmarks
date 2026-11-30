@@ -1,0 +1,8 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.turbo]
+fail-on-cache-error = true
+tag = "langfuse-web-test-turbo"
+no-git = true
+metadata-hints = ["benchmark=langfuse-web-test", "upstream-command=turbo-build-test"]
+command = ["mise", "exec", "--", "pnpm", "exec", "turbo", "run", "build:test", "--filter=web", "--summarize", "--output-logs=full"]

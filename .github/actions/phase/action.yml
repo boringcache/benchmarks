@@ -295,6 +295,15 @@ runs:
       shell: bash
       run: bundle exec ruby bin/bench start "$BENCH_CASE" --lane "$BENCH_LANE"
 
+    - id: rharkor-turbo-cache
+      if: steps.prepare.outputs.ready == 'true' && contains(format(' {0} ', inputs.setup), ' rharkor-turbo-cache ')
+      uses: rharkor/caching-for-turbo@2238fae6eb9a9936f92356f54cb3660200d105e7
+      with:
+        provider: github
+        cache-prefix: ${{ env.BENCH_SCOPE }}-
+        use-relative-cache-path: true
+        server-port: "0"
+
     - if: steps.prepare.outputs.ready == 'true' && contains(inputs.setup, 'blacksmith-builder')
       uses: useblacksmith/setup-docker-builder@19215110ab936351210feebdfa5b440b4493e184
       with:
