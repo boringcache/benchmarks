@@ -1,0 +1,51 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "blacksmith-8",
+  "runner_label": "blacksmith-8vcpu-ubuntu-2404",
+  "machine": "blacksmith 8c",
+  "phase": "rolling",
+  "step": 12,
+  "scope": "gha-blacksmith-8-rolling-2",
+  "cache_scope": "gha-blacksmith-8-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "fa60aa8f903f96075ff5e67fb36e1aed3faced9c",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46374283583",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 165.098,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "cores": 8,
+      "memory_mb": 31689,
+      "disk_gb": 245,
+      "disk_free_gb": 163
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "efe33c98458093c6d2681d9ae8360e67fe14e249",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T07:32:44Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46374283583/job/141698348857",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T07:31:35Z",
+  "job_completed_at": "2026-11-30T07:35:34Z",
+  "queue_seconds": 8.0,
+  "job_seconds": 239.0
+}
