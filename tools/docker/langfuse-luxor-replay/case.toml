@@ -1,0 +1,14 @@
+repo = "langfuse/langfuse"
+branch = "main"
+start_sha = "9eea2e60a1222936d78a28a0f0b2cafe690fc2a5"
+setup = ["ghcr"]
+prepare = [
+  'if [ "$BENCH_LANE" = boringcache-docker-plus ] && [ "${RUNNER_ENVIRONMENT:-}" = github-hosted ]; then bash "$BENCH_ROOT/tools/shared/swap.sh"; fi',
+  'ruby "$BENCH_ROOT/tools/docker/langfuse/overlay/prepare-cache.rb"',
+  'BENCH_SCOPE="$BENCH_SCOPE-$BENCH_PHASE" ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare langfuse-luxor-replay BUILD_ID NEXT_PUBLIC_BUILD_ID',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+boringcache-docker-plus = ["github"]
+boringcache-docker-plus-luxor-4 = ["github"]

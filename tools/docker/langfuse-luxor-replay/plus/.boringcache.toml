@@ -1,0 +1,30 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "langfuse-luxor-replay-docker"
+no-git = true
+metadata-hints = ["benchmark=langfuse-luxor-replay", "upstream-job=build-docker-image-release-web-amd64"]
+mount-cache = true
+tool-cache = ["turbo:langfuse-luxor-replay-turbo", "go:langfuse-luxor-replay-go"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/web/Dockerfile",
+  "--platform", "linux/amd64",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "langfuse-luxor-replay:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]
+
+[remotes.luxor]
+provider = "luxor"
+cpus = 4
+memory-mb = 16384
+disk-gb = 80
+fallback = "fail"
+
+[remotes.luxor.worker]
+timeout-seconds = 900

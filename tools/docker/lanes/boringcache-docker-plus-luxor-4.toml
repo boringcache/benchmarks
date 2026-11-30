@@ -1,0 +1,9 @@
+provider = "boringcache"
+level = "plus"
+plan = "plus"
+label = "boringcache plus · luxor remote"
+machine = "luxor 4c 16gb"
+actions_only = true
+runners = ["github"]
+secrets = ["LUXOR_API_KEY"]
+cli_args = ["--remote=luxor"]

@@ -1,0 +1,79 @@
+name: Langfuse release image on Luxor and GitHub
+
+on:
+  push:
+    branches: [langfuse-luxor-replay]
+    paths: [.github/workflows/langfuse-luxor-replay.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  seed:
+    name: Seed · ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [boringcache-docker-plus, boringcache-docker-plus-luxor-4]
+    env: &credentials
+      LUXOR_API_KEY: ${{ matrix.lane == 'boringcache-docker-plus-luxor-4' && secrets.LUXOR_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: &checkout
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/results/
+      - uses: ./.github/actions/phase
+        with:
+          case: docker/langfuse-luxor-replay
+          lane: ${{ matrix.lane }}
+          runner: github
+          setup: ghcr
+          phase: cold
+          run-id: ${{ github.run_id }}
+          cache-scope: ${{ format('{0}-4c-{1}', matrix.lane, github.run_id) }}
+
+  replay:
+    name: Revision ${{ matrix.revision.step }} · ${{ matrix.lane }}
+    needs: seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        revision:
+          - {step: '0', sha: 9eea2e60a1222936d78a28a0f0b2cafe690fc2a5}
+          - {step: '1', sha: 016e414922d83e3cca7ad519ed0fa41a96a931c8}
+          - {step: '2', sha: be54df269c3094262fad4b9d0b60da7e9827c2bd}
+          - {step: '3', sha: 16819d4cfe8d0ede4158cbe00dee5af7af95c7a4}
+          - {step: '4', sha: f4c5a67ff374b3f62a7e36e7dff70859d90ac2df}
+          - {step: '5', sha: 538bd15fbaf6046a9d265f919655e57b7db2418c}
+          - {step: '6', sha: d2d83fc7510d50e54a9c5952c32e16a45a7a825b}
+          - {step: '7', sha: a2cd4753f7d7b3a2b74b458e305bc1a469ecb51a}
+          - {step: '8', sha: dda9180ac2dfccbf7aaac43ce351ee158aba33df}
+          - {step: '9', sha: fecf37f994be69490b35b686b46784749e01455d}
+          - {step: '10', sha: 5ddd634f34e5b25e547deb6634cb381f27001073}
+        lane: [boringcache-docker-plus, boringcache-docker-plus-luxor-4]
+    env: *credentials
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: *checkout
+      - uses: ./.github/actions/phase
+        with:
+          case: docker/langfuse-luxor-replay
+          lane: ${{ matrix.lane }}
+          runner: github
+          setup: ghcr
+          phase: warm
+          run-id: ${{ format('{0}-{1}', github.run_id, matrix.revision.step) }}
+          sha: ${{ matrix.revision.sha }}
+          step: ${{ matrix.revision.step }}
+          cache-scope: ${{ format('{0}-4c-{1}', matrix.lane, github.run_id) }}

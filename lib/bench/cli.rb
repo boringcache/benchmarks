@@ -468,7 +468,10 @@ module Bench
                               sha: options[:sha], step: Integer(options.fetch(:step)), **common)
         end
         raise Error, "#{kase.id} #{lane.name} reads another lane's rolling cache, so it runs rolling steps only" if lane.reads && phase != ROLLING
-        return PhaseRun.new(kase, lane, scope: "#{lane.name}-#{options[:runner]}-#{options[:run_id]}", **common) unless phase == ROLLING
+        unless phase == ROLLING
+          return PhaseRun.new(kase, lane, scope: "#{lane.name}-#{options[:runner]}-#{options[:run_id]}",
+                              cache_scope: options[:cache_scope], sha: options[:sha] || kase.start_sha, **common)
+        end
 
         rolling = Rolling.new(kase, results_dir: options[:results], work_root: options[:work])
         step, sha = options[:sha] ? [Integer(options[:step]), options[:sha]] : rolling.next_step
