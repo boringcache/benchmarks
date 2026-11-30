@@ -34,7 +34,7 @@ Add `-f lane=<lane>` to select lanes or `-f cli=vcli-canary-<sha>` to test a pub
 
 Rolling dispatches use the tool's display title, such as `Rust/Cargo`, so scheduled and manual runs share a concurrency group.
 
-The [PostHog image replay](docs/posthog-image-replay.md) runs five image recipes across ten pinned commits on Luxor.
+The [retired PostHog replay](docs/posthog-image-replay.md) records the Luxor dual-architecture attempts and the five pinned image recipes.
 
 Preview the rolling scheduler without starting builds:
 

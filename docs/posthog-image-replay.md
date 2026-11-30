@@ -1,6 +1,8 @@
-# PostHog image replay on Luxor
+# Retired PostHog image replay on Luxor
 
-The [workflow](../.github/workflows/posthog-image-replay.yml) builds ten pinned first-parent commits from oldest to newest on Luxor's `luxor-ubuntu-large-8c-16g` runner. Select one commit to try the seed. Each job starts on a fresh runner. The first commit builds with a new BoringCache scope for each image. Once all seed builds pass, later commits restore and update those scopes. Each run starts a new set of scopes. A push that changes the replay workflow on the `posthog-image-replay` branch starts the ten-commit replay.
+Both Luxor workflows are disabled. The [8-vCPU, 16 GB runner attempt](https://github.com/boringcache/benchmarks/actions/runs/46448006044/job/141950613514) failed during the PR frontend build with `cannot allocate memory`. The [8-vCPU, 32 GiB sandbox attempt](https://github.com/boringcache/benchmarks/actions/runs/46470237942/job/142029806896) failed when its 100 GiB disk ran out of space copying the arm64 Python runtime. In that attempt, the frontend build took 4m 18s on native amd64 and 43m 12s on emulated arm64.
+
+The [replay definition](../.github/workflows/posthog-image-replay.yml) specifies ten pinned first-parent commits in order from oldest to newest. The first commit uses a new cache scope for each image. Later commits were intended to restore and update those scopes after the seed builds passed.
 
 | Case | Measured build |
 | --- | --- |
@@ -16,6 +18,6 @@ The runner builds `linux/amd64` natively and uses QEMU for `linux/arm64`. Publis
 
 All five recipes use Plus to persist BuildKit mounts. The app and Node Dockerfiles source the Turbo cache settings in the build steps. Turbo hashes `TARGETARCH` before reusing task outputs. The Node builder also uses sccache and an architecture-specific Cargo target mount for the three Rust addons. Each addon copies `index.node` out of the mount during its build step. Dagster uses the upstream uv mount.
 
-The [sandbox workflow](../.github/workflows/posthog-image-sandbox.yml) checks amd64 and arm64 execution on a Luxor Sandbox before running the cold PR image build at the same seed commit. The sandbox has 8 vCPUs, 32 GiB of memory, and a 100 GiB disk. GitHub Actions starts the job and records the result. The worker executable pairs the checksum-verified release CLI with the ARM64 emulator pinned by the managed BuildKit image. The executable installs the emulator in `/usr/local/bin` inside the disposable sandbox so BuildKit can find it after it isolates the build process.
+The [sandbox definition](../.github/workflows/posthog-image-sandbox.yml) paired the checksum-verified release CLI with the arm64 emulator pinned by the managed BuildKit image. The preflight verified both platforms before the cold PR image attempt.
 
-Once the workflow is available in GitHub Actions, choose **Docker - PostHog images (Luxor Plus replay)** and run it with `commits=1` or `commits=10`. Download the `recorded-results-1` artifact or open the run URL in oh my ci. The artifact includes the benchmark's per-job records and source commits. Compare historical Depot records on matching commits and keep platform execution and publication differences visible.
+The linked GitHub Actions runs retain the original logs and available benchmark records.
