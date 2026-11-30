@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "risingwave",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404",
+  "machine": "blacksmith 16c",
+  "phase": "rolling",
+  "step": 16,
+  "scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_scope": "ghcr-min-blacksmith-16-rolling-2",
+  "cache_seeded": false,
+  "repo": "risingwavelabs/risingwave",
+  "sha": "2eb7dc3cffd4213a8a9898692bfb399297b7b54a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46447540214",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 2745.948,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 16,
+      "memory_mb": 63494,
+      "disk_gb": 737,
+      "disk_free_gb": 601
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-risingwave/docker-risingwave-ghcr-min-blacksmith-16-rolling-2:2eb7dc3cffd4213a8a9898692bfb399297b7b54a",
+      "digest": "sha256:d45d3d79a1dfa2728626a3bd25c73d036701ffaf0c37c5dcb7f6b23da47be70a"
+    },
+    "buildx_builder": {
+      "name": "builder-219d1997-8d90-4801-ba86-aaa0caba81f5",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-219d1997-8d90-4801-ba86-aaa0caba81f50",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "03f79dfc5f675d684679ce89c6da92f2f0c7421a",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T15:13:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46447540214/job/141949647900",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T15:13:21Z",
+  "job_completed_at": "2026-11-30T16:01:12Z",
+  "queue_seconds": 6.0,
+  "job_seconds": 2871.0
+}
