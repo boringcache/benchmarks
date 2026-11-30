@@ -1,0 +1,21 @@
+name: Langfuse native addon Azure web confirmation
+
+on:
+  push:
+    branches: [langfuse-native-addon-replay]
+    paths: [.github/workflows/langfuse-native-addon-web-confirmation.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  web:
+    name: Confirm v4.90.0 Azure web tests
+    uses: ./.github/workflows/langfuse-native-addon-revision.yml
+    with:
+      sha: a8c2943ebbade8ee6a1edadda4764d0e122ad2a7
+      suite: web
+      modes: '["-azure"]'
+      cache-scope: langfuse-native-addon-46513963928-1
+      web-test-files: src/__tests__/server/ai-gateway-control-plane.servertest.ts src/__tests__/server/mcp-tools-write.servertest.ts
