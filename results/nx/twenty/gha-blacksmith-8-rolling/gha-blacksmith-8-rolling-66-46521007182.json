@@ -1,0 +1,51 @@
+{
+  "adapter_command": "nx",
+  "case": "twenty",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "blacksmith-8",
+  "runner_label": "blacksmith-8vcpu-ubuntu-2404",
+  "machine": "blacksmith 8c",
+  "phase": "rolling",
+  "step": 66,
+  "scope": "gha-blacksmith-8-rolling",
+  "cache_scope": "gha-blacksmith-8-rolling",
+  "cache_seeded": false,
+  "repo": "twentyhq/twenty",
+  "sha": "784a0c6c575e6250e8527b303fba9e689ddb39ea",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46521007182",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-twenty-gha-blacksmith-8-rolling-65",
+  "cache_restore_tracked": true,
+  "seconds": 203.05,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 8,
+      "memory_mb": 31689,
+      "disk_gb": 245,
+      "disk_free_gb": 161
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "2fc38110dec67d2e5eb9dcc6892d69b1b5a4c12f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T21:54:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46521007182/job/142210011054",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T21:52:03Z",
+  "job_completed_at": "2026-11-30T21:57:28Z",
+  "queue_seconds": 7.0,
+  "job_seconds": 325.0
+}
