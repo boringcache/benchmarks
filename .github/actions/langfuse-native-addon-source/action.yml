@@ -1,0 +1,35 @@
+name: Prepare Langfuse native addon source
+description: Check out the pinned source and apply the pilot's native build entrypoint
+
+inputs:
+  sha:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: langfuse/langfuse
+        ref: ${{ inputs.sha }}
+        path: source
+        persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: boringcache/langfuse
+        ref: fa8d15cb28d4690bd246532813a6ac95c9dbab2b
+        path: pilot
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/setup-native-addon-cache/
+          /packages/native/package.json
+          /packages/native/scripts/build.mjs
+    - name: Apply the native addon entrypoint
+      shell: bash
+      run: |
+        test "$(uname -m)" = x86_64
+        test "$(nproc)" = 4
+        lscpu | grep -E '^(Architecture|CPU\(s\)|Model name):'
+        install -m 0644 pilot/packages/native/package.json source/packages/native/package.json
+        install -m 0644 pilot/packages/native/scripts/build.mjs source/packages/native/scripts/build.mjs
