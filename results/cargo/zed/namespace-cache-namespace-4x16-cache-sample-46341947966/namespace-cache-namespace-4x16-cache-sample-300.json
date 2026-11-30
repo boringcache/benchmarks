@@ -1,0 +1,58 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "namespace-cache",
+  "provider": "namespace",
+  "level": "plus",
+  "runner": "namespace-4x16-cache",
+  "runner_label": [
+    "nscloud-ubuntu-24.04-amd64-4x16-with-cache",
+    "nscloud-cache-tag-zed-sample",
+    "nscloud-cache-size-100gb"
+  ],
+  "machine": "namespace 4c",
+  "phase": "sample",
+  "step": 300,
+  "scope": "namespace-cache-namespace-4x16-cache-sample-46341947966",
+  "cache_scope": "namespace-cache-namespace-4x16-cache-sample",
+  "cache_seeded": null,
+  "repo": "zed-industries/zed",
+  "sha": "06e8349f72605d35a4f21557638fe28c657a7e83",
+  "cache_save_timing": "post-job",
+  "cadence": "sample",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46341947966",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 1508.304,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC",
+      "cores": 4,
+      "memory_mb": 16053,
+      "disk_gb": 94,
+      "disk_free_gb": 90
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "bf5d0bca295dab4de1b02613780f13c62f77579d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T02:38:24Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46341947966/job/141595659528",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T02:37:37Z",
+  "job_completed_at": "2026-11-30T03:03:38Z",
+  "queue_seconds": 10.0,
+  "job_seconds": 1561.0,
+  "post_job_save_seconds": 2.256
+}
