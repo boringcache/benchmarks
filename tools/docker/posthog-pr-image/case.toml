@@ -7,3 +7,4 @@ check = 'ruby "$BENCH_ROOT/tools/docker/shared/posthog/image-replay.rb" check'
 
 [runs]
 boringcache-docker-plus = ["luxor-8x16"]
+boringcache-docker-plus-luxor-8x32 = ["github"]

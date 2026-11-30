@@ -1,0 +1,9 @@
+provider = "boringcache"
+level = "plus"
+plan = "plus"
+label = "boringcache plus · luxor sandbox"
+machine = "luxor sandbox 8c 32gb"
+actions_only = true
+runners = ["github"]
+secrets = ["LUXOR_API_KEY"]
+cli_args = ["--remote=luxor"]

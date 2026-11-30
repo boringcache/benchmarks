@@ -1,0 +1,79 @@
+name: Docker - PostHog PR image (Luxor Sandbox 8c 32 GiB)
+
+on:
+  push:
+    branches: [posthog-image-replay]
+    paths: [.github/workflows/posthog-image-sandbox.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  preflight:
+    name: Validate sandbox arm64 emulation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /versions.toml
+            /scripts/verify-checksums.rb
+            /tools/docker/posthog-pr-image/plus/.boringcache.toml
+      - shell: bash
+        env:
+          LUXOR_API_KEY: ${{ secrets.LUXOR_API_KEY }}
+        run: |
+          version=$(sed -n 's/^boringcache = "\([0-9.]*\)"$/\1/p' versions.toml)
+          test -n "$version"
+          mkdir -p "$RUNNER_TEMP/luxor-platform-check/probe"
+          cd "$RUNNER_TEMP/luxor-platform-check"
+          base="https://github.com/boringcache/cli/releases/download/v$version"
+          curl --fail --silent --show-error --location --retry 3 --remote-name-all "$base/SHA256SUMS" "$base/boringcache-linux-amd64"
+          ruby "$GITHUB_WORKSPACE/scripts/verify-checksums.rb" SHA256SUMS boringcache-linux-amd64
+          chmod +x boringcache-linux-amd64
+          sed -n '/^\[remotes\.luxor\]/,/^\[remotes\.luxor\.worker\]/{ /^\[remotes\.luxor\.worker\]/!p; }' \
+            "$GITHUB_WORKSPACE/tools/docker/posthog-pr-image/plus/.boringcache.toml" > .boringcache.toml
+          printf '%s\n' '[remotes.luxor.worker]' 'timeout-seconds = 300' >> .boringcache.toml
+          cat > probe/Dockerfile <<'DOCKERFILE'
+          FROM alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+          ARG TARGETARCH
+          RUN test "$(apk --print-arch)" = "$(case "$TARGETARCH" in arm64) echo aarch64;; amd64) echo x86_64;; esac)"
+          DOCKERFILE
+          "$PWD/boringcache-linux-amd64" ci run --oidc-provider github-actions -- \
+            "$PWD/boringcache-linux-amd64" docker --remote=luxor --read-only --workspace boringcache/benchmarks \
+            --tag posthog-luxor-platform-check --no-git --fail-on-cache-error -- \
+            docker buildx build --platform linux/amd64,linux/arm64 --output type=cacheonly probe
+
+  seed:
+    name: Cold PR image · Luxor Sandbox 8c 32 GiB
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/results/
+      - uses: ./.github/actions/phase
+        env:
+          LUXOR_API_KEY: ${{ secrets.LUXOR_API_KEY }}
+        with:
+          case: docker/posthog-pr-image
+          lane: boringcache-docker-plus-luxor-8x32
+          runner: github
+          setup: ghcr
+          phase: cold
+          run-id: ${{ github.run_id }}
+          cache-scope: posthog-images-luxor-sandbox-${{ github.run_id }}
