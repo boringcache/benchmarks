@@ -8,6 +8,19 @@ CacheOverlay.apply("upstream/web/Dockerfile") do |dockerfile|
 end
 
 CacheOverlay.apply("upstream/turbo.json") do |config|
-  inputs = %w[NEXT_PUBLIC_* SENTRY_* NEXT_IGNORE_BUILD_ERRORS DOCKER_BUILD NEXT_MANUAL_SIG_HANDLE NEXT_TELEMETRY_DISABLED CI]
+  inputs = %w[NEXT_IGNORE_BUILD_ERRORS DOCKER_BUILD NEXT_MANUAL_SIG_HANDLE NEXT_TELEMETRY_DISABLED CI]
   config.replace(/^  "globalEnv": \[/, "  \"globalEnv\": [\n    #{inputs.map(&:inspect).join(",\n    ")},")
+
+  web_config = "upstream/web/turbo.json"
+  abort "#{web_config}: expected no upstream package configuration" if File.exist?(web_config) || File.exist?("#{web_config}c")
+  File.write(web_config, <<~'JSON')
+    {
+      "extends": ["//"],
+      "tasks": {
+        "build": {
+          "env": ["$TURBO_EXTENDS$", "NEXT_PUBLIC_*", "SENTRY_*"]
+        }
+      }
+    }
+  JSON
 end
