@@ -6,4 +6,4 @@ prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/posthog/image-replay.rb" prepa
 check = 'ruby "$BENCH_ROOT/tools/docker/shared/posthog/image-replay.rb" check'
 
 [runs]
-boringcache-docker = ["luxor-8x16"]
+boringcache-docker-plus = ["luxor-8x16"]

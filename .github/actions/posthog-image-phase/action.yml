@@ -25,7 +25,7 @@ runs:
     - uses: ./.github/actions/phase
       with:
         case: docker/${{ inputs.case }}
-        lane: boringcache-docker
+        lane: boringcache-docker-plus
         runner: luxor-8x16
         phase: rolling
         run-id: ${{ github.run_id }}

@@ -1,0 +1,24 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "posthog-pr-dagster"
+no-git = true
+mount-cache = true
+metadata-hints = ["benchmark=posthog-pr-dagster", "upstream-job=container-images-ci-dagster"]
+command = [
+  "docker",
+  "buildx",
+  "build",
+  "--file",
+  "upstream/Dockerfile.dagster-ml",
+  "--platform",
+  "linux/amd64,linux/arm64",
+  "--tag",
+  "posthog-benchmark:local",
+  "--metadata-file",
+  "overlay/image-metadata.json",
+  "--output",
+  "type=cacheonly",
+  "upstream",
+]

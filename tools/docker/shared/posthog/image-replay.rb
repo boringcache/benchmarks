@@ -1,4 +1,5 @@
 require_relative "../image-publication"
+require_relative "replay-plus"
 
 module PostHogImageReplay
   PLATFORMS = "linux/amd64,linux/arm64"
@@ -15,7 +16,9 @@ module PostHogImageReplay
 
     DockerImagePublication.prepare(PACKAGE, env, parent ? [] : ["COMMIT_HASH"]) unless cache_only
     plan = TomlRB.load_file(".boringcache.toml")
-    command = plan.fetch("adapters").fetch("docker").fetch("command")
+    adapter = plan.fetch("adapters").fetch("docker")
+    command = adapter.fetch("command")
+    PostHogReplayPlus.prepare(command) if Array(adapter["tool-cache"]).any? { it.start_with?("turbo:") }
     if parent
       command.insert(-2, "--build-arg", "BASE_IMAGE=#{base_image(image_case, parent, env)}")
     end

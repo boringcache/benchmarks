@@ -1,4 +1,4 @@
-name: Docker - PostHog images (Luxor replay)
+name: Docker - PostHog images (Luxor Plus replay)
 
 on:
   push:
