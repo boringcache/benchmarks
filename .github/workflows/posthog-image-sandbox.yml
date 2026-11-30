@@ -24,7 +24,7 @@ jobs:
           sparse-checkout: |
             /*
             !/results/
-      - name: Pack the pinned CLI and BuildKit ARM64 emulator
+      - name: Prepare the CLI and emulator for the sandbox worker
         shell: bash
         run: |
           version=$(sed -n 's/^boringcache = "\([0-9.]*\)"$/\1/p' versions.toml)
