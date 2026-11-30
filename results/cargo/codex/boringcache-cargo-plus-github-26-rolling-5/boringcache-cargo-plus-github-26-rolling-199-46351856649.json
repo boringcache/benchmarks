@@ -1,0 +1,870 @@
+{
+  "adapter_command": "cargo",
+  "case": "codex",
+  "lane": "boringcache-cargo-plus",
+  "provider": "boringcache",
+  "level": "plus",
+  "runner": "github-26",
+  "runner_label": "ubuntu-26.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 199,
+  "scope": "boringcache-cargo-plus-github-26-rolling-5",
+  "cache_scope": "boringcache-cargo-plus-github-26-rolling-5",
+  "cache_seeded": false,
+  "repo": "openai/codex",
+  "sha": "6b776372fde0f7d7af5a2dfa0d475c28e999113f",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46351856649",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 408.9,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796012602612,
+      "run_id": "46351856649",
+      "session_id": "proxy-summary-a578dfee-37fb-47e6-ba57-eb366cc396b2",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 161279,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "sccache",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 27.6,
+          "cpu_iowait_percent": 33.5,
+          "cpu_pressure_percent": 6.4,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 73.3,
+          "disk_read_mb": 12500.6,
+          "disk_written_mb": 58763.5,
+          "interval_ms": 407099,
+          "io_pressure_percent": 53.7,
+          "memory_pressure_percent": 1.1,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "disk_available_gb": 103,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15982
+      },
+      "proxy": {
+        "adapter": "sccache",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 161279,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 2,
+        "kv_demand_download_completed": 3,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "workload",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 1,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 3,
+        "kv_demand_url_blobs": 3,
+        "kv_demand_url_max_batch_size": 1,
+        "kv_demand_url_max_in_flight": 1,
+        "kv_demand_url_requests": 3,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 3,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 1,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 91,
+          "cache_blobs_download_urls": 224,
+          "cache_blobs_upload_urls": 113,
+          "cache_finalize_publish": 1102,
+          "cache_flush_upload": 119,
+          "cache_kv_entries_current_version": 98,
+          "cache_kv_entries_download_urls": 100,
+          "cache_kv_entries_upsert": 102,
+          "cache_kv_entry_reads": 76,
+          "cache_rollups_ingest": 106,
+          "cache_session_evidence_confirm": 187,
+          "cache_session_evidence_prepare": 97
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 106,
+          "cache_blobs_download_urls": 676,
+          "cache_blobs_upload_urls": 520,
+          "cache_finalize_publish": 1102,
+          "cache_flush_upload": 119,
+          "cache_kv_entries_current_version": 98,
+          "cache_kv_entries_download_urls": 107,
+          "cache_kv_entries_upsert": 102,
+          "cache_kv_entry_reads": 76,
+          "cache_rollups_ingest": 135,
+          "cache_session_evidence_confirm": 198,
+          "cache_session_evidence_prepare": 99
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 46,
+          "cache_blobs_download_urls": 7,
+          "cache_blobs_upload_urls": 62,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 3,
+          "cache_kv_entries_upsert": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 11,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 138,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 91,
+          "cache_blobs_download_urls": 224,
+          "cache_blobs_upload_urls": 113,
+          "cache_finalize_publish": 1102,
+          "cache_flush_upload": 119,
+          "cache_kv_entries_current_version": 98,
+          "cache_kv_entries_download_urls": 100,
+          "cache_kv_entries_upsert": 102,
+          "cache_kv_entry_reads": 76,
+          "cache_rollups_ingest": 106,
+          "cache_session_evidence_confirm": 187,
+          "cache_session_evidence_prepare": 97
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 106,
+          "cache_blobs_download_urls": 676,
+          "cache_blobs_upload_urls": 520,
+          "cache_finalize_publish": 1102,
+          "cache_flush_upload": 119,
+          "cache_kv_entries_current_version": 98,
+          "cache_kv_entries_download_urls": 107,
+          "cache_kv_entries_upsert": 102,
+          "cache_kv_entry_reads": 76,
+          "cache_rollups_ingest": 135,
+          "cache_session_evidence_confirm": 198,
+          "cache_session_evidence_prepare": 99
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 46,
+          "cache_blobs_download_urls": 7,
+          "cache_blobs_upload_urls": 62,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 3,
+          "cache_kv_entries_upsert": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 11,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 138,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 175
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_demand_max_wait_ms": 619,
+        "startup_prefetch_demand_wait_ms": 1288,
+        "startup_prefetch_demand_waits": 3,
+        "startup_prefetch_unplanned_blobs": 3,
+        "startup_prefetch_unplanned_bytes": 34334184,
+        "startup_prefetch_unused_blobs": 0,
+        "startup_prefetch_unused_bytes": 0,
+        "startup_prefetch_used_blobs": 0,
+        "startup_prefetch_used_bytes": 0
+      },
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 2,
+        "kv_upload_batches": 1,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 103,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 1,
+        "kv_upload_writethrough_uploaded_bytes": 3589674
+      },
+      "singleflight": {
+        "singleflight_kv_download_leaders": 3,
+        "singleflight_kv_lookup_follower_wait_p50_ms": 28,
+        "singleflight_kv_lookup_follower_wait_p95_ms": 28,
+        "singleflight_kv_lookup_followers": 1,
+        "singleflight_kv_lookup_leaders": 4,
+        "singleflight_kv_url_leaders": 3
+      },
+      "kv_lookup": {
+        "kv_lookup_sccache_after_refresh_hit": 1,
+        "kv_lookup_sccache_after_refresh_miss": 2,
+        "kv_lookup_sccache_published_fast_hit": 2,
+        "kv_lookup_sccache_published_fast_miss": 3
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 0,
+          "blob_read_local_count": 0,
+          "blob_read_local_hit_rate_pct": 0,
+          "blob_read_remote_avg_ms": 429,
+          "blob_read_remote_bytes": 34334184,
+          "blob_read_remote_count": 3
+        },
+        "blob_read_cache_bytes": 39683465,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "average_cache_read_hit_seconds": 0.692,
+        "average_cache_write_seconds": 0.004,
+        "average_compiler_seconds": 4.491,
+        "cache_errors": 0,
+        "cache_hits": 3,
+        "cache_misses": 2,
+        "cache_read_errors": 0,
+        "cache_timeouts": 0,
+        "cache_write_errors": 0,
+        "compile_requests": 71,
+        "compile_requests_executed": 5,
+        "hit_counts": {
+          "rust": 3
+        },
+        "hit_rate": 60.0,
+        "miss_counts": {
+          "rust": 2
+        },
+        "non_cacheable_calls": 66,
+        "non_cacheable_reasons": {
+          "-": 1,
+          "crate-type": 64,
+          "missing input": 1
+        },
+        "proxy_cache_read_errors": 0,
+        "proxy_cache_write_errors": 0,
+        "schema_version": "native_tool_evidence.v1",
+        "stats_source": "sccache --show-stats",
+        "tool": "sccache"
+      },
+      "unit_evidence": {
+        "build_succeeded": true,
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": true,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": true,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "executed": 70,
+          "observed": 70,
+          "scope": "cargo_units",
+          "up_to_date": 1903
+        },
+        "critical_path": {
+          "end_offset_ms": 126840,
+          "metadata_edges": 0,
+          "ready_gap_ms": 0,
+          "source": "cargo_unblocked_units",
+          "start_offset_ms": 120770,
+          "truncated": false,
+          "unit_count": 1,
+          "unit_duration_ms": 6070,
+          "units": [
+            {
+              "duration_ms": 6070,
+              "id": "cargo-unit:369",
+              "label": "codex-exec v0.0.0 codex_exec \"lib\" (test)"
+            }
+          ]
+        },
+        "invocation": {
+          "host": "x86_64-unknown-linux-gnu",
+          "profile": "test",
+          "report_owner": "boringcache",
+          "target": "x86_64-unknown-linux-gnu",
+          "time_precision_ms": 10,
+          "total_time_ms": 126800,
+          "units_total": 1973
+        },
+        "ranking_scope": "all_observed_units",
+        "scheduling": {
+          "average_active": 1.98,
+          "jobs": 2,
+          "max_concurrency": 3,
+          "ncpu": 4,
+          "waiting_ms": 94160,
+          "waiting_unit_ms": 2795440
+        },
+        "schema_version": "unit_evidence.v1",
+        "source": "cargo_timings_report",
+        "tool": "cargo",
+        "tool_version": "1.99.1",
+        "truncated": true,
+        "unit_kind": "crate_unit",
+        "units": [
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 42510,
+              "target_kind": "codex \"bin\" (test)"
+            },
+            "completed_at_ms": 1796012500411,
+            "duration_ms": 15970,
+            "id": "cargo-unit:262",
+            "key": "09ecace69644db92a12d2042e52a94512eb474aec46b729429177c67c6600005",
+            "label": "codex-cli v0.0.0 codex \"bin\" (test)",
+            "started_at_ms": 1796012484441,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 77890,
+              "target_kind": "codex \"bin\""
+            },
+            "completed_at_ms": 1796012534171,
+            "duration_ms": 14350,
+            "id": "cargo-unit:263",
+            "key": "6b2b0c76ca2100ba5c45434f3b44d46bcf11a058c449db4ae8535d1fabfd05bd",
+            "label": "codex-cli v0.0.0 codex \"bin\"",
+            "started_at_ms": 1796012519821,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-code-mode-host",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 27630,
+              "target_kind": "stdio \"test\" (test)"
+            },
+            "completed_at_ms": 1796012480991,
+            "duration_ms": 11430,
+            "id": "cargo-unit:328",
+            "key": "9ba354e3231182bc6206d2ef43a2126df51f4d33768f52aebdd6205d31856df6",
+            "label": "codex-code-mode-host v0.0.0 stdio \"test\" (test)",
+            "started_at_ms": 1796012469561,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 10,
+              "crate_name": "codex-exec",
+              "crate_version": "0.0.0",
+              "features": [],
+              "frontend_ms": 8700,
+              "mode": "todo",
+              "start_offset_ms": 24060,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796012474701,
+            "duration_ms": 8710,
+            "id": "cargo-unit:370",
+            "key": "82d76f4bca65bb9e9309b999d030641316f57fbdbf6ffbb727db93b84636f5ed",
+            "label": "codex-exec v0.0.0",
+            "started_at_ms": 1796012465991,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 85180,
+              "target_kind": "remote_exec \"test\" (test)"
+            },
+            "completed_at_ms": 1796012534181,
+            "duration_ms": 7070,
+            "id": "cargo-unit:294",
+            "key": "8f615d94ef30d0cc72c0bcd4f5069cf367bc8b326f60f7744b528be5f4c409d6",
+            "label": "codex-cli v0.0.0 remote_exec \"test\" (test)",
+            "started_at_ms": 1796012527111,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-exec",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 120770,
+              "target_kind": "codex_exec \"lib\" (test)"
+            },
+            "completed_at_ms": 1796012568771,
+            "critical_path": true,
+            "duration_ms": 6070,
+            "id": "cargo-unit:369",
+            "key": "7bb3a78307fb8e17809221e5484573c832528cd94e0e9c14679a79e6abbb43c3",
+            "label": "codex-exec v0.0.0 codex_exec \"lib\" (test)",
+            "started_at_ms": 1796012562701,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-exec",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 96910,
+              "target_kind": "all \"test\" (test)"
+            },
+            "completed_at_ms": 1796012544421,
+            "duration_ms": 5580,
+            "id": "cargo-unit:373",
+            "key": "52294eb57ebb7528414bfc77e47ab579496b388de27602e127a0fe9ea975903a",
+            "label": "codex-exec v0.0.0 all \"test\" (test)",
+            "started_at_ms": 1796012538841,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 101160,
+              "target_kind": "codex_cli \"lib\" (test)"
+            },
+            "completed_at_ms": 1796012548541,
+            "duration_ms": 5450,
+            "id": "cargo-unit:260",
+            "key": "b0bf89ba0eaef3b8875f6e3f904e93df8ebdba8561ff1dfaad1daf0453683843",
+            "label": "codex-cli v0.0.0 codex_cli \"lib\" (test)",
+            "started_at_ms": 1796012543091,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-code-mode-runtime",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 120300,
+              "target_kind": "codex_code_mode_runtime \"lib\" (test)"
+            },
+            "completed_at_ms": 1796012566921,
+            "duration_ms": 4690,
+            "id": "cargo-unit:335",
+            "key": "1f76d5e979db20f8f0608c7b9fb611710a30c73fe08388716d3808c8b1ae1ef2",
+            "label": "codex-code-mode-runtime v0.0.0 codex_code_mode_runtime \"lib\" (test)",
+            "started_at_ms": 1796012562231,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 68690,
+              "target_kind": "queue \"test\" (test)"
+            },
+            "completed_at_ms": 1796012515111,
+            "duration_ms": 4490,
+            "id": "cargo-unit:293",
+            "key": "ed4c4b81588ca94ad609c9e8d242077cb337b7da98719dd505b6712b82d5be83",
+            "label": "codex-cli v0.0.0 queue \"test\" (test)",
+            "started_at_ms": 1796012510621,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 34710,
+              "target_kind": "logs_client \"bin\" (test)"
+            },
+            "completed_at_ms": 1796012481011,
+            "duration_ms": 4370,
+            "id": "cargo-unit:264",
+            "key": "ac050a7700db7fc254094b38923f21f463b9002a64d6d1658435cfae4f8c2ef3",
+            "label": "codex-cli v0.0.0 logs_client \"bin\" (test)",
+            "started_at_ms": 1796012476641,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-exec",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 96880,
+              "target_kind": "codex-exec \"bin\""
+            },
+            "completed_at_ms": 1796012543091,
+            "duration_ms": 4280,
+            "id": "cargo-unit:372",
+            "key": "0216a39e1656b30ce0fbc21120a7de4ab8cf9d05085ad6a7b11e28e0f587f9e2",
+            "label": "codex-exec v0.0.0 codex-exec \"bin\"",
+            "started_at_ms": 1796012538811,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-code-mode-host",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 112540,
+              "target_kind": "grpc \"test\" (test)"
+            },
+            "completed_at_ms": 1796012558671,
+            "duration_ms": 4200,
+            "id": "cargo-unit:323",
+            "key": "033ca575625ef958d19c9cbba76a697a68fecc020e9089191a5a8daa840d0deb",
+            "label": "codex-code-mode-host v0.0.0 grpc \"test\" (test)",
+            "started_at_ms": 1796012554471,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 72000,
+              "target_kind": "exec_server \"test\" (test)"
+            },
+            "completed_at_ms": 1796012518121,
+            "duration_ms": 4190,
+            "id": "cargo-unit:280",
+            "key": "5f2209c064dc7af5466832f69e91a895448617cc9cd1c5fba15e1737c45ab7d4",
+            "label": "codex-cli v0.0.0 exec_server \"test\" (test)",
+            "started_at_ms": 1796012513931,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 45440,
+              "target_kind": "rollout_trace \"test\" (test)"
+            },
+            "completed_at_ms": 1796012491481,
+            "duration_ms": 4110,
+            "id": "cargo-unit:295",
+            "key": "76999f5be343149d494944b3fcbbde37d60173e3823847f338862742b056e5f4",
+            "label": "codex-cli v0.0.0 rollout_trace \"test\" (test)",
+            "started_at_ms": 1796012487371,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 52880,
+              "target_kind": "plugin_cli \"test\" (test)"
+            },
+            "completed_at_ms": 1796012498721,
+            "duration_ms": 3910,
+            "id": "cargo-unit:292",
+            "key": "62fa219cb18d8b21bee0bf9bba035b2a3855328ab78a71152f928006a304156c",
+            "label": "codex-cli v0.0.0 plugin_cli \"test\" (test)",
+            "started_at_ms": 1796012494811,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-code-mode-host",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 115490,
+              "target_kind": "codex_code_mode_host \"lib\" (test)"
+            },
+            "completed_at_ms": 1796012561091,
+            "duration_ms": 3670,
+            "id": "cargo-unit:318",
+            "key": "75761be40633f02103365976879ca7c59018712e25e8bfbdc933d0b81b50fce3",
+            "label": "codex-code-mode-host v0.0.0 codex_code_mode_host \"lib\" (test)",
+            "started_at_ms": 1796012557421,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 93250,
+              "target_kind": "exec_server_websocket_auth \"test\" (test)"
+            },
+            "completed_at_ms": 1796012538811,
+            "duration_ms": 3630,
+            "id": "cargo-unit:281",
+            "key": "618ee6adecd97d50b50dce14173a8d8f239596caa14d4bf66745a8adc40b4f9a",
+            "label": "codex-cli v0.0.0 exec_server_websocket_auth \"test\" (test)",
+            "started_at_ms": 1796012535181,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 56790,
+              "target_kind": "worktree \"test\" (test)"
+            },
+            "completed_at_ms": 1796012502311,
+            "duration_ms": 3590,
+            "id": "cargo-unit:302",
+            "key": "a5bbd0dc474f4928c602fa691fd675bc3c987bdaa55f2cc53a7657e74e7dd4b6",
+            "label": "codex-cli v0.0.0 worktree \"test\" (test)",
+            "started_at_ms": 1796012498721,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "codex-cli",
+              "crate_version": "0.0.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 39330,
+              "target_kind": "mcp_add_remove \"test\" (test)"
+            },
+            "completed_at_ms": 1796012484801,
+            "duration_ms": 3540,
+            "id": "cargo-unit:288",
+            "key": "6b0bb2136894b29b70cea634146a1554a8892901adfbbaf5feb3831dc2a8307c",
+            "label": "codex-cli v0.0.0 mcp_add_remove \"test\" (test)",
+            "started_at_ms": 1796012481261,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "sccache",
+          "candidates": [
+            {
+              "confidence": "medium",
+              "evidence": {
+                "bytes_read": 34334184,
+                "hit_rate": 60.0,
+                "hits": 3,
+                "misses": 2
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 161279,
+            "errors": 0,
+            "hit_rate": 60.0,
+            "hits": 3,
+            "misses": 2,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 2
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 60.0,
+          "hits": 3,
+          "likely_reason": "mixed_existing_and_new_work",
+          "misses": 2,
+          "state": "warm_mixed",
+          "writes": 2
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 56
+    }
+  },
+  "evidence": [
+    "boringcache-cargo-plus-github-26-rolling-199-46351856649.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.0"
+  },
+  "product_env": {
+    "BORINGCACHE_ARCHIVE_SELECTIVE_READS": "1"
+  },
+  "plan_settings": {
+    "target-budget": "55GiB"
+  },
+  "harness": {
+    "commit": "118d5db82d996d7591855815a0b9fb6b705e4b70",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T04:16:34Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46351856649/job/141627322233",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T04:14:21Z",
+  "job_completed_at": "2026-11-30T04:23:29Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 548.0
+}
