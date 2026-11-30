@@ -57,6 +57,11 @@ label = "blacksmith-4vcpu-ubuntu-2404-arm"
 machine = "blacksmith arm 4c"
 env = { BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER = "1" }
 
+[luxor-8]
+label = "luxor-ubuntu-large-8c-16g"
+machine = "luxor 8c"
+env = { BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER = "1" }
+
 [blacksmith-8]
 label = "blacksmith-8vcpu-ubuntu-2404"
 machine = "blacksmith 8c"
