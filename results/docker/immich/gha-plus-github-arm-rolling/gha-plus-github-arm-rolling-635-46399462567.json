@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "immich",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 635,
+  "scope": "gha-plus-github-arm-rolling",
+  "cache_scope": "gha-plus-github-arm-rolling",
+  "cache_seeded": false,
+  "repo": "immich-app/immich",
+  "sha": "0ab7d17b5fc6d3adc21b9a1be6e5d43e24ead4c6",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46399462567",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-immich-gha-plus-github-arm-rolling-634",
+  "cache_restore_tracked": true,
+  "seconds": 257.878,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 90
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-40448e0a-f75e-4b64-a0e7-17532dc3cf2f",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-40448e0a-f75e-4b64-a0e7-17532dc3cf2f0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "ee2660c6ef5550e1b43ad082c967b6f7c9861831",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-11-30T10:24:30Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46399462567/job/141782375795",
+  "job_conclusion": "success",
+  "job_started_at": "2026-11-30T10:24:04Z",
+  "job_completed_at": "2026-11-30T10:32:05Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 481.0,
+  "post_job_save_seconds": 167.775
+}
