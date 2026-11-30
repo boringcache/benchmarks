@@ -1,0 +1,22 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "posthog-cd-image"
+no-git = true
+metadata-hints = ["benchmark=posthog-cd-image", "upstream-job=container-images-cd"]
+command = [
+  "docker",
+  "buildx",
+  "build",
+  "--file",
+  "upstream/Dockerfile",
+  "--platform",
+  "linux/amd64,linux/arm64",
+  "--tag",
+  "posthog-benchmark:local",
+  "--metadata-file",
+  "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

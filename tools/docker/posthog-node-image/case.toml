@@ -1,0 +1,9 @@
+repo = "PostHog/posthog"
+branch = "master"
+start_sha = "9cdab376355d1b11cfb18050808ad75a88fd088e"
+setup = ["ghcr"]
+prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/posthog/image-replay.rb" prepare']
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/posthog/image-replay.rb" check'
+
+[runs]
+boringcache-docker = ["luxor-8x16"]

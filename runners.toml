@@ -127,3 +127,8 @@ machine = "incredibuild macos"
 qualification = true
 label = "incredibuild-windows-2022"
 machine = "incredibuild windows"
+
+[luxor-8x16]
+label = "luxor-ubuntu-large-8c-16g"
+machine = "luxor 8c 16gb"
+env = { BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER = "1" }

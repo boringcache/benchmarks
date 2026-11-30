@@ -1,0 +1,36 @@
+name: PostHog image replay phase
+description: Run one PostHog Docker benchmark on a fresh Luxor worker.
+
+inputs:
+  case:
+    required: true
+  sha:
+    required: true
+  step:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then
+          echo "::error::Start a new replay to recreate the cache sequence from step zero."
+          exit 1
+        fi
+    - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1
+      with:
+        image: tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0
+        platforms: arm64
+    - uses: ./.github/actions/phase
+      with:
+        case: docker/${{ inputs.case }}
+        lane: boringcache-docker
+        runner: luxor-8x16
+        phase: rolling
+        run-id: ${{ github.run_id }}
+        setup: ghcr
+        sha: ${{ inputs.sha }}
+        step: ${{ inputs.step }}
+        cache-scope: posthog-images-${{ github.run_id }}
+        fallback-artifact-key: ${{ inputs.case }}-step-${{ inputs.step }}

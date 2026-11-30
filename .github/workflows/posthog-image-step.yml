@@ -1,0 +1,51 @@
+name: PostHog image replay step
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        type: string
+        required: true
+      step:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  images:
+    name: "rolling: luxor 8c 16gb · ${{ matrix.case }}"
+    runs-on: luxor-ubuntu-large-8c-16g
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [posthog-pr-image, posthog-cd-image, posthog-node-image]
+    steps: &benchmark-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/results/
+      - uses: ./.github/actions/posthog-image-phase
+        with:
+          case: ${{ matrix.case }}
+          sha: ${{ inputs.sha }}
+          step: ${{ inputs.step }}
+
+  dagster:
+    needs: images
+    if: ${{ !cancelled() }}
+    name: "rolling: luxor 8c 16gb · ${{ matrix.case }}"
+    runs-on: luxor-ubuntu-large-8c-16g
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [posthog-pr-dagster, posthog-cd-dagster]
+    steps: *benchmark-steps

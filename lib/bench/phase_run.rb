@@ -331,16 +331,19 @@ module Bench
         command = adapter.fetch("command")
         return unless command.include?("--push")
 
-        metadata = command.each_cons(2).find { |flag, _| flag == "--metadata-file" }&.last
         tag = command.each_cons(2).find { |flag, _| %w[--tag -t].include?(flag) }&.last
-        return unless metadata && tag
+        digest = image_metadata["containerimage.digest"]
+        { "tag" => tag, "digest" => digest } if tag && digest
+      end
+
+      def image_metadata
+        metadata = adapter.fetch("command").each_cons(2).find { |flag, _| flag == "--metadata-file" }&.last
+        return {} unless metadata
 
         path = File.expand_path(metadata, build_dir)
-        return unless File.file?(path)
-
-        { "tag" => tag, "digest" => JSON.parse(File.read(path)).fetch("containerimage.digest") }
-      rescue JSON::ParserError, KeyError
-        nil
+        File.file?(path) ? JSON.parse(File.read(path)) : {}
+      rescue Errno::ENOENT, JSON::ParserError
+        {}
       end
 
       def cpu_model
@@ -382,6 +385,9 @@ module Bench
       end
 
       def image_platform
+        verified = image_metadata["benchmark.verified-image-platforms"]
+        return verified if verified.is_a?(String) && verified.match?(%r{\Alinux/[a-z0-9_]+(?:,linux/[a-z0-9_]+)*\z})
+
         tag = adapter.fetch("command").each_cons(2).find { |flag, _| %w[--tag -t].include?(flag) }&.last
         return unless tag
 

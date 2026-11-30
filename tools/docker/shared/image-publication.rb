@@ -6,16 +6,11 @@ require "toml-rb"
 
 module DockerImagePublication
   def self.prepare(package, env = ENV, revision_args = [])
-    repository = env.fetch("GITHUB_REPOSITORY")
-    scope = env.fetch("BENCH_SCOPE")
-    raise "Invalid GitHub repository" unless repository.match?(%r{\A[a-z0-9-]+/[a-z0-9_.-]+\z})
-    raise "Invalid benchmark scope" unless scope.match?(/\A[a-z0-9][a-z0-9_.-]*\z/)
-
     sha, status = Open3.capture2("git", "-C", "upstream", "rev-parse", "HEAD")
     raise "Could not resolve the upstream commit" unless status.success? && sha.strip.match?(/\A[0-9a-f]{40}\z/)
 
     revision = sha.strip
-    image = "ghcr.io/#{repository}-#{package}/#{scope}:#{revision}"
+    image = image_for(package, env.fetch("GITHUB_REPOSITORY"), env.fetch("BENCH_SCOPE"), revision)
     plan = TomlRB.load_file(".boringcache.toml")
     command = plan.fetch("adapters").fetch("docker").fetch("command")
     index = command.index("--tag") or raise "The build has no image tag"
@@ -43,6 +38,13 @@ module DockerImagePublication
     File.write("overlay/image.txt", image + "\n")
   end
 
+  def self.image_for(package, repository, scope, revision)
+    raise "Invalid GitHub repository" unless repository.match?(%r{\A[a-z0-9-]+/[a-z0-9_.-]+\z})
+    raise "Invalid benchmark scope" unless scope.match?(/\A[a-z0-9][a-z0-9_.-]*\z/)
+
+    "ghcr.io/#{repository}-#{package}/#{scope}:#{revision}"
+  end
+
   def self.image_tag
     File.read("overlay/image.txt").strip
   end
@@ -56,6 +58,8 @@ module DockerImagePublication
 
   def self.verify(platform)
     reference = image_reference
+    return verify_manifest(reference, platform.split(",")) if platform.include?(",")
+
     output, status = Open3.capture2("docker", "buildx", "imagetools", "inspect", "--format", "{{json .Image}}", reference)
     raise "Could not inspect the published image" unless status.success?
 
@@ -64,6 +68,21 @@ module DockerImagePublication
 
     puts "Verified #{platform} image #{reference}"
   end
+
+  def self.verify_manifest(reference, platforms)
+    output, status = Open3.capture2("docker", "buildx", "imagetools", "inspect", "--raw", reference)
+    raise "Could not inspect the published image index" unless status.success?
+
+    actual = JSON.parse(output).fetch("manifests", []).filter_map do |manifest|
+      manifest["platform"]&.values_at("os", "architecture")&.join("/")
+    end
+    missing = platforms - actual
+    raise "Published image is missing #{missing.join(', ')}" unless missing.empty?
+
+    platforms.each { |platform| puts "Verified #{platform} image #{reference}" }
+  end
+
+  private_class_method :verify_manifest
 end
 
 if $PROGRAM_NAME == __FILE__

@@ -45,6 +45,9 @@ inputs:
   cache-save-token:
     required: false
     default: ""
+  fallback-artifact-key:
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -537,6 +540,6 @@ runs:
     - if: always() && (steps.prepare.outputs.ready == 'true' || steps.phase-state.outcome == 'success')
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: results-${{ steps.prepare.outputs.artifact_key || format('{0}-{1}-{2}', inputs.lane, inputs.runner, strategy.job-index) }}-${{ inputs.phase }}-${{ github.run_attempt }}
+        name: results-${{ steps.prepare.outputs.artifact_key || inputs.fallback-artifact-key || format('{0}-{1}-{2}', inputs.lane, inputs.runner, strategy.job-index) }}-${{ inputs.phase }}-${{ github.run_attempt }}
         path: ${{ runner.temp }}/results
         if-no-files-found: warn
