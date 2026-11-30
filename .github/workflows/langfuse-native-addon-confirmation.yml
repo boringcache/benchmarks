@@ -1,0 +1,20 @@
+name: Langfuse native addon test confirmation
+
+on:
+  push:
+    branches: [langfuse-native-addon-replay]
+    paths: [.github/workflows/langfuse-native-addon-confirmation.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  worker:
+    name: Confirm main worker modes
+    uses: ./.github/workflows/langfuse-native-addon-revision.yml
+    with:
+      sha: b8bacc5be6d5081f944422e2a8bcd6ce20b2037c
+      suite: worker
+      modes: '["-azure","-redis-cluster"]'
+      cache-scope: langfuse-native-addon-46513963928-1

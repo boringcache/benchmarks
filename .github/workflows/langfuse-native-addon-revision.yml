@@ -6,6 +6,18 @@ on:
       sha:
         type: string
         required: true
+      suite:
+        type: string
+        default: all
+      lanes:
+        type: string
+        default: '["control","reuse"]'
+      modes:
+        type: string
+        default: '["","-azure","-redis-cluster"]'
+      cache-scope:
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -21,18 +33,19 @@ env:
   GOLANG_MIGRATE_VERSION: v4.19.1
   CARGO_PROFILE_RELEASE_LTO: thin
   CI_CACHE_ALLOWED: "true"
-  LANGFUSE_NATIVE_CACHE_SCOPE: langfuse-native-addon-${{ github.run_id }}-${{ github.run_attempt }}
+  LANGFUSE_NATIVE_CACHE_SCOPE: ${{ inputs.cache-scope || format('langfuse-native-addon-{0}-{1}', github.run_id, github.run_attempt) }}
 
 jobs:
   tests-web:
+    if: inputs.suite != 'worker'
     name: tests-web / ${{ matrix.lane }} / ${{ matrix.deploy-mode || 'plain' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        lane: [control, reuse]
-        deploy-mode: ["", "-azure", "-redis-cluster"]
+        lane: ${{ fromJSON(inputs.lanes) }}
+        deploy-mode: ${{ fromJSON(inputs.modes) }}
         postgres-version: [15]
     env:
       VITEST_MAX_WORKERS: "3"
@@ -221,14 +234,15 @@ jobs:
         run: cat /tmp/langfuse-start.log || true
 
   tests-worker:
+    if: inputs.suite != 'web'
     name: tests-worker / ${{ matrix.lane }} / ${{ matrix.deploy-mode || 'plain' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        lane: [control, reuse]
-        deploy-mode: ["", "-azure", "-redis-cluster"]
+        lane: ${{ fromJSON(inputs.lanes) }}
+        deploy-mode: ${{ fromJSON(inputs.modes) }}
         postgres-version: [15]
     env:
       VITEST_MAX_WORKERS: "3"
