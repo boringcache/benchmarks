@@ -1,0 +1,44 @@
+{
+  "name": "verify-mastodon-bundler-namespace-4-actions-cache",
+  "kind": "verify",
+  "case": "mastodon-bundler",
+  "tool": "bundler",
+  "repo": "mastodon/mastodon",
+  "sha": "bcbf3651da6d2e9d9e7966e8e97fb59bbe7665e0",
+  "before_sha": "85cc1449181c774a226ae42ec19dca3a2f7cce26",
+  "after_sha": "bcbf3651da6d2e9d9e7966e8e97fb59bbe7665e0",
+  "lockfile": "Gemfile.lock",
+  "lane": "actions-cache",
+  "runner": "namespace-4",
+  "machine": "namespace 4c",
+  "producer": "namespace-4",
+  "cache_backend": "github",
+  "key": "deps-46347184625-mastodon-bundler-namespace-4",
+  "run_id": "46347184625",
+  "step": 0,
+  "attempt": 1,
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46347184625",
+  "recorded_at": "2026-11-30T03:30:06Z",
+  "versions": {
+    "actions_cache": "6.1.0"
+  },
+  "observed": {
+    "cpu": "AMD EPYC",
+    "cores": 4,
+    "disk_free_bytes": 100488159232
+  },
+  "restore": {
+    "seconds": 2.237,
+    "network_bytes": 82083725,
+    "step_ok": true,
+    "ok": true
+  },
+  "exit_status": 0,
+  "output_ok": true,
+  "cache": {
+    "bytes": 190065556,
+    "files": 19550
+  },
+  "cache_restored_key": "deps-46347184625-mastodon-bundler-namespace-4-25edb554c0c76b4c",
+  "harness_commit": "68af87c3f60dcf6b3daa533a73a82a3d230b313b"
+}
