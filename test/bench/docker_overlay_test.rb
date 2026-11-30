@@ -54,7 +54,43 @@ class DockerOverlayTest < Minitest::Test
     end
   end
 
+  def test_langfuse_plus_hashes_release_environment_only_for_the_web_build
+    prepare_langfuse(mount_cache: true) do |root_config, web_config|
+      assert_includes root_config.fetch("globalEnv"), "NEXT_PUBLIC_LANGFUSE_BLOB_EXPORT_CUTOFF"
+      refute_includes root_config.fetch("globalEnv"), "NEXT_PUBLIC_*"
+      refute_includes root_config.fetch("globalEnv"), "SENTRY_*"
+      assert_equal ["//"], web_config.fetch("extends")
+      assert_equal ["$TURBO_EXTENDS$", "NEXT_PUBLIC_*", "SENTRY_*"], web_config.dig("tasks", "build", "env")
+    end
+  end
+
+  def test_langfuse_base_keeps_the_upstream_turbo_configuration
+    prepare_langfuse(mount_cache: false) do |root_config, web_config|
+      assert_equal ["NEXT_PUBLIC_LANGFUSE_BLOB_EXPORT_CUTOFF"], root_config.fetch("globalEnv")
+      assert_nil web_config
+    end
+  end
+
   private
+    def prepare_langfuse(mount_cache:)
+      Dir.mktmpdir("langfuse-overlay") do |dir|
+        FileUtils.mkdir_p(File.join(dir, "upstream/web"))
+        File.write(File.join(dir, ".boringcache.toml"), "[adapters.docker]\nmount-cache = #{mount_cache}\n")
+        File.write(File.join(dir, "upstream/web/Dockerfile"), <<~DOCKERFILE)
+          RUN pnpm install --frozen-lockfile
+          RUN NODE_OPTIONS='--max-old-space-size-percentage=75' turbo run build --filter=web...
+          RUN /usr/local/go/bin/go install example.com/tool@v1
+          RUN cd /src/clickhouse-jwt-migrate && go build
+        DOCKERFILE
+        root_config = File.join(dir, "upstream/turbo.json")
+        web_config = File.join(dir, "upstream/web/turbo.json")
+        File.write(root_config, JSON.pretty_generate({ "globalEnv" => ["NEXT_PUBLIC_LANGFUSE_BLOB_EXPORT_CUTOFF"] }))
+        overlay = File.join(Bench::ROOT, "tools/docker/langfuse/overlay/prepare-cache.rb")
+        system({ "BENCH_ROOT" => Bench::ROOT }, RbConfig.ruby, overlay, chdir: dir, exception: true)
+        yield JSON.parse(File.read(root_config)), (JSON.parse(File.read(web_config)) if File.exist?(web_config))
+      end
+    end
+
     def prepare_dspace(dockerfile, awk: "awk")
       Dir.mktmpdir("dspace-overlay") do |dir|
         FileUtils.mkdir_p([File.join(dir, "upstream"), File.join(dir, "bin")])
