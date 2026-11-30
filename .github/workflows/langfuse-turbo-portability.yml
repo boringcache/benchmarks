@@ -1,0 +1,99 @@
+name: Langfuse Turbo runner to Docker
+
+on:
+  push:
+    branches: [langfuse-turbo-portability]
+    paths: [.github/workflows/langfuse-turbo-portability.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  portability:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 16
+    env:
+      BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
+      TURBO_TAG: langfuse-turbo-portability-linux-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+      LAYER_TAG: langfuse-image-portability-linux-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: boringcache/langfuse
+          ref: 3ed7240f94dc56b91ed0108a58fc605e08bf21af
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24.22.1
+          package-manager-cache: false
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b
+        with:
+          install: false
+          cache: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - name: Install the released CLI
+        run: |
+          mkdir "$RUNNER_TEMP/boringcache"
+          cd "$RUNNER_TEMP/boringcache"
+          release=https://github.com/boringcache/cli/releases/download/v1.50.0
+          curl --fail --silent --show-error --location --retry 3 --remote-name-all "$release/SHA256SUMS" "$release/boringcache-linux-arm64"
+          sha256sum --check --ignore-missing SHA256SUMS
+          install -m 0755 boringcache-linux-arm64 boringcache
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Prepare the web Docker workspace on the runner
+        run: |
+          mkdir "$RUNNER_TEMP/host"
+          awk '/^ARG NEXT_PUBLIC_BUILD_ID$/ {exit} {print}' web/Dockerfile > "$RUNNER_TEMP/dependencies.Dockerfile"
+          grep -F -- "--filter='web^...'" "$RUNNER_TEMP/dependencies.Dockerfile"
+          sed -i "/--filter='web\^\.\.\.'/ s/$/ --summarize/" "$RUNNER_TEMP/dependencies.Dockerfile"
+          cp "$RUNNER_TEMP/dependencies.Dockerfile" "$RUNNER_TEMP/prune.Dockerfile"
+          printf '\nFROM scratch AS export-pruned\nCOPY --from=pruner /app/out /out\n' >> "$RUNNER_TEMP/prune.Dockerfile"
+          docker buildx build --file "$RUNNER_TEMP/prune.Dockerfile" --target export-pruned --output "type=local,dest=$RUNNER_TEMP/prune" .
+          out="$RUNNER_TEMP/prune/out"
+          host="$RUNNER_TEMP/host"
+          cp "$out/pnpm-lock.yaml" "$out/pnpm-workspace.yaml" "$host"
+          cp -a "$out/json/." "$host"
+          pnpm --dir "$host" install --frozen-lockfile
+          cp -a "$out/full/." "$host"
+          install -D scripts/vitest/ci-reporter.ts "$host/scripts/vitest/ci-reporter.ts"
+          cd "$host"
+          node ./packages/shared/clickhouse/scripts/prepare-migrations.mjs materialize ./packages/shared/clickhouse/migrations
+          chmod 755 ./packages/shared/clickhouse/migrations/{clustered,unclustered}
+          rm -f ./web/src/middleware.ts
+      - name: Save dependency tasks on the Ubuntu runner
+        working-directory: ${{ runner.temp }}/host
+        env:
+          CI: 'true'
+          DOCKER_BUILD: '1'
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_MANUAL_SIG_HANDLE: 'true'
+          NEXT_IGNORE_BUILD_ERRORS: ''
+        run: |
+          cat /etc/os-release | grep '^PRETTY_NAME='
+          node --version
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache turbo --tag "$TURBO_TAG" --no-platform --no-git --write --fail-on-cache-error -- \
+            pnpm exec turbo run build --filter='web^...' --cache=remote:rw --summarize
+          sha256sum packages/icons/dist/index.js packages/eslint-plugin/dist/index.js > "$RUNNER_TEMP/host-files.sha256"
+          cp .turbo/runs/*.json "$RUNNER_TEMP/host-summary.json"
+      - name: Restore the same tasks inside UBI 9
+        run: |
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache docker --tag "$LAYER_TAG" --tool-cache "turbo:$TURBO_TAG" \
+            --no-platform --no-git --read-only --fail-on-cache-error -- \
+            docker buildx build --file "$RUNNER_TEMP/dependencies.Dockerfile" \
+            --platform linux/arm64 --target builder --no-cache-filter builder \
+            --progress plain --load --tag langfuse-turbo-portability:proof .
+          docker run --rm --network none --entrypoint sh langfuse-turbo-portability:proof -c 'cat /etc/os-release | grep "^PRETTY_NAME="; node --version'
+          docker run --rm --network none --entrypoint sh langfuse-turbo-portability:proof -c \
+            'sha256sum packages/icons/dist/index.js packages/eslint-plugin/dist/index.js' > "$RUNNER_TEMP/docker-files.sha256"
+          diff -u "$RUNNER_TEMP/host-files.sha256" "$RUNNER_TEMP/docker-files.sha256"
+          docker run --rm --network none --entrypoint sh langfuse-turbo-portability:proof -c \
+            'cat .turbo/runs/*.json' > "$RUNNER_TEMP/docker-summary.json"
+          jq -es '
+            (.[0].tasks | map({key: .taskId, value: .hash}) | from_entries) as $host |
+            [.[1].tasks[] | select(.taskId == "@langfuse/icons#build" or .taskId == "@repo/eslint-plugin#build") |
+              {task: .taskId, hash, source: .cache.source, same_hash: (.hash == $host[.taskId])}] |
+            select(length == 2 and all(.source == "REMOTE" and .same_hash))
+          ' "$RUNNER_TEMP/host-summary.json" "$RUNNER_TEMP/docker-summary.json"
