@@ -9,6 +9,8 @@ This repository benchmarks BoringCache against other cache providers on real pro
 - Every lane of a case runs the same build command on the same source commit. Lanes differ only in their documented cache setup.
 - Every lane caches the same content: dependencies and build outputs. If one lane restores a dependency store, all do.
 - Use each provider's official, documented setup. Cite the doc in the commit when adding or changing a lane. Never spoof events or patch around a provider bug; record the failure instead.
+- Let `boringcache/one` install the CLI for One workflows and pass the resolved benchmark pin as `cli-version`. For jobs that install the CLI directly and for the local container, use `scripts/install-boringcache.sh`.
+- Keep CLI downloads in those installers. Current stable releases use `artifacts.boringcache.com` first and fall back to GitHub Releases. Explicit canary tags use their GitHub release assets. Both paths verify checksums.
 - BoringCache plans set `fail-on-cache-error = true`.
 - Base lanes build upstream unmodified. Overlays exist only for `plus` capabilities (tool cache, mount cache) or when upstream cannot build in CI; generate them from upstream at `start_sha` with the smallest diff.
 - A lane only receives the secrets it lists. Upstream code never gets extra credentials.
@@ -61,7 +63,6 @@ gh workflow run project.yml --ref main -f tool=<Tool> -f project=<project> -f mo
 ```
 
 - Confirm the canary contains the intended change before benchmarking it.
-- Benchmark jobs and the local container use `scripts/install-boringcache.sh`. For exact release tags it uses the public BoringCache installer's download and verification functions. Canary tags use their GitHub release assets. Both paths verify checksums before installing.
 - Canary records carry `versions.boringcache_release`, and the report shows that tag in the CLI column, so they never merge with release rows. Compare them with the release fresh rows at the same commit.
 - Pin a case in `[cases]` only when it needs an unreleased fix to roll, and remove the entry once a release with the fix is pinned. Bump `boringcache` only after the release is published.
 
