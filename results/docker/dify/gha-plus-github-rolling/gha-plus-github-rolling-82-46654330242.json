@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "dify",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 82,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "langgenius/dify",
+  "sha": "8414caa4cb9e9737e23f630dd74d1e9c640b622b",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46654330242",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-dify-gha-plus-github-rolling-81",
+  "cache_restore_tracked": true,
+  "seconds": 331.858,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 71
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-dify/docker-dify-gha-plus-github-rolling:8414caa4cb9e9737e23f630dd74d1e9c640b622b",
+      "digest": "sha256:d071dbbb61a4ab62d82bb5826d2c22db81eb4cbb1b66eeb2ed83705fadaaaa10"
+    },
+    "buildx_builder": {
+      "name": "builder-460886c7-4569-4a44-a2ae-4b88cd1ec448",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-460886c7-4569-4a44-a2ae-4b88cd1ec4480",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "3dccf30774b63448941b4952f5e32d1980abcddd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T13:16:46Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46654330242/job/142667353236",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T13:16:15Z",
+  "job_completed_at": "2026-12-01T13:27:36Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 681.0,
+  "post_job_save_seconds": 277.651
+}
