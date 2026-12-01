@@ -17,8 +17,9 @@ class RegistryWorkflowTest < Minitest::Test
     end
 
     steps = action_steps
-    install = steps.index { it.fetch("run", "").include?("registry-cli") }
+    install = steps.index { it["run"] == "bash scripts/install-boringcache.sh" }
     login = steps.index { it.fetch("run", "").include?('case "$PROVIDER"') }
+    refute_nil install
     assert_equal "inputs.provider == 'boringcache'", steps.fetch(install).fetch("if")
     assert_operator install, :<, login
   end
