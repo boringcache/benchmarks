@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "onyx-devcontainer",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-8",
+  "runner_label": "blacksmith-8vcpu-ubuntu-2404",
+  "machine": "blacksmith 8c",
+  "phase": "rolling",
+  "step": 41,
+  "scope": "ghcr-min-blacksmith-8-rolling",
+  "cache_scope": "ghcr-min-blacksmith-8-rolling",
+  "cache_seeded": false,
+  "repo": "onyx-dot-app/onyx",
+  "sha": "2ef7da528af7e39cec1bcd6ea872a2389e9a0a67",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46583812394",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 4.268,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Processor",
+      "cores": 8,
+      "memory_mb": 31689,
+      "disk_gb": 245,
+      "disk_free_gb": 170
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-onyx-devcontainer/docker-onyx-devcontainer-ghcr-min-blacksmith-8-rolling:2ef7da528af7e39cec1bcd6ea872a2389e9a0a67",
+      "digest": "sha256:64ab3f583e4d830e32dd1fa1f725de26f57b3f1529485e1171742cdf17f4ccb4"
+    },
+    "buildx_builder": {
+      "name": "builder-7e80ea36-5b18-4097-8652-45578613139b",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-7e80ea36-5b18-4097-8652-45578613139b0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "9480b8b57f5a41358a61a4464220d4c2292e74f1",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T05:34:54Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46583812394/job/142425026927",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T05:34:25Z",
+  "job_completed_at": "2026-12-01T05:35:05Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 40.0
+}
