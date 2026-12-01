@@ -1,0 +1,61 @@
+{
+  "adapter_command": "docker",
+  "case": "infisical",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 31,
+  "scope": "ghcr-github-arm-rolling-3",
+  "cache_scope": "ghcr-github-arm-rolling-3",
+  "cache_seeded": false,
+  "repo": "Infisical/infisical",
+  "sha": "ae0b1cf5c589b97a651cb9e556178ddf8505e57a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46649967839",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 230.272,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 84
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-fe98671e-f483-4b9c-89d3-900425769b55",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-fe98671e-f483-4b9c-89d3-900425769b550",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c2aaa50631a74f18bc52124459b6fb93a6bec441",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T12:52:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46649967839/job/142651927836",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T12:50:40Z",
+  "job_completed_at": "2026-12-01T12:56:28Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 348.0
+}
