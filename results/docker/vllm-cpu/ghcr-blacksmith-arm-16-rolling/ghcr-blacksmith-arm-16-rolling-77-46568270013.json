@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "vllm-cpu",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "blacksmith-arm-16",
+  "runner_label": "blacksmith-16vcpu-ubuntu-2404-arm",
+  "machine": "blacksmith arm 16c",
+  "phase": "rolling",
+  "step": 77,
+  "scope": "ghcr-blacksmith-arm-16-rolling",
+  "cache_scope": "ghcr-blacksmith-arm-16-rolling",
+  "cache_seeded": false,
+  "repo": "vllm-project/vllm",
+  "sha": "2b2cecbcd0887bd350084d68fdc883764714c798",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46568270013",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 1015.42,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Ampere-1a",
+      "cores": 16,
+      "memory_mb": 48081,
+      "disk_gb": 737,
+      "disk_free_gb": 628
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-vllm-cpu/docker-vllm-cpu-ghcr-blacksmith-arm-16-rolling:2b2cecbcd0887bd350084d68fdc883764714c798",
+      "digest": "sha256:2ef381fc86838d269d3ba52c27d18750aa4e4ee9d00e7dcc73b31c3d1f88b0f6"
+    },
+    "buildx_builder": {
+      "name": "builder-17329e34-1318-44a0-9bae-b732760190b9",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-17329e34-1318-44a0-9bae-b732760190b90",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "f54bb659623ad4d3926e62004415b2a541a423a5",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T03:26:12Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46568270013/job/142373104102",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T03:25:35Z",
+  "job_completed_at": "2026-12-01T03:43:21Z",
+  "queue_seconds": 9.0,
+  "job_seconds": 1066.0
+}
