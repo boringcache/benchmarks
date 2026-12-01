@@ -1,0 +1,51 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 587,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "9bcecffe7815b6856066de2a54ea7006477aa0a7",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46657317227",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-storybook-gha-github-rolling-586",
+  "cache_restore_tracked": true,
+  "seconds": 92.701,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 73
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "cd68117bb7d61f111552c64e043464527e8956b4",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T13:33:09Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46657317227/job/142677686882",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T13:32:50Z",
+  "job_completed_at": "2026-12-01T13:34:46Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 116.0
+}
