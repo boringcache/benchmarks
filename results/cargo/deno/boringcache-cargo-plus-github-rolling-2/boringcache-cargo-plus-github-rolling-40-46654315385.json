@@ -1,0 +1,955 @@
+{
+  "adapter_command": "cargo",
+  "case": "deno",
+  "lane": "boringcache-cargo-plus",
+  "provider": "boringcache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 40,
+  "scope": "boringcache-cargo-plus-github-rolling-2",
+  "cache_scope": "boringcache-cargo-plus-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "denoland/deno",
+  "sha": "ed6ff86f71d8550799259dd5e781f833181780c9",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46654315385",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 1578.688,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796132620709,
+      "run_id": "46654315385",
+      "session_id": "proxy-summary-89b00d48-3db9-4994-8c0a-d56f64fc00e1",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 1483532,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "sccache",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 53.2,
+          "cpu_iowait_percent": 3.3,
+          "cpu_pressure_percent": 8.4,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 10.6,
+          "disk_read_mb": 8245.3,
+          "disk_written_mb": 27709.4,
+          "interval_ms": 1576811,
+          "io_pressure_percent": 5.8,
+          "memory_pressure_percent": 0.5,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15983
+      },
+      "proxy": {
+        "adapter": "sccache",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 1483532,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 0,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 0,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 86,
+          "cache_blobs_download_urls": 113,
+          "cache_blobs_upload_urls": 100,
+          "cache_finalize_publish": 223,
+          "cache_flush_upload": 122,
+          "cache_kv_entries_current_version": 153,
+          "cache_kv_entries_upsert": 102,
+          "cache_rollups_ingest": 115,
+          "cache_session_evidence_confirm": 146,
+          "cache_session_evidence_prepare": 100
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 803,
+          "cache_blobs_upload_urls": 153,
+          "cache_finalize_publish": 855,
+          "cache_flush_upload": 136,
+          "cache_kv_entries_current_version": 153,
+          "cache_kv_entries_upsert": 116,
+          "cache_rollups_ingest": 274,
+          "cache_session_evidence_confirm": 158,
+          "cache_session_evidence_prepare": 112
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 314,
+          "cache_blobs_download_urls": 4,
+          "cache_blobs_upload_urls": 370,
+          "cache_finalize_publish": 3,
+          "cache_flush_upload": 3,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_upsert": 46,
+          "cache_rollups_ingest": 23,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 768,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 86,
+          "cache_blobs_download_urls": 113,
+          "cache_blobs_upload_urls": 100,
+          "cache_finalize_publish": 223,
+          "cache_flush_upload": 122,
+          "cache_kv_entries_current_version": 153,
+          "cache_kv_entries_upsert": 102,
+          "cache_rollups_ingest": 115,
+          "cache_session_evidence_confirm": 146,
+          "cache_session_evidence_prepare": 100
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 803,
+          "cache_blobs_upload_urls": 153,
+          "cache_finalize_publish": 855,
+          "cache_flush_upload": 136,
+          "cache_kv_entries_current_version": 153,
+          "cache_kv_entries_upsert": 116,
+          "cache_rollups_ingest": 274,
+          "cache_session_evidence_confirm": 158,
+          "cache_session_evidence_prepare": 112
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 314,
+          "cache_blobs_download_urls": 4,
+          "cache_blobs_upload_urls": 370,
+          "cache_finalize_publish": 3,
+          "cache_flush_upload": 3,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_upsert": 46,
+          "cache_rollups_ingest": 23,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 768,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 154
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {},
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 175,
+        "kv_upload_batches": 46,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 3956,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 175,
+        "kv_upload_writethrough_uploaded_bytes": 442906492
+      },
+      "singleflight": {
+        "singleflight_kv_index_refresh_leaders": 1,
+        "singleflight_kv_lookup_follower_wait_p50_ms": 667,
+        "singleflight_kv_lookup_follower_wait_p95_ms": 687,
+        "singleflight_kv_lookup_followers": 3,
+        "singleflight_kv_lookup_leaders": 176
+      },
+      "kv_lookup": {
+        "kv_lookup_sccache_after_refresh_miss": 175,
+        "kv_lookup_sccache_published_fast_miss": 175
+      },
+      "local_cache": {
+        "blob_read": {},
+        "blob_read_cache_bytes": 442906492,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "average_cache_read_hit_seconds": 0.0,
+        "average_cache_write_seconds": 0.008,
+        "average_compiler_seconds": 6.142,
+        "cache_errors": 0,
+        "cache_hits": 0,
+        "cache_misses": 175,
+        "cache_read_errors": 0,
+        "cache_timeouts": 0,
+        "cache_write_errors": 0,
+        "compile_requests": 185,
+        "compile_requests_executed": 175,
+        "hit_rate": 0.0,
+        "miss_counts": {
+          "rust": 175
+        },
+        "non_cacheable_calls": 9,
+        "non_cacheable_reasons": {
+          "-": 1,
+          "crate-type": 7,
+          "missing input": 1
+        },
+        "proxy_cache_read_errors": 0,
+        "proxy_cache_write_errors": 0,
+        "schema_version": "native_tool_evidence.v1",
+        "stats_source": "sccache --show-stats",
+        "tool": "sccache"
+      },
+      "unit_evidence": {
+        "build_succeeded": true,
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": true,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": true,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "executed": 185,
+          "observed": 1815,
+          "scope": "cargo_units",
+          "up_to_date": 1630
+        },
+        "critical_path": {
+          "end_offset_ms": 1454060,
+          "metadata_edges": 6,
+          "ready_gap_ms": 49170,
+          "source": "cargo_unblocked_units",
+          "start_offset_ms": 13180,
+          "truncated": false,
+          "unit_count": 11,
+          "unit_duration_ms": 1284770,
+          "units": [
+            {
+              "duration_ms": 930,
+              "id": "cargo-unit:632",
+              "label": "form_urlencoded v1.2.3"
+            },
+            {
+              "duration_ms": 1180,
+              "id": "cargo-unit:1670",
+              "label": "url v2.5.9"
+            },
+            {
+              "duration_ms": 1010,
+              "id": "cargo-unit:1445",
+              "label": "sourcemap v9.3.2"
+            },
+            {
+              "duration_ms": 14980,
+              "id": "cargo-unit:352",
+              "label": "deno_core v0.413.0"
+            },
+            {
+              "duration_ms": 13610,
+              "id": "cargo-unit:356",
+              "label": "deno_crypto v0.274.0"
+            },
+            {
+              "duration_ms": 14620,
+              "id": "cargo-unit:443",
+              "label": "deno_runtime v0.268.0"
+            },
+            {
+              "duration_ms": 244270,
+              "id": "cargo-unit:450",
+              "label": "deno_snapshots v0.75.0 build-script"
+            },
+            {
+              "duration_ms": 56510,
+              "id": "cargo-unit:451",
+              "label": "deno_snapshots v0.75.0 build-script (run)"
+            },
+            {
+              "duration_ms": 260,
+              "id": "cargo-unit:449",
+              "label": "deno_snapshots v0.75.0"
+            },
+            {
+              "duration_ms": 218130,
+              "id": "cargo-unit:334",
+              "label": "deno v2.9.8"
+            },
+            {
+              "duration_ms": 719270,
+              "id": "cargo-unit:335",
+              "label": "deno v2.9.8 deno \"bin\""
+            }
+          ]
+        },
+        "invocation": {
+          "host": "x86_64-unknown-linux-gnu",
+          "profile": "release",
+          "report_owner": "boringcache",
+          "target": "x86_64-unknown-linux-gnu",
+          "time_precision_ms": 10,
+          "total_time_ms": 1454100,
+          "units_total": 1815
+        },
+        "ranking_scope": "all_observed_units",
+        "scheduling": {
+          "average_active": 2.02,
+          "jobs": 4,
+          "max_concurrency": 5,
+          "ncpu": 4,
+          "waiting_ms": 281780,
+          "waiting_unit_ms": 5437750
+        },
+        "schema_version": "unit_evidence.v1",
+        "source": "cargo_timings_report",
+        "tool": "cargo",
+        "tool_version": "1.95.0",
+        "truncated": true,
+        "unit_kind": "crate_unit",
+        "units": [
+          {
+            "attributes": {
+              "crate_name": "deno",
+              "crate_version": "2.9.8",
+              "features": [
+                "__runtime_defaults",
+                "__vendored_zlib_ng",
+                "default",
+                "deno_panic",
+                "panic-trace",
+                "panic-trace-frame-pointer",
+                "upgrade",
+                "v8"
+              ],
+              "mode": "todo",
+              "start_offset_ms": 734790,
+              "target_kind": "deno \"bin\""
+            },
+            "completed_at_ms": 1796132591633,
+            "critical_path": true,
+            "duration_ms": 719270,
+            "id": "cargo-unit:335",
+            "key": "b6edc5d6b1430f44042226aea95e87b787d8382b17fd941ffa2cf8425dfd295a",
+            "label": "deno v2.9.8 deno \"bin\"",
+            "started_at_ms": 1796131872363,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "denort",
+              "crate_version": "2.9.8",
+              "features": [
+                "default",
+                "v8"
+              ],
+              "mode": "todo",
+              "start_offset_ms": 524590,
+              "target_kind": "denort \"bin\""
+            },
+            "completed_at_ms": 1796132158463,
+            "duration_ms": 496300,
+            "id": "cargo-unit:490",
+            "key": "552462c4bb4d0948f09f28b4ed0595d4c8bc318fbdff849492216984dd91b91b",
+            "label": "denort v2.9.8 denort \"bin\"",
+            "started_at_ms": 1796131662163,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "deno_snapshots",
+              "crate_version": "0.75.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 215580,
+              "target_kind": "build-script"
+            },
+            "completed_at_ms": 1796131597423,
+            "critical_path": true,
+            "duration_ms": 244270,
+            "id": "cargo-unit:450",
+            "key": "74d65b5ca357b1e160cd0f726ba2f357d882fc9c1f825d931437e736edfea400",
+            "label": "deno_snapshots v0.75.0 build-script",
+            "started_at_ms": 1796131353153,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 230,
+              "crate_name": "deno",
+              "crate_version": "2.9.8",
+              "features": [
+                "__runtime_defaults",
+                "__vendored_zlib_ng",
+                "default",
+                "deno_panic",
+                "panic-trace",
+                "panic-trace-frame-pointer",
+                "upgrade",
+                "v8"
+              ],
+              "frontend_ms": 217900,
+              "mode": "todo",
+              "start_offset_ms": 516600,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131872303,
+            "critical_path": true,
+            "duration_ms": 218130,
+            "id": "cargo-unit:334",
+            "key": "5b8e75e1ab200066a0c0f4c33f396a3c6e8bf28b7355522544f440e5ba22c432",
+            "label": "deno v2.9.8",
+            "started_at_ms": 1796131654173,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "test_server",
+              "crate_version": "0.1.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 308930,
+              "target_kind": "test_server \"bin\""
+            },
+            "completed_at_ms": 1796131546313,
+            "duration_ms": 99810,
+            "id": "cargo-unit:1561",
+            "key": "243a59a887c719b4a60b1be271c58ca98007d4f65dde9d2877781688bf8cc77d",
+            "label": "test_server v0.1.0 test_server \"bin\"",
+            "started_at_ms": 1796131446503,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 10,
+              "crate_name": "deno_runtime",
+              "crate_version": "0.268.0",
+              "features": [],
+              "frontend_ms": 58740,
+              "mode": "todo",
+              "start_offset_ms": 223320,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131419643,
+            "duration_ms": 58750,
+            "id": "cargo-unit:444",
+            "key": "39fb8bb660de3a6a846af650cc7bf9197d75c27d19fe0c4e63a758eb3d7d4932",
+            "label": "deno_runtime v0.268.0",
+            "started_at_ms": 1796131360893,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "deno_snapshots",
+              "crate_version": "0.75.0",
+              "features": [],
+              "mode": "run-custom-build",
+              "start_offset_ms": 459850,
+              "target_kind": "build-script (run)"
+            },
+            "completed_at_ms": 1796131653933,
+            "critical_path": true,
+            "duration_ms": 56510,
+            "id": "cargo-unit:451",
+            "key": "149501ca961a403c88b90cd42550832095a0efb1fcf24473fdb3da1e6c4228de",
+            "label": "deno_snapshots v0.75.0 build-script (run)",
+            "started_at_ms": 1796131597423,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "denort",
+              "crate_version": "2.9.8",
+              "features": [
+                "default",
+                "v8"
+              ],
+              "mode": "todo",
+              "start_offset_ms": 218950,
+              "target_kind": "build-script"
+            },
+            "completed_at_ms": 1796131397783,
+            "duration_ms": 41260,
+            "id": "cargo-unit:491",
+            "key": "012ae86ad99a4c779af325e2ba7b01b152936e14e0099b874ffc7ac11fa0ec2e",
+            "label": "denort v2.9.8 build-script",
+            "started_at_ms": 1796131356523,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "deno",
+              "crate_version": "2.9.8",
+              "features": [
+                "__runtime_defaults",
+                "__vendored_zlib_ng",
+                "default",
+                "deno_panic",
+                "panic-trace",
+                "panic-trace-frame-pointer",
+                "upgrade",
+                "v8"
+              ],
+              "mode": "todo",
+              "start_offset_ms": 219170,
+              "target_kind": "build-script"
+            },
+            "completed_at_ms": 1796131397453,
+            "duration_ms": 40710,
+            "id": "cargo-unit:336",
+            "key": "65cd8a0068bd650cb9c9b9d524c63725459ab7a7ab99d29957a7ad8381574e51",
+            "label": "deno v2.9.8 build-script",
+            "started_at_ms": 1796131356743,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_node",
+              "crate_version": "0.198.0",
+              "features": [
+                "sync_fs"
+              ],
+              "frontend_ms": 40530,
+              "mode": "todo",
+              "start_offset_ms": 177920,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131356023,
+            "duration_ms": 40530,
+            "id": "cargo-unit:410",
+            "key": "24aa464159eac0ef59b188697399dad1749a107f66190f176baa9d70ac9c2a43",
+            "label": "deno_node v0.198.0",
+            "started_at_ms": 1796131315493,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_doc",
+              "crate_version": "0.207.0",
+              "features": [
+                "comrak",
+                "default",
+                "rust"
+              ],
+              "frontend_ms": 35910,
+              "mode": "todo",
+              "start_offset_ms": 259890,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131433373,
+            "duration_ms": 35910,
+            "id": "cargo-unit:360",
+            "key": "166961e6f8168278a1c08a79f46cc79759298d0f07206c2de535d0cd183d18a7",
+            "label": "deno_doc v0.207.0",
+            "started_at_ms": 1796131397463,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_crypto",
+              "crate_version": "0.274.0",
+              "features": [],
+              "frontend_ms": 32730,
+              "mode": "todo",
+              "start_offset_ms": 186440,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131356743,
+            "duration_ms": 32730,
+            "id": "cargo-unit:357",
+            "key": "761e72ffeee302c9c7496eaa3ce04f14b07a88ac4ab15ded764f3f1b3e7d935c",
+            "label": "deno_crypto v0.274.0",
+            "started_at_ms": 1796131324013,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_core",
+              "crate_version": "0.413.0",
+              "features": [
+                "reactor-tokio",
+                "v8",
+                "v8_use_custom_libcxx"
+              ],
+              "frontend_ms": 29330,
+              "mode": "todo",
+              "start_offset_ms": 19800,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131186703,
+            "duration_ms": 29330,
+            "id": "cargo-unit:353",
+            "key": "5a23f60d5b80c80027bf8a9236a123cceead101ffcda07b8bef3ce622b167350",
+            "label": "deno_core v0.413.0",
+            "started_at_ms": 1796131157373,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_lint",
+              "crate_version": "0.84.1",
+              "features": [
+                "default"
+              ],
+              "frontend_ms": 28680,
+              "mode": "todo",
+              "start_offset_ms": 284020,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131450273,
+            "duration_ms": 28680,
+            "id": "cargo-unit:393",
+            "key": "6ab52fd3a5bc8f27758ca4ed14a8a7551a0d3b51b68eac93931fc17c74758aed",
+            "label": "deno_lint v0.84.1",
+            "started_at_ms": 1796131421593,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_net",
+              "crate_version": "0.252.0",
+              "features": [],
+              "frontend_ms": 27200,
+              "mode": "todo",
+              "start_offset_ms": 111110,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131275883,
+            "duration_ms": 27200,
+            "id": "cargo-unit:408",
+            "key": "aafee84813c901888092f591815747255d76a12b68f6ad59f8d8d851f3a98a84",
+            "label": "deno_net v0.252.0",
+            "started_at_ms": 1796131248683,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_web",
+              "crate_version": "0.291.0",
+              "features": [],
+              "frontend_ms": 23200,
+              "mode": "todo",
+              "start_offset_ms": 179780,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131340553,
+            "duration_ms": 23200,
+            "id": "cargo-unit:469",
+            "key": "60e61d6e02b9945f1a4e40298f254ce470397df4ffe63804f809270db5677df7",
+            "label": "deno_web v0.291.0",
+            "started_at_ms": 1796131317353,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "deno_http",
+              "crate_version": "0.258.0",
+              "features": [
+                "default",
+                "default_property_extractor"
+              ],
+              "frontend_ms": 22050,
+              "mode": "todo",
+              "start_offset_ms": 179140,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131338763,
+            "duration_ms": 22050,
+            "id": "cargo-unit:379",
+            "key": "43fd56cafa6030093d7160661dc542f2f0415e43aa896490b3962bfd603ecb73",
+            "label": "deno_http v0.258.0",
+            "started_at_ms": 1796131316713,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 10,
+              "crate_name": "deno_fetch",
+              "crate_version": "0.284.0",
+              "features": [],
+              "frontend_ms": 20720,
+              "mode": "todo",
+              "start_offset_ms": 141200,
+              "target_kind": "lib",
+              "unit_key_ambiguous": true
+            },
+            "completed_at_ms": 1796131299503,
+            "duration_ms": 20730,
+            "id": "cargo-unit:372",
+            "key": "6785cda15c6862780a578c74cbd7f026655befa0e73cdb3e92e224e9be066213",
+            "label": "deno_fetch v0.284.0",
+            "started_at_ms": 1796131278773,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "dprint-plugin-typescript",
+              "crate_version": "0.96.1",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 290910,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131448313,
+            "duration_ms": 19830,
+            "id": "cargo-unit:536",
+            "key": "f3da0acac93a6b247574ce9b70ea8f3b122c1307439677eae445c4d543b62ae1",
+            "label": "dprint-plugin-typescript v0.96.1",
+            "started_at_ms": 1796131428483,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 10,
+              "crate_name": "deno_node",
+              "crate_version": "0.198.0",
+              "features": [],
+              "frontend_ms": 19390,
+              "mode": "todo",
+              "start_offset_ms": 98640,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796131255613,
+            "duration_ms": 19400,
+            "id": "cargo-unit:409",
+            "key": "d68c8d82c0069a695334b09827dde6c99e6c4193fa0f82eb49abeec09b69ed9f",
+            "label": "deno_node v0.198.0",
+            "started_at_ms": 1796131236213,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "sccache",
+          "candidates": [
+            {
+              "confidence": "high",
+              "evidence": {
+                "bytes_read": 0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "misses": 175
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 1483532,
+            "errors": 0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "misses": 175,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 175
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "likely_reason": "no_hits_for_requested_keys",
+          "misses": 175,
+          "state": "cold",
+          "writes": 175
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 63
+    }
+  },
+  "evidence": [
+    "boringcache-cargo-plus-github-rolling-40-46654315385.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.0"
+  },
+  "product_env": {
+    "BORINGCACHE_ARCHIVE_SELECTIVE_READS": "1"
+  },
+  "plan_settings": {
+    "target-budget": "20GiB"
+  },
+  "harness": {
+    "commit": "3dccf30774b63448941b4952f5e32d1980abcddd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T13:17:23Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46654315385/job/142667363522",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T13:16:16Z",
+  "job_completed_at": "2026-12-01T13:43:47Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 1651.0
+}
