@@ -10,7 +10,7 @@ The rolling schedule checks the projects in `rolling.toml` every 15 minutes. It 
 
 Every regular lane of a case builds the same first-parent commit. Step 0 builds `start_sha` with empty rolling caches. Later steps restore and save each lane's fixed cache scope. Recorded build failures advance the series; setup failures without records do not. Fresh runs use separate caches.
 
-Weekly runner samples compare PostHog on Depot, Zed on Namespace and Chroma on Blacksmith, with GitHub controls. Dependency benchmarks run daily, rotating one case across all four providers. See [sample configuration and measurement limits](tools/README.md#weekly-runner-samples).
+Scheduled rolling builds, weekly samples and daily dependency benchmarks use standard GitHub-hosted runners. Weekly samples rebuild PostHog, Zed and Chroma with read-only BoringCache lanes. Dependency benchmarks rotate one case per day. See [sample configuration and measurement limits](tools/README.md#weekly-runner-samples).
 
 The report updates hourly. Stale BuildKit cache cleanup runs every two hours; ordinary Actions caches are pruned after rolling results are published. GitHub may delay scheduled runs.
 

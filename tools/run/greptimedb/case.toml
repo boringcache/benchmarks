@@ -11,5 +11,5 @@ CARGO_REGISTRY_CACHE = "${BENCH_DIR}/cargo-registry"
 CARGO_GIT_CACHE = "${BENCH_DIR}/cargo-git"
 
 [runs]
-boringcache-run = ["blacksmith-16"]
-gha = ["blacksmith-16"]
+boringcache-run = ["github"]
+gha = ["github"]

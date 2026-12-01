@@ -17,5 +17,5 @@ REACT_APP_ENVIRONMENT = "DEVELOPMENT"
 REACT_APP_VERSION_EDITION = "Community"
 
 [runs]
-boringcache-run = ["github", "blacksmith-8", "local"]
-gha = ["github", "blacksmith-8"]
+boringcache-run = ["github", "local"]
+gha = ["github"]

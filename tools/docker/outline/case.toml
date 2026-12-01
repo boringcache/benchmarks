@@ -9,9 +9,8 @@ prepare = [
 check = "docker image inspect outline-base-benchmark:local"
 
 [runs]
-boringcache-docker = ["github", "github-arm", "blacksmith-8", "local"]
+boringcache-docker = ["github", "github-arm", "local"]
 boringcache-docker-plus = ["github", "github-arm", "local"]
 gha-plus = ["github", "github-arm"]
 gha = ["github", "github-arm"]
 ghcr = ["github", "github-arm"]
-blacksmith-builder = ["blacksmith-8"]

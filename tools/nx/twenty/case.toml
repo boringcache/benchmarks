@@ -17,5 +17,5 @@ REACT_APP_SERVER_BASE_URL = "http://localhost:3000"
 STORYBOOK_URL = "http://localhost:6006"
 
 [runs]
-boringcache-nx = ["blacksmith-8"]
-gha = ["blacksmith-8"]
+boringcache-nx = ["github"]
+gha = ["github"]

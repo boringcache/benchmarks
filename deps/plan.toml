@@ -1,6 +1,6 @@
 workspace = "boringcache/benchmarks"
 lanes = ["boringcache", "actions-cache"]
-runners = ["github", "depot-4", "namespace-4", "blacksmith-4"]
+runners = ["github"]
 
 [actions_cache_store]
 depot-4 = "depot"

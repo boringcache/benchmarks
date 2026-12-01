@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: run (every runner, recorded) or preflight (GitHub runner only, not recorded)
+        description: run (recorded) or preflight (not recorded)
         type: choice
         options: [run, preflight]
         default: run
@@ -19,7 +19,7 @@ on:
         type: string
         default: ""
       runner:
-        description: runner keys, space separated; empty uses all four providers
+        description: runner keys, space separated (defaults to github)
         type: string
         default: ""
       cli_artifact:

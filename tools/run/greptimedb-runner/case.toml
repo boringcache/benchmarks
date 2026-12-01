@@ -14,5 +14,5 @@ PATH = "${BENCH_DIR}/overlay/greptime-toolchain/bin:${PATH}"
 RUSTFLAGS = "-C link-arg=-fuse-ld=mold"
 
 [runs]
-boringcache-run = ["blacksmith-16"]
-gha = ["blacksmith-16"]
+boringcache-run = ["github"]
+gha = ["github"]

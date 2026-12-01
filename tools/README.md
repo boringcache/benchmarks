@@ -493,40 +493,24 @@ Sources: [Gram code runner workflow](https://github.com/speakeasy-api/gram/blob/
 
 ## Weekly runner samples
 
-`samples.yml` dispatches PostHog on Depot, Zed on Namespace, and Chroma on Blacksmith every Monday at 02:31 UTC. Each also rebuilds the same commit on GitHub using the same BoringCache scope. Regular GitHub rolling builds continue producing that scope. Sample and rolling workflows share a project concurrency group, and the scheduler treats both as active work. A sample refuses an excluded or failed latest source, or a source older than the latest recorded project step.
+`samples.yml` dispatches PostHog, Zed and Chroma every Monday at 02:31 UTC. Each sample rebuilds the latest completed rolling commit on a GitHub-hosted runner and restores the BoringCache scope from that rolling build. Sample and rolling workflows share a project concurrency group, and the scheduler treats both as active work. A sample refuses an excluded or failed latest source, or a source older than the latest recorded project step.
 
 The cache tag is mutable; selecting a source record is not an immutable cache-version pin. Serialization prevents this repository's normal rolling workflow from publishing during the sample. External writes and a cancelled run that published cache without recording its result remain limits of source provenance. Sample records retain the selected source run, commit, scope and CLI version. Repeated samples have separate run scopes and do not advance rolling.
 
-Native comparisons use Depot's persistent remote Docker builder, a Namespace cache volume, and Blacksmith's persistent Docker builder. Sample phases do not execute Depot's cold cache reset. Namespace mounts the dependency stores, Cargo target directory and sccache directory using [nscloud-cache-action](https://namespace.so/docs/reference/github-actions/nscloud-cache-action). Blacksmith uses the pinned official [setup-docker-builder action](https://github.com/useblacksmith/setup-docker-builder); setup and post-job persistence are included in its timed operations.
-
-For a changed-source sample, pass `-f sha=<full upstream commit SHA>`. The commit must be newer than the selected GitHub cache source and on the upstream branch's first-parent history. This does not wait for the rolling stride or advance rolling. Every sample lane builds the requested commit. BoringCache restores the selected source cache without publishing; native providers retain and update their own caches. Repeated changed-source samples therefore keep using the latest regular GitHub cache, while native cache history can advance between samples. Records distinguish the build `sha` from `cache_source.sha`.
-
-These native caches retain their own history between samples. BoringCache samples rebuild the commit just built by GitHub and time restore plus build; native samples time restore, build and save. The report lists each run and its operations without calculating a cache-only speedup between those histories. Docker base and plus configurations remain separate levels. The Namespace BoringCache profile has swap configured; the label-configured cache-volume runner does not specify swap. Their timings must not be described as identical-resource cache comparisons. Provider selection matches the project's provider, not its exact upstream machine specification.
-
-Manual samples can select configured larger runners:
-
-```sh
-gh workflow run project.yml --ref main -f tool=Docker -f project=chroma -f mode=sample -f runner=blacksmith-8
-gh workflow run project.yml --ref main -f tool=Rust/Cargo -f project=zed -f mode=sample -f lane=boringcache-cargo-plus-reader -f runner=namespace-8
-gh workflow run project.yml --ref main -f tool=Docker -f project=chroma -f mode=sample -f runner=blacksmith-16
-gh workflow run project.yml --ref main -f tool=Rust/Cargo -f project=zed -f mode=sample -f runner=namespace-32x64,namespace-32x64-cache
-gh workflow run project.yml --ref main -f tool=Rust/Cargo -f project=zed -f mode=sample -f lane=boringcache-cargo-plus-reader -f runner=namespace-16x32
-```
-
-Use the exact tool title and project key so manual samples share rolling concurrency. Namespace's 8-core BoringCache profile and 8-core cache-volume runner are separate configurations; matching core count alone does not establish matching memory or swap.
+For a changed-source sample, pass `-f sha=<full upstream commit SHA>`. The commit must be newer than the selected GitHub cache source and on the upstream branch's first-parent history. This does not wait for the rolling stride or advance rolling. The sample restores the selected source cache without publishing. Records distinguish the build `sha` from `cache_source.sha`. Use the exact tool title and project key so manual samples share rolling concurrency.
 
 ### Runner storage cleanup
 
-- Depot can save a project image when `--load` brings the result back to the runner. After recording and verifying the local image, the PostHog Depot lane removes the saved image for that build ID when present. The builder cache stays available for the next sample. [Depot build commands](https://depot.dev/docs/cli/reference/container-builds)
-- Blacksmith gives each custom Docker cache key its own disk. After a manual replay, evict its exact key under **Storage → Sticky Disks** once the series has finished. Keep the Chroma sample key while the weekly comparison is active. The runner deletion action's Docker option targets the repository's default key. [Blacksmith Docker caching](https://docs.blacksmith.sh/blacksmith-caching/docker-builds) · [Deletion action](https://github.com/useblacksmith/stickydisk-delete)
-- Namespace cache volumes can be released by tag in the workspace. Keep the Zed sample volume while the weekly comparison uses it. Review **Cache Volumes** after a one-off experiment and release its volume when no subsequent job needs it. [Namespace cache volumes](https://namespace.so/changelog)
+- Depot can save a project image when `--load` brings the result back to the runner. A Depot build can remove the saved image for that build ID after recording and verifying the local image. [Depot build commands](https://depot.dev/docs/cli/reference/container-builds)
+- Blacksmith gives each custom Docker cache key its own disk. After a manual replay, evict its exact key under **Storage → Sticky Disks** once the series has finished. The runner deletion action's Docker option targets the repository's default key. [Blacksmith Docker caching](https://docs.blacksmith.sh/blacksmith-caching/docker-builds) · [Deletion action](https://github.com/useblacksmith/stickydisk-delete)
+- Namespace cache volumes can be released by tag in the workspace. Review **Cache Volumes** after a one-off experiment and release its volume when no subsequent job needs it. [Namespace cache volumes](https://namespace.so/changelog)
 - Luxor sticky disk generations expire after seven days without a mount. The dashboard can clear an exact key after a replay. Preserve it between replay steps. [Luxor sticky disks](https://luxor.ai/docs/runners/sticky-disks)
 - Avrea bills for provisioned persistent disks even when idle. Disable the default disk in repository settings when an experiment finishes and review any named disks there. A reset provisions a replacement and resumes storage charges. [Avrea persistent disks](https://docs.avrea.com/persistent-disks/)
 
 ## Daily dependency benchmarks
 
-`deps.yml` runs at 03:17 UTC daily, rotating one of the four dependency cases per day across GitHub, Depot, Namespace and Blacksmith. Each case installs the before-lockfile snapshot, restores it for the after-lockfile install, saves the updated cache, then restores and verifies that cache in a new job. Manual runs can select a case and runner keys; an empty case runs all cases.
+`deps.yml` runs at 03:17 UTC daily, rotating one of the four dependency cases per day on GitHub-hosted runners. Each case installs the before-lockfile snapshot, restores it for the after-lockfile install, saves the updated cache, then restores and verifies that cache in a new job. Manual runs can select a case and runner keys. An empty case runs all cases.
 
-Additional verification jobs restore the GitHub-produced BoringCache on all three other providers. The actions/cache comparison runs across providers only where they share the same backend. Depot and Blacksmith provide separate Actions-compatible cache stores; records identify those backends instead of calling every actions/cache invocation GitHub storage.
+When a manual run selects GitHub and other runners, additional jobs verify the GitHub-produced BoringCache on those runners. The actions/cache comparison runs across providers only where they share the same backend. Depot and Blacksmith provide separate Actions-compatible cache stores. Records identify which backend served the cache.
 
 The dependency report groups exact source pairs, consumer CPU, CLI/action version, backend and cache source. Only complete passing seed, update and verification cycles contribute timings. Failed or missing stages count as failed samples. For cross-provider rows, install and save describe the source runner; the final restore describes the consumer runner. Records retain the matched Actions key and harness commit. Native Namespace volumes and Blacksmith Docker volumes are build experiments, not dependency archive backends.

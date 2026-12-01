@@ -80,11 +80,12 @@ class DepsTest < Minitest::Test
   end
 
   def test_cross_runner_verification_uses_the_github_cache_only_where_the_backend_is_shared
-    jobs = @deps.jobs("verify").select { it["producer"] != it["runner"] }
+    deps = Deps.new(@plan, run_id: "123", runners: %w[github depot-4 namespace-4 blacksmith-4])
+    jobs = deps.jobs("verify").select { it["producer"] != it["runner"] }
     assert_equal %w[blacksmith-4 depot-4 namespace-4], jobs.select { it["lane"] == "boringcache" }.map { it["runner"] }.uniq.sort
     assert_equal ["namespace-4"], jobs.select { it["lane"] == "actions-cache" }.map { it["runner"] }.uniq
     assert jobs.all? { it["key"].end_with?("-github") }
-    assert_equal ["blacksmith"], @deps.jobs("seed").select { it["runner"] == "blacksmith-4" && it["lane"] == "actions-cache" }.map { it["cache_backend"] }.uniq
+    assert_equal ["blacksmith"], deps.jobs("seed").select { it["runner"] == "blacksmith-4" && it["lane"] == "actions-cache" }.map { it["cache_backend"] }.uniq
   end
 
   def test_failed_or_missing_stages_do_not_contribute_timings
