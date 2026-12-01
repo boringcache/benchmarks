@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "onyx-devcontainer",
+  "lane": "ghcr-min",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 45,
+  "scope": "ghcr-min-github-rolling",
+  "cache_scope": "ghcr-min-github-rolling",
+  "cache_seeded": false,
+  "repo": "onyx-dot-app/onyx",
+  "sha": "31983ad8c0eb6e711ac561bc281bada7af3d262b",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46726912926",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3.332,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 83
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-onyx-devcontainer/docker-onyx-devcontainer-ghcr-min-github-rolling:31983ad8c0eb6e711ac561bc281bada7af3d262b",
+      "digest": "sha256:21dfc033be1a7bc9141f5968bce537aeb4bcd515f5592824add8d74d885c4267"
+    },
+    "buildx_builder": {
+      "name": "builder-86802d13-6762-4950-b9c1-ea4ce23c7512",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-86802d13-6762-4950-b9c1-ea4ce23c75120",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a98d2fef7eb6d21db4f53fdd9111c88fa67d6b4b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T19:31:07Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46726912926/job/142927988920",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T19:30:34Z",
+  "job_completed_at": "2026-12-01T19:31:16Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 42.0
+}
