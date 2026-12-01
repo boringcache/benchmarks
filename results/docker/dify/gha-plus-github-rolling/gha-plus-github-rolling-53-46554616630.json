@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "dify",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 53,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "langgenius/dify",
+  "sha": "4c94ab8ef496a9fba455648bb13fba81197f9c88",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46554616630",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "mount-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 458.388,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 73
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-dify/docker-dify-gha-plus-github-rolling:4c94ab8ef496a9fba455648bb13fba81197f9c88",
+      "digest": "sha256:99b780b9781a11ca01d50f9003670e3dd591757bb0be64cb7e86a6ac018649e0"
+    },
+    "buildx_builder": {
+      "name": "builder-77623f47-363d-49d4-a2f4-6d6df4d053ff",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-77623f47-363d-49d4-a2f4-6d6df4d053ff0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "df5976e55f0dcc5ef283c3909add4fb802a93f85",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T01:37:40Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46554616630/job/142326936107",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T01:37:12Z",
+  "job_completed_at": "2026-12-01T01:49:53Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 761.0,
+  "post_job_save_seconds": 234.452
+}
