@@ -1,0 +1,202 @@
+diff --git a/.dockerignore b/.dockerignore
+index 7a1df6e..b36012b 100644
+--- a/.dockerignore
++++ b/.dockerignore
+@@ -16,3 +16,23 @@ README.md
+ ai-gateway/target
+ packages/native/target
+ packages/native/*.node
++
++# `turbo prune` copies whole workspace directories into the build. Nothing the
++# images build or run reads the files below, so editing them must not
++# invalidate the web and worker builds.
++web/Dockerfile
++worker/Dockerfile
++**/AGENTS.md
++**/CLAUDE.md
++**/__tests__
++**/__e2e__
++**/*.servertest.ts
++**/*.clienttest.ts
++**/*.clienttest.tsx
++**/*.test.ts
++**/*.test.tsx
++**/*.spec.ts
++**/*.spec.tsx
++**/*.stories.tsx
++web/.storybook
++packages/native/proptest-regressions
+diff --git a/scripts/docker/reuse-cargo-build.sh b/scripts/docker/reuse-cargo-build.sh
+new file mode 100755
+index 0000000..3d3a976
+--- /dev/null
++++ b/scripts/docker/reuse-cargo-build.sh
+@@ -0,0 +1,73 @@
++#!/bin/sh
++# Run a build command so cargo reuses a cached build of a local crate when the
++# crate's sources match the build recorded in its target directory. Used by
++# worker/Dockerfile, whose target directory is a BuildKit cache mount.
++#
++# Cargo treats a local crate as fresh when no source file is newer than its
++# last build. `turbo prune` rewrites every mtime, so the crate would always
++# rebuild; a cached prune layer can also carry mtimes older than a build of
++# different sources, so cargo would reuse the wrong build. A content hash
++# decides instead: on a match, the sources are aged so cargo reuses the build;
++# otherwise they are touched so cargo rebuilds the crate. Registry and git
++# dependencies are unaffected: cargo fingerprints them by version and features.
++# Path dependencies are hashed with the crate, so they must live inside
++# CRATE_DIR; the script fails on any that does not.
++#
++# Usage: reuse-cargo-build.sh CRATE_DIR COMMAND [ARG...]
++set -eu
++
++if [ "$#" -lt 2 ]; then
++  echo "usage: $0 CRATE_DIR COMMAND [ARG...]" >&2
++  exit 1
++fi
++crate_dir="$1"
++shift
++stamp="$crate_dir/target/.reuse-cargo-build-hash"
++
++outside="$(
++  cargo metadata --format-version 1 --locked --manifest-path "$crate_dir/Cargo.toml" |
++    node -e '
++      const path = require("node:path");
++      const root = path.resolve(process.argv[1]);
++      let json = "";
++      process.stdin.on("data", (chunk) => (json += chunk));
++      process.stdin.on("end", () => {
++        for (const pkg of JSON.parse(json).packages) {
++          const dir = path.dirname(pkg.manifest_path);
++          const rel = path.relative(root, dir);
++          if (pkg.source === null && (rel === ".." || rel.startsWith(".." + path.sep))) console.log(dir);
++        }
++      });
++    ' "$crate_dir"
++)"
++if [ -n "$outside" ]; then
++  echo "$0: path dependencies outside $crate_dir are not covered by its source hash:" >&2
++  echo "$outside" >&2
++  exit 1
++fi
++
++list_sources() {
++  find "$crate_dir" \( -path "$crate_dir/target" -o -path "$crate_dir/node_modules" \) -prune \
++    -o -type f -print0
++}
++
++hash="$(
++  {
++    rustc -vV
++    ldd --version 2>&1 | head -n 1
++    list_sources | LC_ALL=C sort -z | xargs -0 -r sha256sum
++  } | sha256sum | cut -d ' ' -f 1
++)"
++
++if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$hash" ]; then
++  echo "$0: $crate_dir unchanged since the cached build, reusing it" >&2
++  list_sources | xargs -0 -r touch -d @0
++else
++  rm -f "$stamp"
++  list_sources | xargs -0 -r touch
++fi
++
++"$@"
++
++mkdir -p "$crate_dir/target"
++echo "$hash" >"$stamp"
+diff --git a/web/Dockerfile b/web/Dockerfile
+index f0f5030..0a65abd 100644
+--- a/web/Dockerfile
++++ b/web/Dockerfile
+@@ -151,6 +151,8 @@ RUN /usr/local/go/bin/go install -trimpath -tags 'clickhouse' -ldflags='-s -w' \
+ # CLICKHOUSE_AUTH_MODE=jwt run through this wrapper around the same driver.
+ # Its unit tests run here, for the build platform, because no CI job has a Go
+ # toolchain.
++COPY packages/shared/clickhouse/jwt-migrate/go.mod packages/shared/clickhouse/jwt-migrate/go.sum /src/clickhouse-jwt-migrate/
++RUN cd /src/clickhouse-jwt-migrate && /usr/local/go/bin/go mod download
+ COPY packages/shared/clickhouse/jwt-migrate /src/clickhouse-jwt-migrate
+ RUN cd /src/clickhouse-jwt-migrate && \
+     GOOS= GOARCH= /usr/local/go/bin/go test ./... && \
+@@ -264,7 +266,12 @@ ENV NEXT_MANUAL_SIG_HANDLE true
+ # set the CI flag to true to get CI specific logs
+ ENV CI true
+
+-RUN NODE_OPTIONS='--max-old-space-size-percentage=75' turbo run build --filter=web...
++# .next/cache holds the Turbopack build cache and the incremental type-check
++# state. Both are keyed on file contents, so a cache from an older commit only
++# skips work for modules that did not change.
++ARG TARGETARCH
++RUN --mount=type=cache,id=langfuse-web-next-cache-${TARGETARCH},target=/app/web/.next/cache,sharing=locked \
++    NODE_OPTIONS='--max-old-space-size-percentage=75' turbo run build --filter=web...
+
+ # Next copies .next/server/pages into the standalone output wholesale, including
+ # the *.nft.json build traces (~300MB) that server.js never reads.
+diff --git a/worker/Dockerfile b/worker/Dockerfile
+index 2ad6eeb..bc716f8 100644
+--- a/worker/Dockerfile
++++ b/worker/Dockerfile
+@@ -165,6 +165,24 @@ RUN cargo install --locked --root /usr/local --features cli cargo-about@0.9.2 &&
+     printf '#!/bin/sh\nexec /usr/local/bin/cargo auditable "$@"\n' > /usr/local/bin/cargo-auditable-shim && \
+     chmod 0755 /usr/local/bin/cargo-auditable-shim
+
++# The license notices depend only on the addon's manifests and vendored crates,
++# so they are rendered from those files alone and stay cached while the addon's
++# own source changes. Vendored crates are path dependencies, and their license
++# files are read from vendor/.
++# `cargo fetch` pulls every target's dependency sources, which cargo metadata
++# reads; `generate` then reads licenses only from local crate sources and fails
++# on any dependency whose license packages/native/about.toml does not accept.
++FROM --platform=${TARGETPLATFORM:-linux/amd64} audit-tools AS native-licenses
++
++WORKDIR /src/native
++COPY packages/native/Cargo.toml packages/native/Cargo.lock packages/native/build.rs packages/native/about.toml packages/native/about.hbs ./
++COPY packages/native/vendor ./vendor
++RUN mkdir -p src /usr/share/licenses/langfuse-native && \
++    touch src/lib.rs && \
++    cargo fetch --locked && \
++    cargo about generate --frozen --fail about.hbs \
++    -o /usr/share/licenses/langfuse-native/THIRD_PARTY_LICENSES.txt
++
+ FROM --platform=${TARGETPLATFORM:-linux/amd64} toolchain AS builder
+
+ WORKDIR /app
+@@ -195,18 +213,17 @@ COPY --from=pruner /app/out/full/ .
+
+ # Only the audited build needs these binaries; the dependency install above can
+ # run while audit-tools compiles them.
+-COPY --from=audit-tools /usr/local/bin/cargo-about /usr/local/bin/cargo-auditable /usr/local/bin/cargo-auditable-shim /usr/local/bin/
+-RUN CARGO=/usr/local/bin/cargo-auditable-shim turbo run build --filter=worker...
+-
+-# Runs after the build so `cargo fetch` adds the sources the build skipped (dev
+-# and other-target dependencies) that cargo metadata still reads; `generate`
+-# then reads licenses only from local crate sources and fails on any dependency
+-# whose license packages/native/about.toml does not accept.
+-RUN cd packages/native && \
+-    mkdir -p /usr/share/licenses/langfuse-native && \
+-    cargo fetch --locked && \
+-    cargo about generate --frozen --fail about.hbs \
+-    -o /usr/share/licenses/langfuse-native/THIRD_PARTY_LICENSES.txt
++COPY --from=audit-tools /usr/local/bin/cargo-auditable /usr/local/bin/cargo-auditable-shim /usr/local/bin/
++COPY scripts/docker/reuse-cargo-build.sh /usr/local/bin/reuse-cargo-build
++# Cargo's registry and the addon's target directory persist in cache mounts.
++# Compiled dependencies are reused across builds, and reuse-cargo-build skips
++# the addon's own compile and LTO link when its sources match the cached build.
++ARG TARGETARCH
++RUN --mount=type=cache,id=langfuse-cargo-registry-${TARGETARCH},target=/root/.cargo/registry,sharing=locked \
++    --mount=type=cache,id=langfuse-cargo-git-${TARGETARCH},target=/root/.cargo/git,sharing=locked \
++    --mount=type=cache,id=langfuse-native-target-${TARGETARCH},target=/app/packages/native/target,sharing=locked \
++    CARGO=/usr/local/bin/cargo-auditable-shim reuse-cargo-build packages/native \
++    turbo run build --filter=worker...
+
+ FROM --platform=${TARGETPLATFORM:-linux/amd64} builder AS prod-deps
+
+@@ -250,7 +267,7 @@ ENV DOCKER_BUILD 0
+
+ # Copy only production worker payload instead of full builder workspace (just /prod/worker not entire /app)
+ COPY --from=prod-deps --chown=expressjs:expressjs /prod/worker ./worker
+-COPY --from=builder /usr/share/licenses/langfuse-native /usr/share/licenses/langfuse-native
++COPY --from=native-licenses /usr/share/licenses/langfuse-native /usr/share/licenses/langfuse-native
+ RUN chmod +x ./worker/entrypoint.sh
+ # Numeric USER (uid of expressjs) so runAsNonRoot checks and Iron Bank
+ # hardening validation can verify the user without resolving names.

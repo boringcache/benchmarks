@@ -1,0 +1,56 @@
+name: Langfuse Docker Plus replay
+
+on:
+  push:
+    branches: [langfuse-docker-plus-replay]
+    paths: [.github/workflows/langfuse-docker-plus-replay.yml]
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  seed:
+    name: Seed
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: 346aacddfa2b5bb4a436947bfa16f512b25d2d83
+      preview-timestamp: "2026-12-01T10:12:34Z"
+      smoke-sha: a839f7660a215b621de2649955bc74fb46bb9774
+  replay-1:
+    name: Replay 1
+    needs: seed
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: b3d1b39acb902100cb415420bff8b957bac01e76
+      preview-timestamp: "2026-12-01T10:32:27Z"
+      smoke-sha: 82d6c2be1598fd0359f4d0c3dd5318f6c8e3a89a
+  replay-2:
+    name: Replay 2
+    needs: replay-1
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: 7fca53f44dbe87aec3b54d056b7c82e975197f10
+      preview-timestamp: "2026-12-01T10:47:20Z"
+      smoke-sha: c81164c607acc7f0b52e6a424941ba19d1315fd8
+  replay-3:
+    name: Replay 3
+    needs: replay-2
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: fe1431900ca92776b78146fc7524ca8133b958fa
+      preview-timestamp: "2026-12-01T10:55:12Z"
+      smoke-sha: 69fb407fc8ab60f4e53e9466ca1127984114c323
+  replay-4:
+    name: Replay 4
+    needs: replay-3
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: cf4dbfa4a58773c26f0be9f52feeec0eef8d127f
+      preview-timestamp: "2026-12-01T11:06:52Z"
+      smoke-sha: 820fe2a939bc8dc0a3ed49d8a0e101fc9d2db32e

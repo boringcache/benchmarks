@@ -1,0 +1,79 @@
+name: Langfuse Docker profiles at one revision
+
+on:
+  workflow_call:
+    inputs:
+      preview-sha:
+        type: string
+        required: true
+      preview-timestamp:
+        type: string
+        required: true
+      smoke-sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  docker:
+    name: ${{ matrix.profile }} / ${{ matrix.cache }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [preview-web, preview-worker, preview-ai-gateway, smoke-web, smoke-worker]
+        cache: [layers, plus]
+    env:
+      REPLAY_PROFILE: ${{ matrix.profile }}
+      REPLAY_LANE: ${{ matrix.cache }}
+      PREVIEW_TIMESTAMP: ${{ inputs.preview-timestamp }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/docker/langfuse/matrix-replay/
+            /tools/docker/shared/install-sccache.Dockerfile
+            /tools/shared/swap.sh
+      - name: Check out exact upstream source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: langfuse/langfuse
+          ref: ${{ startsWith(matrix.profile, 'preview-') && inputs.preview-sha || inputs.smoke-sha }}
+          path: source
+          persist-credentials: false
+      - name: Verify the runner and prepare Docker
+        run: |
+          test "$(uname -m)" = x86_64
+          test "$(nproc)" = 4
+          lscpu | grep -E '^(Architecture|CPU\(s\)|Model name):'
+          bash tools/shared/swap.sh
+          cd source
+          ruby ../tools/docker/langfuse/matrix-replay/prepare.rb
+      - name: Log in to benchmark image registry
+        if: startsWith(matrix.profile, 'preview-')
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Start smoke-check services
+        if: startsWith(matrix.profile, 'smoke-')
+        working-directory: source
+        run: bash ../tools/docker/langfuse/matrix-replay/verify.sh start-services
+      - name: Build and deliver the image
+        uses: boringcache/one@6b680206950cc926444c045302370653fae538f1
+        with:
+          working-directory: source
+          mode: docker
+          trust-policy: publish
+          fail-on-cache-error: true
+      - name: Verify the image and smoke check outputs
+        working-directory: source
+        run: bash ../tools/docker/langfuse/matrix-replay/verify.sh verify
