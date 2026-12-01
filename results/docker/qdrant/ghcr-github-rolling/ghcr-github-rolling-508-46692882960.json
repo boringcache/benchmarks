@@ -1,0 +1,60 @@
+{
+  "adapter_command": "docker",
+  "case": "qdrant",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 508,
+  "scope": "ghcr-github-rolling",
+  "cache_scope": "ghcr-github-rolling",
+  "cache_seeded": false,
+  "repo": "qdrant/qdrant",
+  "sha": "4853d56693607e754fe187e7d2f1b76377f445cb",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46692882960",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 189.71,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 75
+    },
+    "buildx_builder": {
+      "name": "builder-d674fb45-20be-4f1c-93d2-7407052d5f42",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-d674fb45-20be-4f1c-93d2-7407052d5f420",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "5f317da16184d3cd3ef8f12311cc0db9fd0cfbdc",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T16:36:55Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46692882960/job/142805812450",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-01T16:36:14Z",
+  "job_completed_at": "2026-12-01T16:40:21Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 247.0
+}
