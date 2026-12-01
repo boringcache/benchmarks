@@ -75,7 +75,7 @@ when "ai-gateway"
   DOCKER
   text = replace(text, /^RUN cargo auditable build --release --frozen$/, command.rstrip)
   text = replace(text, /^COPY --from=builder \/app\/ai-gateway\/target\/release\/ai-gateway /, "COPY --from=builder /out/ai-gateway ")
-  tools = %w[sccache]
+  tools = []
 end
 File.write(dockerfile, text)
 

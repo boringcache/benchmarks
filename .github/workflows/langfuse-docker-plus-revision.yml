@@ -26,8 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [preview-web, preview-worker, preview-ai-gateway, smoke-web, smoke-worker]
-        cache: [layers, plus]
+        profile: [preview-ai-gateway]
+        cache: [plus]
     env:
       REPLAY_PROFILE: ${{ matrix.profile }}
       REPLAY_LANE: ${{ matrix.cache }}

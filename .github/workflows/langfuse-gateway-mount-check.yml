@@ -1,0 +1,20 @@
+name: Langfuse gateway Cargo mount check
+
+on:
+  push:
+    branches: [langfuse-gateway-mount-check]
+    paths: [.github/workflows/langfuse-gateway-mount-check.yml]
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  seed:
+    name: Cold Cargo target mount without compiler cache
+    uses: ./.github/workflows/langfuse-docker-plus-revision.yml
+    with:
+      preview-sha: 346aacddfa2b5bb4a436947bfa16f512b25d2d83
+      preview-timestamp: "2026-12-01T10:12:34Z"
+      smoke-sha: a839f7660a215b621de2649955bc74fb46bb9774
