@@ -2,6 +2,7 @@ require "json"
 require "open3"
 require "fileutils"
 require "toml-rb"
+require_relative "euro-office-cache"
 
 FileUtils.mkdir_p("overlay")
 
@@ -37,16 +38,26 @@ definition.fetch("target").each_value do |target|
   target.delete("cache-to")
 end
 plan = TomlRB.load_file(".boringcache.toml").fetch("adapters").fetch("docker")
-if Array(plan["tool-cache"]).any?
-  require_relative "euro-office-cache"
+tool_cache = Array(plan["tool-cache"]).any?
+if tool_cache
   local_cache = ENV["EURO_OFFICE_LOCAL_CCACHE"] == "1"
   third_party = EuroOfficeCache.third_party_key("upstream/core")
-  { "core" => :core, "core-wasm" => :wasm }.each do |name, method|
-    target = definition.fetch("target").fetch(name)
-    path = File.join(target.fetch("context"), target.fetch("dockerfile"))
-    File.write("overlay/#{name}.Dockerfile", EuroOfficeCache.public_send(method, File.read(path), third_party:, local_cache:))
-    target["dockerfile"] = "../overlay/#{name}.Dockerfile"
-  end
+end
+
+targets = tool_cache ? { "core" => :core, "core-wasm" => :wasm } : { "core-wasm" => :wasm }
+targets.each do |name, method|
+  target = definition.fetch("target").fetch(name)
+  path = File.join(target.fetch("context"), target.fetch("dockerfile"))
+  source = File.read(path)
+  dockerfile = method == :wasm ? EuroOfficeCache.wasm_dependencies(source) : source
+  dockerfile = EuroOfficeCache.public_send(method, dockerfile, third_party:, local_cache:) if tool_cache
+  next if dockerfile == source
+
+  File.write("overlay/#{name}.Dockerfile", dockerfile)
+  target["dockerfile"] = "../overlay/#{name}.Dockerfile"
+end
+
+if tool_cache
   system("bash", File.join(ENV.fetch("BENCH_ROOT"), "tools/docker/shared/stage-ccache-binary.sh"), "upstream/bench-ccache", exception: true)
 end
 File.write("overlay/build.json", JSON.pretty_generate(definition))

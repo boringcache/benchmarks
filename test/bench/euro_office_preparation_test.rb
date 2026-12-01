@@ -37,6 +37,15 @@ class EuroOfficePreparationTest < Minitest::Test
     end
   end
 
+  def test_build_script_core_preserves_the_upstream_os_and_architecture_in_the_mount_id
+    source = build_script_core_source.sub("target=/build-cache", 'target=/build-cache,id=core-build-el8-${TARGETARCH}')
+    [true, false].each do |local_cache|
+      dockerfile = EuroOfficeCache.core(source, third_party: "abc", local_cache:)
+      assert_includes dockerfile, 'id=core-build-el8-${TARGETARCH}-abc,target=/build-cache'
+      assert_equal local_cache, dockerfile.include?("id=core-ccache")
+    end
+  end
+
   def test_third_party_key_follows_the_builder_and_its_dependency_list
     Dir.mktmpdir("euro-office-core") do |core|
       write_third_party(core)
@@ -124,6 +133,21 @@ class EuroOfficePreparationTest < Minitest::Test
     end
   end
 
+  def test_wasm_package_fix_applies_to_base_and_plus_recipes
+    [false, true].each do |plus|
+      prepare_standalone(plus:, install_wasm_packages: true) do |dir, _, output, status|
+        assert status.success?, output
+        targets = JSON.parse(File.read(File.join(dir, "overlay/build.json"))).fetch("target")
+        assert_equal "../overlay/core-wasm.Dockerfile", targets.dig("core-wasm", "dockerfile")
+        wasm = File.read(File.join(dir, "overlay/core-wasm.Dockerfile"))
+        assert_includes wasm, "install -y --no-install-recommends ccache ninja-build pkg-config &&"
+        assert_equal plus, wasm.include?("COPY bench-ccache/ccache")
+        source = File.read(File.join(dir, "upstream/core/.docker/core-wasm.bake.Dockerfile"))
+        refute_includes source, "pkg-config"
+      end
+    end
+  end
+
   def test_combined_cache_keeps_build_state_without_archiving_remote_compiler_results
     prepare_standalone(plus: true) do |dir, _, output, status|
       assert status.success?, output
@@ -196,14 +220,14 @@ class EuroOfficePreparationTest < Minitest::Test
   end
 
   private
-    def prepare_standalone(resolve: true, plus: false, local_cache: false, core: core_source)
+    def prepare_standalone(resolve: true, plus: false, local_cache: false, core: core_source, install_wasm_packages: false)
       Dir.mktmpdir("euro-office") do |dir|
         %w[upstream/core/.docker overlay bin].each { FileUtils.mkdir_p(File.join(dir, it)) }
         write_third_party(File.join(dir, "upstream/core"))
         File.write(File.join(dir, "upstream/VERSION"), "9.3.6-rc.1\n")
         File.write(File.join(dir, ".boringcache.toml"), "[adapters.docker]\ntool-cache = #{plus ? '["ccache:test"]' : '[]'}\n")
         File.write(File.join(dir, "upstream/core/.docker/core.bake.Dockerfile"), core)
-        File.write(File.join(dir, "upstream/core/.docker/core-wasm.bake.Dockerfile"), <<~'DOCKERFILE')
+        wasm = <<~'DOCKERFILE'
           FROM emsdk AS core-wasm
               COPY core /core
               RUN --mount=type=cache,id=wasm-build-cache-${CACHE_BUST},target=/build-cache-wasm \
@@ -213,6 +237,10 @@ class EuroOfficePreparationTest < Minitest::Test
                   ccache --show-stats
           EOF
         DOCKERFILE
+        if install_wasm_packages
+          wasm = wasm.sub("    COPY core /core", "    RUN apt-get update && apt-get install -y --no-install-recommends ccache ninja-build && rm -rf /var/lib/apt/lists/*\n    COPY core /core")
+        end
+        File.write(File.join(dir, "upstream/core/.docker/core-wasm.bake.Dockerfile"), wasm)
         definition = { "target" => {
           "core" => { "context" => "upstream", "dockerfile" => "core/.docker/core.bake.Dockerfile", "args" => { "BUILD_ROOT" => "/package" }, "cache-from" => [{ "type" => "local", "src" => ".cache/core" }], "cache-to" => [{ "type" => "local", "dest" => ".cache/core" }] },
           "core-wasm" => { "context" => "upstream", "dockerfile" => "core/.docker/core-wasm.bake.Dockerfile", "args" => { "CACHE_BUST" => "2" } },

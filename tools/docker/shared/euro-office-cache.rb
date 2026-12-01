@@ -30,13 +30,22 @@ module EuroOfficeCache
   end
 
   def self.build_script_core(source, third_party:, local_cache:)
+    build_mount = /^([ \t]*RUN --mount=type=cache,)target=\/build-cache(?:,id=([^,\s]+))?(?= \\\n)/
+    build_mount_id = source[build_mount, 2] || "build-cache"
     replacements = {
       "FROM core-base AS core\n" => "FROM core-base AS core\n#{CCACHE_BINARIES}",
       "ARG CORE_CCACHE\n" => "ARG CORE_CCACHE=1\n",
-      "RUN --mount=type=cache,target=/build-cache \\\n" => "RUN --mount=type=cache,id=build-cache-#{third_party},target=/build-cache \\\n",
+      build_mount => "\\1id=#{build_mount_id}-#{third_party},target=/build-cache",
     }
     replacements["        --mount=type=cache,target=/ccache,id=core-ccache \\\n"] = "" unless local_cache
     replace(source, replacements, "core")
+  end
+
+  def self.wasm_dependencies(source)
+    source.sub(
+      "RUN apt-get update && apt-get install -y --no-install-recommends ccache ninja-build && rm -rf /var/lib/apt/lists/*\n",
+      "RUN apt-get update && apt-get install -y --no-install-recommends ccache ninja-build pkg-config && rm -rf /var/lib/apt/lists/*\n",
+    )
   end
 
   def self.wasm(source, third_party:, local_cache: true)
