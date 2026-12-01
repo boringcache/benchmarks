@@ -48,6 +48,16 @@ jobs:
           ref: ${{ startsWith(matrix.profile, 'preview-') && inputs.preview-sha || inputs.smoke-sha }}
           path: source
           persist-credentials: false
+      - name: Check out Langfuse's pinned init binaries
+        if: matrix.profile != 'preview-ai-gateway'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: langfuse/langfuse
+          ref: 820fe2a939bc8dc0a3ed49d8a0e101fc9d2db32e
+          path: runtime-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/docker/dumb-init/
       - name: Verify the runner and prepare Docker
         run: |
           test "$(uname -m)" = x86_64
@@ -55,6 +65,10 @@ jobs:
           lscpu | grep -E '^(Architecture|CPU\(s\)|Model name):'
           bash tools/shared/swap.sh
           cd source
+          if [[ "$REPLAY_PROFILE" != preview-ai-gateway ]]; then
+            mkdir -p scripts/docker/dumb-init
+            cp -a ../runtime-source/scripts/docker/dumb-init/. scripts/docker/dumb-init/
+          fi
           ruby ../tools/docker/langfuse/matrix-replay/prepare.rb
       - name: Log in to benchmark image registry
         if: startsWith(matrix.profile, 'preview-')

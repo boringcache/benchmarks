@@ -3,7 +3,10 @@ name: Langfuse Docker Plus replay
 on:
   push:
     branches: [langfuse-docker-plus-replay]
-    paths: [.github/workflows/langfuse-docker-plus-replay.yml]
+    paths:
+      - .github/workflows/langfuse-docker-plus-replay.yml
+      - .github/workflows/langfuse-docker-plus-revision.yml
+      - tools/docker/langfuse/matrix-replay/**
 
 permissions:
   contents: read

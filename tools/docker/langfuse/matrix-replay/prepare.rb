@@ -22,6 +22,22 @@ File.open(".dockerignore", "a") { |f| f.puts "\n/.boringcache.toml" }
 
 dockerfile = "#{component}/Dockerfile"
 text = File.read(dockerfile)
+if component != "ai-gateway"
+  abort "Missing Langfuse's vendored dumb-init files" unless File.file?("scripts/docker/dumb-init/SHA256SUMS")
+  downloaded_init = /^# dumb-init is not packaged in UBI;[\s\S]*?(?=^# The UBI EULA)/
+  if text.match?(downloaded_init)
+    vendored_init = <<~DOCKER
+      RUN --mount=type=bind,source=scripts/docker/dumb-init,target=/tmp/dumb-init \\
+          cd /tmp/dumb-init && sha256sum --check SHA256SUMS && \\
+          install -m 0755 "dumb-init-${TARGETARCH:-amd64}" /mnt/rootfs/usr/bin/dumb-init && \\
+          install -d /mnt/rootfs/usr/share/licenses/dumb-init && \\
+          install -m 0644 LICENSE-* /mnt/rootfs/usr/share/licenses/dumb-init/
+
+    DOCKER
+    text = replace(text, downloaded_init, vendored_init)
+  end
+  abort "Missing checksum verification for dumb-init" unless text.include?("sha256sum --check SHA256SUMS")
+end
 sccache_stats = 'if [ "${RUSTC_WRAPPER##*/}" = sccache ]; then sccache --show-stats; fi'
 case component
 when "web"
