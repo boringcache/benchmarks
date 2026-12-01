@@ -12,6 +12,9 @@ on:
       smoke-sha:
         type: string
         required: true
+      profiles:
+        type: string
+        default: '["preview-web","preview-worker","preview-ai-gateway","smoke-web","smoke-worker"]'
 
 permissions:
   contents: read
@@ -26,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [preview-web, preview-worker, preview-ai-gateway, smoke-web, smoke-worker]
+        profile: ${{ fromJSON(inputs.profiles) }}
         cache: [layers, plus]
     env:
       REPLAY_PROFILE: ${{ matrix.profile }}

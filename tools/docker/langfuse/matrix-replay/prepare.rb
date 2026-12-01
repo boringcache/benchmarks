@@ -65,16 +65,7 @@ when "worker"
 when "ai-gateway"
   marker = /^RUN cargo install --locked --root \/usr\/local --features cli cargo-about@0\.9\.2 &&/
   text = replace(text, marker, "#{tool_installer.rstrip}\n\n#{text[marker]}")
-  target = "--mount=type=cache,id=langfuse-gateway-target-amd64,target=/app/ai-gateway/target,sharing=locked"
-  text = replace(text, /^RUN cargo build --release --frozen &&/, "RUN #{target} cargo build --release --frozen &&")
-  command = <<~DOCKER
-    RUN #{target} cargo clean --release --frozen -p ai-gateway -p ai-gateway-guardrail-rules && \\
-        cargo auditable build --release --frozen && \\
-        install -D -m 0755 target/release/ai-gateway /out/ai-gateway && \\
-        #{sccache_stats}
-  DOCKER
-  text = replace(text, /^RUN cargo auditable build --release --frozen$/, command.rstrip)
-  text = replace(text, /^COPY --from=builder \/app\/ai-gateway\/target\/release\/ai-gateway /, "COPY --from=builder /out/ai-gateway ")
+  text = replace(text, /^RUN cargo auditable build --release --frozen$/, "RUN cargo auditable build --release --frozen && \\\n    #{sccache_stats}")
   tools = %w[sccache]
 end
 File.write(dockerfile, text)
@@ -115,7 +106,7 @@ File.write(".boringcache.toml", <<~TOML)
   no-platform = true
   no-git = true
   fail-on-cache-error = true
-  mount-cache = #{lane == "plus"}
+  mount-cache = #{lane == "plus" && component != "ai-gateway"}
   tool-cache = #{JSON.generate(lane == "plus" ? tool_tags : [])}
   command = #{JSON.generate(command)}
 TOML
