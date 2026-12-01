@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   docker:
-    name: ${{ matrix.profile }} / ${{ matrix.cache }}
+    name: ${{ matrix.diagnostic }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -28,9 +28,11 @@ jobs:
       matrix:
         profile: [preview-ai-gateway]
         cache: [plus]
+        diagnostic: [isolated-socket, serial-cargo, local-sccache]
     env:
       REPLAY_PROFILE: ${{ matrix.profile }}
       REPLAY_LANE: ${{ matrix.cache }}
+      REPLAY_DIAGNOSTIC: ${{ matrix.diagnostic }}
       PREVIEW_TIMESTAMP: ${{ inputs.preview-timestamp }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

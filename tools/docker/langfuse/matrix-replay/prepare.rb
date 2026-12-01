@@ -5,6 +5,8 @@ tool_installer = File.read(File.expand_path("../../shared/install-sccache.Docker
 profile = ENV.fetch("REPLAY_PROFILE")
 lane = ENV.fetch("REPLAY_LANE")
 run_scope = [ENV.fetch("GITHUB_RUN_ID"), ENV.fetch("GITHUB_RUN_ATTEMPT")].join("-")
+diagnostic = ENV.fetch("REPLAY_DIAGNOSTIC")
+abort "Unknown gateway diagnostic" unless %w[isolated-socket serial-cargo local-sccache].include?(diagnostic)
 delivery, component = profile.split("-", 2)
 abort "Unknown replay lane" unless %w[layers plus].include?(lane)
 abort "Unknown replay profile" unless %w[preview-web preview-worker preview-ai-gateway smoke-web smoke-worker].include?(profile)
@@ -75,12 +77,19 @@ when "ai-gateway"
   DOCKER
   text = replace(text, /^RUN cargo auditable build --release --frozen$/, command.rstrip)
   text = replace(text, /^COPY --from=builder \/app\/ai-gateway\/target\/release\/ai-gateway /, "COPY --from=builder /out/ai-gateway ")
-  tools = []
+  builder = /^FROM .* deps AS builder$/
+  settings = {
+    "isolated-socket" => "ENV SCCACHE_SERVER_UDS=/tmp/langfuse-sccache.sock",
+    "serial-cargo" => "ENV CARGO_BUILD_JOBS=1",
+    "local-sccache" => "ENV RUSTC_WRAPPER=sccache",
+  }
+  text = replace(text, builder, "#{text[builder]}\n\n#{settings.fetch(diagnostic)}")
+  tools = diagnostic == "local-sccache" ? [] : %w[sccache]
 end
 File.write(dockerfile, text)
 
 image = if delivery == "preview"
-  "ghcr.io/boringcache/benchmarks-langfuse-docker-replay/#{component}-#{lane}:r#{run_scope}-#{sha[0, 12]}"
+  "ghcr.io/boringcache/benchmarks-langfuse-docker-replay/#{component}-#{lane}:r#{run_scope}-#{sha[0, 12]}-#{diagnostic}"
 else
   "langfuse-docker-replay:local"
 end
@@ -105,8 +114,8 @@ command = ["docker", "buildx", "build", "--file", dockerfile, "--platform", "lin
 command.push("--target", "runtime") if component == "ai-gateway"
 arguments.each { |name, value| command.push("--build-arg", "#{name}=#{value}") }
 command.push(delivery == "preview" ? "--push" : "--load", ".")
-tag = "lf-#{profile}-#{lane}-#{run_scope}"
-tool_tags = tools.map { |tool| "#{tool}:lf-#{component}-#{tool}-#{run_scope}" }
+tag = "lf-#{profile}-#{lane}-#{run_scope}-#{diagnostic}"
+tool_tags = tools.map { |tool| "#{tool}:lf-#{component}-#{tool}-#{run_scope}-#{diagnostic}" }
 File.write(".boringcache.toml", <<~TOML)
   workspace = "boringcache/benchmarks"
 
