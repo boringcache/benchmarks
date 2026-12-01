@@ -18,13 +18,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - component: gateway
-            revision: fccc5dca2c8430c8b665ada475085502dbe6a78e
-          - component: worker
-            revision: 192b43d21cd6b146cc929289f6278b3926a6ca61
+          - component: web-preview
+            revision: f8e4a0d32d095896acb2dc98f51f4eee6b40ccde
+          - component: web-smoke
+            revision: ddcb557f24b1f0cdc1f17a0643b71cb36ffedab1
+          - component: worker-smoke
+            revision: 979a58ba1d5ae0db1067d09ff5b8d8caf578a1e7
     env:
       COMPONENT: ${{ matrix.component }}
       PILOT_WORKSPACE: boringcache/benchmarks
+      COMPOSE_FILE: docker-compose.build.yml
+      COMPOSE_PROJECT_NAME: langfuse-cache-shadow
+      TELEMETRY_ENABLED: "false"
     steps:
       - name: Check out the pilot branch revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,10 +46,15 @@ jobs:
           steps = YAML.load_file(".github/workflows/#{component}-docker-cache-shadow.yml").fetch("jobs").fetch("shadow").fetch("steps")
           {
             "install" => "Install BoringCache",
+            "start" => "Start dependency containers",
             "build" => "Build and load the image",
-            "verify" => "Verify the image"
+            "verify" => "Verify the image",
+            "diagnostics" => "Report Compose diagnostics",
+            "stop" => "Stop Compose services"
           }.each do |file, name|
-            script = steps.find { |step| step["name"] == name }.fetch("run")
+            step = steps.find { |candidate| candidate["name"] == name }
+            next unless step
+            script = step.fetch("run")
             tag = "lf-shadow-#{component}-#{ENV.fetch("GITHUB_RUN_ID")}-#{ENV.fetch("GITHUB_RUN_ATTEMPT")}"
             script = script.gsub("langfuse-#{component}-shadow", tag) if file == "build"
             File.write(File.join(ENV.fetch("RUNNER_TEMP"), "shadow-#{file}.sh"), script)
@@ -54,8 +64,20 @@ jobs:
       - name: Install BoringCache
         run: bash -eo pipefail "$RUNNER_TEMP/shadow-install.sh"
 
+      - name: Start dependency containers
+        if: endsWith(matrix.component, '-smoke')
+        run: bash -eo pipefail "$RUNNER_TEMP/shadow-start.sh"
+
       - name: Build and load the image
-        run: env GITHUB_SHA="$(git rev-parse HEAD)" bash -eo pipefail "$RUNNER_TEMP/shadow-build.sh"
+        run: env GITHUB_REPOSITORY=boringcache/langfuse GITHUB_SHA="$(git rev-parse HEAD)" bash -eo pipefail "$RUNNER_TEMP/shadow-build.sh"
 
       - name: Verify the image
         run: env GITHUB_SHA="$(git rev-parse HEAD)" bash -eo pipefail "$RUNNER_TEMP/shadow-verify.sh"
+
+      - name: Report Compose diagnostics
+        if: failure() && endsWith(matrix.component, '-smoke')
+        run: bash -eo pipefail "$RUNNER_TEMP/shadow-diagnostics.sh"
+
+      - name: Stop Compose services
+        if: always() && endsWith(matrix.component, '-smoke')
+        run: bash -eo pipefail "$RUNNER_TEMP/shadow-stop.sh"
