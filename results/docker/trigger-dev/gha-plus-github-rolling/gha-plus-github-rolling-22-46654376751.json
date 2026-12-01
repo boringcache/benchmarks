@@ -1,0 +1,68 @@
+{
+  "adapter_command": "docker",
+  "case": "trigger-dev",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 22,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "triggerdotdev/trigger.dev",
+  "sha": "7fc142b1d20600697f2c4ffbf5c0832f0dea292b",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46654376751",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-trigger-dev-gha-plus-github-rolling-21",
+  "cache_restore_tracked": true,
+  "seconds": 932.277,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 64
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-trigger-dev/docker-trigger-dev-gha-plus-github-rolling:7fc142b1d20600697f2c4ffbf5c0832f0dea292b",
+      "digest": "sha256:57fe65ab54e975e09c1127f4033636e1f6536aaf53d605fbfe2a392783bf4abc"
+    },
+    "buildx_builder": {
+      "name": "builder-821e28e4-3f36-4a4c-9c04-50fee902b93c",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-821e28e4-3f36-4a4c-9c04-50fee902b93c0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "3dccf30774b63448941b4952f5e32d1980abcddd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T13:16:47Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46654376751/job/142667348818",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T13:16:14Z",
+  "job_completed_at": "2026-12-01T13:36:57Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1243.0,
+  "post_job_save_seconds": 202.488
+}
