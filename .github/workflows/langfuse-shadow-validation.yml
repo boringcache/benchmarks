@@ -1,0 +1,61 @@
+name: Langfuse Docker shadow pilot validation
+
+on:
+  push:
+    branches: [langfuse-shadow-validation]
+    paths: [.github/workflows/langfuse-shadow-validation.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    name: ${{ matrix.component }} shadow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: gateway
+            revision: fccc5dca2c8430c8b665ada475085502dbe6a78e
+          - component: worker
+            revision: 192b43d21cd6b146cc929289f6278b3926a6ca61
+    env:
+      COMPONENT: ${{ matrix.component }}
+      PILOT_WORKSPACE: boringcache/benchmarks
+    steps:
+      - name: Check out the pilot branch revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: boringcache/langfuse
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+
+      - name: Extract the pilot steps
+        run: |
+          test "$(nproc)" = 4
+          ruby -ryaml <<'RUBY'
+          component = ENV.fetch("COMPONENT")
+          steps = YAML.load_file(".github/workflows/#{component}-docker-cache-shadow.yml").fetch("jobs").fetch("shadow").fetch("steps")
+          {
+            "install" => "Install BoringCache",
+            "build" => "Build and load the image",
+            "verify" => "Verify the image"
+          }.each do |file, name|
+            script = steps.find { |step| step["name"] == name }.fetch("run")
+            tag = "lf-shadow-#{component}-#{ENV.fetch("GITHUB_RUN_ID")}-#{ENV.fetch("GITHUB_RUN_ATTEMPT")}"
+            script = script.gsub("langfuse-#{component}-shadow", tag) if file == "build"
+            File.write(File.join(ENV.fetch("RUNNER_TEMP"), "shadow-#{file}.sh"), script)
+          end
+          RUBY
+
+      - name: Install BoringCache
+        run: bash -eo pipefail "$RUNNER_TEMP/shadow-install.sh"
+
+      - name: Build and load the image
+        run: env GITHUB_SHA="$(git rev-parse HEAD)" bash -eo pipefail "$RUNNER_TEMP/shadow-build.sh"
+
+      - name: Verify the image
+        run: env GITHUB_SHA="$(git rev-parse HEAD)" bash -eo pipefail "$RUNNER_TEMP/shadow-verify.sh"
