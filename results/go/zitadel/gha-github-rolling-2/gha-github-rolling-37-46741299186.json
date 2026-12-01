@@ -1,0 +1,51 @@
+{
+  "adapter_command": "go",
+  "case": "zitadel",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 37,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "zitadel/nextgen",
+  "sha": "c9b724ef7756584c492207d1706e401cf5eac0ab",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46741299186",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "go-zitadel-gha-github-rolling-2-36",
+  "cache_restore_tracked": true,
+  "seconds": 54.78,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "b392654e8665ca90ab6afcb56f42a036db41b883",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-01T20:46:44Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46741299186/job/142979372072",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-01T20:46:26Z",
+  "job_completed_at": "2026-12-01T20:47:43Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 77.0
+}
