@@ -228,24 +228,7 @@ runs:
         CLI_RELEASE: ${{ inputs.cli-release }}
       run: |
         if [ -n "$CLI_RELEASE" ]; then echo "BENCH_CLI_RELEASE=$CLI_RELEASE" >> "$GITHUB_ENV"; fi
-        executable=boringcache
-        case "$(uname -s)-$(uname -m)" in
-          Linux-x86_64) assets=(boringcache-linux-amd64) ;;
-          Linux-aarch64) assets=(boringcache-linux-arm64) ;;
-          Darwin-*) assets=(boringcache-macos-universal libboringcache_xcode_cas-macos-universal.dylib) ;;
-          MINGW*-x86_64|MSYS*-x86_64|UCRT*-x86_64) assets=(boringcache-windows-amd64.exe); executable=boringcache.exe ;;
-          *) echo "no BoringCache CLI asset for $(uname -s)-$(uname -m)" >&2; exit 1 ;;
-        esac
-        dir="$RUNNER_TEMP/boringcache-cli"
-        base="https://github.com/boringcache/cli/releases/download/$VERSION"
-        mkdir -p "$dir"
-        cd "$dir"
-        curl --fail --silent --show-error --location --retry 3 --remote-name-all "$base/SHA256SUMS" "${assets[@]/#/$base/}"
-        ruby "$GITHUB_WORKSPACE/scripts/verify-checksums.rb" SHA256SUMS "${assets[@]}"
-        install -m 0755 "${assets[0]}" "$dir/$executable"
-        if [ "${#assets[@]}" -gt 1 ]; then install -m 0644 "${assets[1]}" "$dir/libboringcache_xcode_cas.dylib"; fi
-        if [ "$RUNNER_OS" = Windows ]; then dir=$(cygpath -m "$dir"); fi
-        echo "$dir" >> "$GITHUB_PATH"
+        bash scripts/install-boringcache.sh "$VERSION"
 
     - id: sampler
       if: steps.prepare.outputs.ready == 'true' && runner.os == 'Linux' && (startsWith(inputs.case, 'bazel/codex') || inputs.case == 'cargo/codex' || inputs.case == 'cargo/ferrum-fuzz' || inputs.case == 'ccache/osquery' || (inputs.case == 'docker/posthog-runners' && inputs.runner == 'incredibuild'))

@@ -61,6 +61,7 @@ gh workflow run project.yml --ref main -f tool=<Tool> -f project=<project> -f mo
 ```
 
 - Confirm the canary contains the intended change before benchmarking it.
+- Benchmark jobs and the local container use `scripts/install-boringcache.sh`. For exact release tags it uses the public BoringCache installer's download and verification functions. Canary tags use their GitHub release assets. Both paths verify checksums before installing.
 - Canary records carry `versions.boringcache_release`, and the report shows that tag in the CLI column, so they never merge with release rows. Compare them with the release fresh rows at the same commit.
 - Pin a case in `[cases]` only when it needs an unreleased fix to roll, and remove the entry once a release with the fix is pinned. Bump `boringcache` only after the release is published.
 

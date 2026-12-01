@@ -14,12 +14,8 @@ RUN apt-get update \
 
 RUN curl --fail --silent --show-error --location https://mise.run | MISE_INSTALL_PATH=/usr/local/bin/mise sh
 
-RUN curl --fail --silent --show-error --location --remote-name-all \
-      "https://github.com/boringcache/cli/releases/download/v${BORINGCACHE_VERSION}/boringcache-linux-${TARGETARCH}" \
-      "https://github.com/boringcache/cli/releases/download/v${BORINGCACHE_VERSION}/SHA256SUMS" \
- && grep " boringcache-linux-${TARGETARCH}\$" SHA256SUMS | sha256sum --check \
- && install -m 0755 "boringcache-linux-${TARGETARCH}" /usr/local/bin/boringcache \
- && rm "boringcache-linux-${TARGETARCH}" SHA256SUMS
+COPY scripts/install-boringcache.sh /tmp/bench/install-boringcache.sh
+RUN bash /tmp/bench/install-boringcache.sh "v${BORINGCACHE_VERSION}" /usr/local/bin
 
 ENV PATH=/root/.local/share/mise/shims:$PATH \
     MISE_TRUSTED_CONFIG_PATHS=/work \

@@ -16,16 +16,7 @@ runs:
         bundler-cache: true
     - if: inputs.provider == 'boringcache'
       shell: bash
-      run: |
-        version=$(bundle exec ruby -rtoml-rb -e 'puts TomlRB.load_file("versions.toml").fetch("boringcache")')
-        dir="$RUNNER_TEMP/registry-cli"
-        mkdir -p "$dir"
-        cd "$dir"
-        base="https://github.com/boringcache/cli/releases/download/v$version"
-        curl --fail --silent --show-error --location --retry 3 --remote-name-all "$base/SHA256SUMS" "$base/boringcache-linux-amd64"
-        grep ' boringcache-linux-amd64$' SHA256SUMS | sha256sum --check
-        install -m 0755 boringcache-linux-amd64 "$dir/boringcache"
-        echo "$dir" >> "$GITHUB_PATH"
+      run: bash scripts/install-boringcache.sh
     - shell: bash
       env:
         PROVIDER: ${{ inputs.provider }}
