@@ -1,0 +1,51 @@
+{
+  "adapter_command": "ccache",
+  "case": "osquery",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 174,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "osquery/osquery",
+  "sha": "45e6cab7d92b8e255eea5b8594cbae9aa625449c",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46806405112",
+  "attempt": 1,
+  "capabilities": [
+    "remote-storage"
+  ],
+  "cache_restored_key": "ccache-osquery-gha-github-rolling-2-173",
+  "cache_restore_tracked": true,
+  "seconds": 1116.116,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 90
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "934fea24c85e3c18cefdb8f460e44c0e9b0e26f1",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-02T04:01:09Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46806405112/job/143205747742",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-02T03:58:46Z",
+  "job_completed_at": "2026-12-02T04:19:49Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1263.0
+}
