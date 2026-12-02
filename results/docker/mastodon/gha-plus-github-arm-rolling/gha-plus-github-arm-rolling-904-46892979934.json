@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "mastodon",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 904,
+  "scope": "gha-plus-github-arm-rolling",
+  "cache_scope": "gha-plus-github-arm-rolling",
+  "cache_seeded": false,
+  "repo": "mastodon/mastodon",
+  "sha": "6c6a7debfa9c9c1042b6c1c5ed7bbd39b641707d",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46892979934",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-mastodon-gha-plus-github-arm-rolling-903",
+  "cache_restore_tracked": true,
+  "seconds": 179.672,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 97
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-12877884-56b3-438b-b626-6043105a6dfa",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-12877884-56b3-438b-b626-6043105a6dfa0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "7f41fa13d0fecd6768ddb2bb9e674214737cf3d3",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-02T13:36:12Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46892979934/job/143502362454",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-02T13:35:46Z",
+  "job_completed_at": "2026-12-02T13:39:59Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 253.0,
+  "post_job_save_seconds": 32.182
+}
