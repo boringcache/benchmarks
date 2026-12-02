@@ -15,8 +15,24 @@ class PhaseRunTest < Minitest::Test
     assert_equal ["boringcache-demo-local-cold.boringcache.jsonl"], cold["evidence"]
     assert_equal({ "operation" => "cache_session_summary", "duration_ms" => 7 }, cold.dig("provider_reported", "cache_session_summary"))
     assert_equal({ "boringcache" => "9.9.9" }, cold["versions"])
+    refute cold.key?("upstream_job")
     refute cold.key?("product_env")
     refute cold.key?("plan_settings")
+  end
+
+  def test_records_the_declared_upstream_workflow_and_job
+    path = "tools/demo/app/case.toml"
+    write path, File.read(File.join(@root, path)) + <<~TOML
+
+      [upstream]
+      workflow = ".github/workflows/ci.yml"
+      job = "build"
+    TOML
+
+    with_fixture_env { assert_equal 0, cli("run", "demo/app", "--lane", "remote", "--phase", "cold", "--run-id", "upstream") }
+
+    result = record("remote-local-upstream", "remote-local-cold")
+    assert_equal [".github/workflows/ci.yml", "build"], result.values_at("upstream_workflow", "upstream_job")
   end
 
   def test_a_phases_lane_runs_the_plan_command_between_the_restore_and_save_phases

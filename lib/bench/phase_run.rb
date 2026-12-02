@@ -268,6 +268,7 @@ module Bench
           **({ "read_only" => true } if lane.reads),
           **({ "cache_source" => JSON.parse(@env.fetch("BENCH_CACHE_SOURCE")) } if phase == "sample" && lane.reads && @env["BENCH_CACHE_SOURCE"]),
           "repo" => kase.repo,
+          **({ "upstream_workflow" => kase.upstream.fetch("workflow"), "upstream_job" => kase.upstream.fetch("job") } if kase.upstream),
           "sha" => sha,
           "cache_save_timing" => lane.cache_save_timing,
           **({ "experimental" => true } if lane.experimental?),

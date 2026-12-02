@@ -23,6 +23,10 @@ module Bench
       config["repo"]
     end
 
+    def upstream
+      config["upstream"]
+    end
+
     def branch
       config["branch"]
     end
