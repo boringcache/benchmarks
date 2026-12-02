@@ -50,6 +50,40 @@ permissions:
   contents: read
 
 jobs:
+  luxor-cargo-screen:
+    if: github.ref == 'refs/heads/cargo-luxor-screen' && inputs.project == 'posthog-mcp' && inputs.mode == 'preflight'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/results/
+      - run: bash scripts/install-boringcache.sh v1.50.1
+      - name: Measure the Cargo cache layers on Luxor
+        working-directory: tools/cargo/posthog-mcp/luxor-screen
+        env:
+          LUXOR_API_KEY: ${{ secrets.LUXOR_API_KEY }}
+          BENCH_SCREEN_PREFIX: cargo-luxor-screen-${{ github.run_id }}
+        run: |
+          boringcache ci run --oidc-provider github-actions --fail-on-cache-error -- \
+            boringcache run --remote luxor --tracked-only --write --env BENCH_SCREEN_PREFIX \
+              --output screen-output --receipt luxor-run.json -- bash screen-posthog.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: luxor-cargo-screen
+          path: |
+            tools/cargo/posthog-mcp/luxor-screen/screen-output
+            tools/cargo/posthog-mcp/luxor-screen/luxor-run.json
+          if-no-files-found: ignore
+
   plan:
     runs-on: ubuntu-24.04
     outputs:

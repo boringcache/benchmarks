@@ -1,0 +1,11 @@
+workspace = "boringcache/benchmarks"
+
+[remotes.luxor]
+provider = "luxor"
+cpus = 8
+memory-mb = 30720
+disk-gb = 150
+fallback = "fail"
+
+[remotes.luxor.worker]
+timeout-seconds = 1200

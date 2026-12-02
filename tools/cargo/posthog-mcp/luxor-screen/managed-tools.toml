@@ -1,0 +1,18 @@
+[[tools]]
+name = "sccache"
+version = "0.17.0"
+minimum-version = "0.16.0"
+repository = "mozilla/sccache"
+tag = "v{version}"
+asset = "sccache-v{version}-{slug}{archive-ext}"
+binary-path = ["sccache-v{version}-{slug}", "sccache"]
+installed-check = "version"
+version-policy = "publisher-checksum"
+releases = [
+  { host = "linux-x86_64", slug = "x86_64-unknown-linux-musl", archive = "tar-gz", sha256 = "67c4a96dd237c1f518f6b36083f270f9976d516f1e57fce891755ea782e50006" },
+  { host = "linux-aarch64", slug = "aarch64-unknown-linux-musl", archive = "tar-gz", sha256 = "821a86343191aa1cbab74bd42f9e93c9a63bf85e4742945f40d3ae84193c1c77" },
+  { host = "macos-x86_64", slug = "x86_64-apple-darwin", archive = "tar-gz", sha256 = "c2144cafbfe3d22e34ae637f9974ce53613543ac19477fdb287df22ea3668261" },
+  { host = "macos-aarch64", slug = "aarch64-apple-darwin", archive = "tar-gz", sha256 = "0c560bfba31aef5bdfb4fb3d2677f6e61d71c5c00952f2a83344f47aa31f00f1" },
+  { host = "windows-x86_64", slug = "x86_64-pc-windows-msvc", archive = "zip", sha256 = "e94cfc5b58cbe439302f586c1d1bd7980c2cd371d47bdf385ade657411e6f3ac" },
+  { host = "windows-aarch64", slug = "aarch64-pc-windows-msvc", archive = "zip", sha256 = "82994d1bc92ccc0556f7e6e0ad6cbd08a41a1e84b461fcae628ac2afc8c372bf" },
+]
