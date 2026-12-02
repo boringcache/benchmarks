@@ -1,0 +1,59 @@
+{
+  "adapter_command": "run",
+  "case": "greptimedb",
+  "lane": "boringcache-run",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 79,
+  "scope": "boringcache-run-github-rolling-2",
+  "cache_scope": "boringcache-run-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "GreptimeTeam/greptimedb",
+  "sha": "97f7db3deccda13206e21fc77b7cd6f3a1bec69d",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46954838038",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3077.185,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 67
+    }
+  },
+  "evidence": [
+    "boringcache-run-github-rolling-79-46954838038.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.2"
+  },
+  "product_args": [
+    "--profile=build",
+    "--no-git",
+    "--fail-on-cache-error"
+  ],
+  "harness": {
+    "commit": "e1cfb9c0772667b5f39656f7ef631e5678d0fe06",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-02T19:43:02Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46954838038/job/143726812968",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-02T19:42:38Z",
+  "job_completed_at": "2026-12-02T20:34:24Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 3106.0
+}
