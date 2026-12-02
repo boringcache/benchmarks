@@ -147,6 +147,7 @@ gha = ["github"]
 | --- | --- |
 | `project` | the project this case belongs to, default the case name; one project run covers every case, lane and runner of the project |
 | `repo`, `branch` | upstream GitHub repository and the branch rolling follows |
+| `[upstream]` | optional `workflow` path under `.github/workflows/` and `job` key for the upstream build this case models. Phase records include them as `upstream_workflow` and `upstream_job`. |
 | `start_sha` | latest first-parent commit on `branch` when the case is added; fresh runs build it and rolling starts from it |
 | `rolling_series` | optional integer above 1 that restarts rolling from `start_sha` on new scopes, `<lane>-<runner>-rolling-<series>`, so every lane's cache starts empty; records of earlier series are not read |
 | `rolling_stride` | optional integer above 1: each rolling step moves this many first-parent commits, for upstreams that land more commits a day than a step can build; every lane builds the same commits |

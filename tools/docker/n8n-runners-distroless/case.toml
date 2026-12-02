@@ -5,6 +5,10 @@ start_sha = "0976d925b91c0652f2fd774737d0cc3ae620f59b"
 prepare = ["mise trust && mise install", "bash \"$BENCH_ROOT/tools/shared/stage-vscode-ripgrep.sh\" upstream", "cd upstream && CI=1 pnpm install --frozen-lockfile && CI=1 N8N_SKIP_LICENSES=true pnpm build:n8n", "ruby \"$BENCH_ROOT/tools/docker/shared/bake-build-args.rb\" upstream/docker/docker-bake.hcl runners-distroless"]
 check = "docker image inspect n8n-runners-distroless-benchmark:local"
 
+[upstream]
+workflow = ".github/workflows/docker-build-push.yml"
+job = "build-and-push-docker"
+
 [runs]
 boringcache-docker = ["github", "github-arm", "local"]
 gha = ["github", "github-arm"]

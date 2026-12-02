@@ -68,6 +68,9 @@ module Bench
         problems = []
         problems << "#{kase.id}: repo is required" if kase.repo.to_s.empty?
         problems << "#{kase.id}: branch is required" if kase.branch.to_s.empty?
+        if !kase.upstream.nil? && !valid_upstream?(kase.upstream)
+          problems << "#{kase.id}: [upstream] needs a workflow path under .github/workflows and a job key"
+        end
         problems << "#{kase.id}: start_sha must be a full 40-character sha" unless kase.start_sha.to_s.match?(SHA)
         problems << "#{kase.id}: prepare must be a list of commands" unless kase.prepare.is_a?(Array)
         problems << "#{kase.id}: setup must list supported setup names" unless kase.setup.is_a?(Array) && (kase.setup - Lane::SETUPS).empty?
@@ -78,6 +81,12 @@ module Bench
         problems << "#{kase.id}: rolling_stride must be an integer above 1" unless kase.rolling_stride.nil? || (kase.rolling_stride.is_a?(Integer) && kase.rolling_stride > 1)
         problems << "#{kase.id}: rolling_series must be an integer above 1" unless kase.rolling_series.nil? || (kase.rolling_series.is_a?(Integer) && kase.rolling_series > 1)
         problems + kase.runs.flat_map { |lane_name, runners| run_problems(kase, lane_name, Array(runners)) } + nightly_problems(kase) + sample_problems(kase)
+      end
+
+      def valid_upstream?(upstream)
+        upstream.is_a?(Hash) &&
+          upstream["workflow"].is_a?(String) && upstream["workflow"].match?(%r{\A\.github/workflows/[a-zA-Z0-9_.-]+\.ya?ml\z}) &&
+          upstream["job"].is_a?(String) && upstream["job"].match?(/\A[a-zA-Z_][a-zA-Z0-9_-]*\z/)
       end
 
       def sample_problems(kase)

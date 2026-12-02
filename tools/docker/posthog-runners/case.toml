@@ -10,6 +10,10 @@ prepare = [
 ]
 check = "ruby \"$BENCH_ROOT/tools/docker/shared/image-publication.rb\" check linux/amd64"
 
+[upstream]
+workflow = ".github/workflows/container-images-cd.yml"
+job = "posthog_build"
+
 [runs]
 boringcache-docker-plus = ["depot-8", "blacksmith-8", "namespace-8x32", "incredibuild"]
 boringcache-docker-plus-namespace = ["github"]
