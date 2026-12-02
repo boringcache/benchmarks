@@ -21,10 +21,8 @@ mkdir -p "$output" "$checkout"
 } > "$output/machine.txt"
 
 test "$(nproc)" = 8
-if ! command -v protoc >/dev/null; then
-  sudo -n apt-get update -qq
-  sudo -n apt-get install -y -qq protobuf-compiler
-fi
+sudo -n apt-get update -qq
+sudo -n apt-get install -y -qq protobuf-compiler time
 
 if ! command -v rustup >/dev/null; then
   rustup_base=https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu
