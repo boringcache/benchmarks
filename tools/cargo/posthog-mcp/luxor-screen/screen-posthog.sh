@@ -22,7 +22,7 @@ mkdir -p "$output" "$checkout"
 
 test "$(nproc)" = 8
 sudo -n apt-get update -qq
-sudo -n apt-get install -y -qq protobuf-compiler time
+sudo -n apt-get install -y -qq libssl-dev pkg-config protobuf-compiler time
 
 if ! command -v rustup >/dev/null; then
   rustup_base=https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu
