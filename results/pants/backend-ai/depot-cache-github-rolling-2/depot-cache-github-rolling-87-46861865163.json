@@ -1,0 +1,51 @@
+{
+  "adapter_command": "pants",
+  "case": "backend-ai",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 87,
+  "scope": "depot-cache-github-rolling-2",
+  "cache_scope": "depot-cache-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lablup/backend.ai",
+  "sha": "8dbd098a5f51e093cb29d2c4334a6fd8c57bcb44",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46861865163",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "pants-backend-ai-depot-cache-github-rolling-2-86",
+  "cache_restore_tracked": true,
+  "seconds": 201.528,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "0dc58f59112b88c3ff1a3aaa584fe8c459d9b3c9",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-02T10:32:15Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46861865163/job/143393541468",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-02T10:31:30Z",
+  "job_completed_at": "2026-12-02T10:35:41Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 251.0
+}
