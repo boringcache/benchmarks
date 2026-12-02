@@ -1,0 +1,54 @@
+{
+  "adapter_command": "docker",
+  "case": "semgrep",
+  "lane": "boringcache-docker",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 27,
+  "scope": "boringcache-docker-github-arm-rolling-2",
+  "cache_scope": "boringcache-docker-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "semgrep/semgrep",
+  "sha": "8d00138e233cceaea84f05537878cd5ef56c8a09",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/46938106057",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 24.62,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 104
+    }
+  },
+  "evidence": [
+    "boringcache-docker-github-arm-rolling-27-46938106057.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.2"
+  },
+  "harness": {
+    "commit": "d1039503928087f20a01fcb0551c733e6ba210e6",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-02T18:19:21Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/46938106057/job/143665823288",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-02T18:18:51Z",
+  "job_completed_at": "2026-12-02T18:19:49Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 58.0
+}
