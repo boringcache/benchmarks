@@ -3,8 +3,8 @@ workspace = "boringcache/benchmarks"
 [remotes.luxor]
 provider = "luxor"
 cpus = 8
-memory-mb = 30720
-disk-gb = 150
+memory-mb = 32768
+disk-gb = 100
 fallback = "fail"
 
 [remotes.luxor.worker]
