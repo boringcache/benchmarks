@@ -1,0 +1,940 @@
+{
+  "adapter_command": "go",
+  "case": "zitadel",
+  "lane": "boringcache-go",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 92,
+  "scope": "boringcache-go-github-rolling-2",
+  "cache_scope": "boringcache-go-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "zitadel/nextgen",
+  "sha": "af4c68eb11e6ddbf6994243409c61127ee62e683",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47009559113",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 49.557,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796260454666,
+      "run_id": "47009559113",
+      "session_id": "proxy-summary-67b1ed41-de1b-4049-a21f-0ec1a7b6c4d6",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 40643,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "gocache",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 13.3,
+          "cpu_iowait_percent": 8.6,
+          "cpu_pressure_percent": 3.5,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 44.0,
+          "disk_read_mb": 2.0,
+          "disk_written_mb": 4203.9,
+          "interval_ms": 46662,
+          "io_pressure_percent": 18.0,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "gocache",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 40643,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 1651,
+        "storage_download_failed_attempts": 2,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 200,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 89,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 96,
+          "cache_kv_entries_current_version": 431,
+          "cache_kv_entries_download_urls": 2229,
+          "cache_kv_entries_upsert": 129,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 148,
+          "cache_session_evidence_confirm": 127,
+          "cache_session_evidence_prepare": 112
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 98,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 190,
+          "cache_kv_entries_current_version": 431,
+          "cache_kv_entries_download_urls": 2229,
+          "cache_kv_entries_upsert": 129,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 518,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 112
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 3,
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 12,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 3,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 27,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 89,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 96,
+          "cache_kv_entries_current_version": 431,
+          "cache_kv_entries_download_urls": 2229,
+          "cache_kv_entries_upsert": 129,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 148,
+          "cache_session_evidence_confirm": 127,
+          "cache_session_evidence_prepare": 112
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 98,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 190,
+          "cache_kv_entries_current_version": 431,
+          "cache_kv_entries_download_urls": 2229,
+          "cache_kv_entries_upsert": 129,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 518,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 112
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 3,
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 12,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 3,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 27,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 1256
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 679271,
+        "startup_prefetch_blobs_per_sec": 233,
+        "startup_prefetch_bytes_per_sec": 158724560,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 1000,
+        "startup_prefetch_concurrency_adjustment_count": 3,
+        "startup_prefetch_concurrency_adjustments": "shared_download_policy:64->80,shared_download_policy:80->160,shared_download_policy:160->200",
+        "startup_prefetch_concurrency_reason": "many_small_blobs_io_bound",
+        "startup_prefetch_concurrency_source": "auto",
+        "startup_prefetch_deferred_trial_blobs": 0,
+        "startup_prefetch_deferred_trial_bytes": 0,
+        "startup_prefetch_demand_max_wait_ms": 0,
+        "startup_prefetch_demand_wait_ms": 0,
+        "startup_prefetch_demand_waits": 0,
+        "startup_prefetch_duration_ms": 7057,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 200,
+        "startup_prefetch_generation": 91,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 0,
+        "startup_prefetch_initial_concurrency": 64,
+        "startup_prefetch_inserted": 1649,
+        "startup_prefetch_max_concurrency": 1000,
+        "startup_prefetch_max_observed_concurrency": 200,
+        "startup_prefetch_mode": "recent-reads",
+        "startup_prefetch_observation_count": 2,
+        "startup_prefetch_recent_read_blobs": 1555,
+        "startup_prefetch_recent_read_bytes": 1093908156,
+        "startup_prefetch_retries": 2,
+        "startup_prefetch_target_blobs": 1649,
+        "startup_prefetch_target_bytes": 1120119223,
+        "startup_prefetch_total_unique_blobs": 4219,
+        "startup_prefetch_trial_budget_bytes": 134217728,
+        "startup_prefetch_trial_expected_read_bytes": 26162509,
+        "startup_prefetch_unplanned_blobs": 0,
+        "startup_prefetch_unplanned_bytes": 0,
+        "startup_prefetch_unused_blobs": 94,
+        "startup_prefetch_unused_bytes": 26211029,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 1649,
+        "startup_prefetch_used_blobs": 1555,
+        "startup_prefetch_used_bytes": 1093908194,
+        "startup_prefetch_write_trial_blobs": 94,
+        "startup_prefetch_write_trial_bytes": 26211067
+      },
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 91,
+        "kv_upload_batches": 1,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 121,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 3,
+        "kv_upload_writethrough_uploaded_bytes": 15430396
+      },
+      "singleflight": {
+        "singleflight_kv_download_leaders": 1649,
+        "singleflight_kv_lookup_leaders": 88
+      },
+      "kv_lookup": {
+        "kv_lookup_go_cache_after_refresh_miss": 88,
+        "kv_lookup_go_cache_published_fast_hit": 2721,
+        "kv_lookup_go_cache_published_fast_miss": 88
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 1093908194,
+          "blob_read_local_count": 2721,
+          "blob_read_local_hit_rate_pct": 62,
+          "blob_read_remote_avg_ms": 206,
+          "blob_read_remote_bytes": 1120119223,
+          "blob_read_remote_count": 1649
+        },
+        "blob_read_cache_bytes": 1135549619,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "schema_version": "native_tool_evidence.v1",
+        "source": "go_action_graph",
+        "tool": "gocache"
+      },
+      "unit_evidence": {
+        "build_succeeded": true,
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": true,
+          "dependencies": true,
+          "execution_reasons": false,
+          "scheduling": true,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 1167,
+          "executed": 4,
+          "failed": 0,
+          "observed": 2374,
+          "scope": "build_actions",
+          "skipped": 1203,
+          "up_to_date": 0
+        },
+        "critical_path": {
+          "completed_at_ms": 1796260451191,
+          "ready_gap_ms": 1041,
+          "source": "go_action_dependencies",
+          "started_at_ms": 1796260445968,
+          "truncated": true,
+          "unit_count": 40,
+          "unit_duration_ms": 4182,
+          "units": [
+            {
+              "duration_ms": 0,
+              "id": "go-action:7",
+              "label": "runtime (build)"
+            },
+            {
+              "duration_ms": 3,
+              "id": "go-action:1293",
+              "label": "internal/reflectlite (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:121",
+              "label": "internal/reflectlite (build)"
+            },
+            {
+              "duration_ms": 1,
+              "id": "go-action:1191",
+              "label": "errors (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:19",
+              "label": "errors (build)"
+            },
+            {
+              "duration_ms": 1,
+              "id": "go-action:1534",
+              "label": "internal/oserror (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:361",
+              "label": "internal/oserror (build)"
+            },
+            {
+              "duration_ms": 7,
+              "id": "go-action:1250",
+              "label": "syscall (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:78",
+              "label": "syscall (build)"
+            },
+            {
+              "duration_ms": 3,
+              "id": "go-action:1184",
+              "label": "time (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:12",
+              "label": "time (build)"
+            },
+            {
+              "duration_ms": 2,
+              "id": "go-action:1273",
+              "label": "io/fs (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:101",
+              "label": "io/fs (build)"
+            },
+            {
+              "duration_ms": 2,
+              "id": "go-action:1265",
+              "label": "internal/filepathlite (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:93",
+              "label": "internal/filepathlite (build)"
+            },
+            {
+              "duration_ms": 4,
+              "id": "go-action:1178",
+              "label": "os (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:6",
+              "label": "os (build)"
+            },
+            {
+              "duration_ms": 4,
+              "id": "go-action:1244",
+              "label": "os/signal (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:72",
+              "label": "os/signal (build)"
+            },
+            {
+              "duration_ms": 29,
+              "id": "go-action:1787",
+              "label": "modernc.org/libc (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:612",
+              "label": "modernc.org/libc (build)"
+            },
+            {
+              "duration_ms": 38,
+              "id": "go-action:1789",
+              "label": "modernc.org/sqlite/lib (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:614",
+              "label": "modernc.org/sqlite/lib (build)"
+            },
+            {
+              "duration_ms": 4,
+              "id": "go-action:1500",
+              "label": "modernc.org/sqlite (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:327",
+              "label": "modernc.org/sqlite (build)"
+            },
+            {
+              "duration_ms": 47,
+              "id": "go-action:1232",
+              "label": "github.com/zitadel/nextgen/internal/storage/dialect/sqlite (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:60",
+              "label": "github.com/zitadel/nextgen/internal/storage/dialect/sqlite (build)"
+            },
+            {
+              "duration_ms": 2,
+              "id": "go-action:1230",
+              "label": "github.com/zitadel/nextgen/internal/storage/dialect/all (build check cache)"
+            },
+            {
+              "duration_ms": 0,
+              "id": "go-action:58",
+              "label": "github.com/zitadel/nextgen/internal/storage/dialect/all (build)"
+            },
+            {
+              "duration_ms": 1077,
+              "id": "go-action:4",
+              "label": "github.com/zitadel/nextgen/cmd/server (build)"
+            },
+            {
+              "duration_ms": 21,
+              "id": "go-action:2",
+              "label": "github.com/zitadel/nextgen (build)"
+            },
+            {
+              "duration_ms": 2909,
+              "id": "go-action:1",
+              "label": "github.com/zitadel/nextgen (link)"
+            }
+          ]
+        },
+        "ranking_scope": "all_observed_units",
+        "scheduling": {
+          "waiting_ms": 144212
+        },
+        "schema_version": "unit_evidence.v1",
+        "source": "go_action_graph",
+        "tool": "go",
+        "truncated": true,
+        "unit_kind": "build_action",
+        "units": [
+          {
+            "attributes": {
+              "cpu_ms": 4021,
+              "dependency_count": 1170,
+              "mode": "link",
+              "package": "github.com/zitadel/nextgen",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260451191,
+            "critical_path": true,
+            "duration_ms": 2909,
+            "id": "go-action:1",
+            "key": "b480b1ab530fc52f674791f2f87d8c7aa03de7f843fd2e4c99cf781126c4e39e",
+            "label": "github.com/zitadel/nextgen (link)",
+            "started_at_ms": 1796260448282,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "cpu_ms": 2188,
+              "dependency_count": 74,
+              "mode": "build",
+              "package": "github.com/zitadel/nextgen/cmd/server",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260448261,
+            "critical_path": true,
+            "duration_ms": 1077,
+            "id": "go-action:4",
+            "key": "bb3a0847c4fb26a23d2f2d220d184bc2a60e6fdaf43518792d03e5a0ddc7e018",
+            "label": "github.com/zitadel/nextgen/cmd/server (build)",
+            "started_at_ms": 1796260447184,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "cpu_ms": 666,
+              "dependency_count": 32,
+              "mode": "build",
+              "package": "github.com/zitadel/nextgen/internal/mcp",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260447122,
+            "duration_ms": 416,
+            "id": "go-action:49",
+            "key": "77f46d9fdbd3898232d3648f1dd5c4b657757b19e8b6b11af18af29495ace5f3",
+            "label": "github.com/zitadel/nextgen/internal/mcp (build)",
+            "started_at_ms": 1796260446706,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "dependency_count": 29,
+              "mode": "build check cache",
+              "package": "github.com/zitadel/nextgen/internal/api/generated",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446358,
+            "duration_ms": 154,
+            "id": "go-action:1204",
+            "label": "github.com/zitadel/nextgen/internal/api/generated (build check cache)",
+            "started_at_ms": 1796260446204,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 47,
+              "mode": "build check cache",
+              "package": "github.com/zitadel/nextgen/internal/storage/dialect/spanner",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260447159,
+            "duration_ms": 75,
+            "id": "go-action:1479",
+            "label": "github.com/zitadel/nextgen/internal/storage/dialect/spanner (build check cache)",
+            "started_at_ms": 1796260447084,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 50,
+              "mode": "build check cache",
+              "package": "github.com/zitadel/nextgen/internal/storage/dialect/sqlite",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260447182,
+            "critical_path": true,
+            "duration_ms": 47,
+            "id": "go-action:1232",
+            "label": "github.com/zitadel/nextgen/internal/storage/dialect/sqlite (build check cache)",
+            "started_at_ms": 1796260447135,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 18,
+              "mode": "build check cache",
+              "package": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446522,
+            "duration_ms": 47,
+            "id": "go-action:1430",
+            "label": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp (build check cache)",
+            "started_at_ms": 1796260446475,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 2,
+              "mode": "build check cache",
+              "package": "github.com/beorn7/perks/quantile",
+              "ready_wait_ms": 407
+            },
+            "completed_at_ms": 1796260446523,
+            "duration_ms": 42,
+            "id": "go-action:1917",
+            "label": "github.com/beorn7/perks/quantile (build check cache)",
+            "started_at_ms": 1796260446481,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 5,
+              "mode": "build check cache",
+              "package": "github.com/prometheus/client_model/go",
+              "ready_wait_ms": 128
+            },
+            "completed_at_ms": 1796260446522,
+            "duration_ms": 41,
+            "id": "go-action:1705",
+            "label": "github.com/prometheus/client_model/go (build check cache)",
+            "started_at_ms": 1796260446481,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 25,
+              "mode": "build check cache",
+              "package": "github.com/envoyproxy/go-control-plane/envoy/config/tap/v3",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446896,
+            "duration_ms": 40,
+            "id": "go-action:2315",
+            "label": "github.com/envoyproxy/go-control-plane/envoy/config/tap/v3 (build check cache)",
+            "started_at_ms": 1796260446856,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 6,
+              "mode": "build check cache",
+              "package": "modernc.org/sqlite/lib",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260447131,
+            "critical_path": true,
+            "duration_ms": 38,
+            "id": "go-action:1789",
+            "label": "modernc.org/sqlite/lib (build check cache)",
+            "started_at_ms": 1796260447093,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 26,
+              "mode": "build check cache",
+              "package": "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3",
+              "ready_wait_ms": 40
+            },
+            "completed_at_ms": 1796260446897,
+            "duration_ms": 38,
+            "id": "go-action:2250",
+            "label": "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3 (build check cache)",
+            "started_at_ms": 1796260446859,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 56,
+              "mode": "build check cache",
+              "package": "github.com/zitadel/nextgen/internal/storage/dialect/postgres",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446775,
+            "duration_ms": 30,
+            "id": "go-action:1478",
+            "label": "github.com/zitadel/nextgen/internal/storage/dialect/postgres (build check cache)",
+            "started_at_ms": 1796260446745,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 25,
+              "mode": "build check cache",
+              "package": "modernc.org/libc",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260447093,
+            "critical_path": true,
+            "duration_ms": 29,
+            "id": "go-action:1787",
+            "label": "modernc.org/libc (build check cache)",
+            "started_at_ms": 1796260447064,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 28,
+              "mode": "build check cache",
+              "package": "go.opentelemetry.io/otel/sdk/trace",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446501,
+            "duration_ms": 27,
+            "id": "go-action:1445",
+            "label": "go.opentelemetry.io/otel/sdk/trace (build check cache)",
+            "started_at_ms": 1796260446474,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 20,
+              "mode": "build check cache",
+              "package": "github.com/envoyproxy/go-control-plane/envoy/extensions/clusters/aggregate/v3",
+              "ready_wait_ms": 50
+            },
+            "completed_at_ms": 1796260446894,
+            "duration_ms": 25,
+            "id": "go-action:2260",
+            "label": "github.com/envoyproxy/go-control-plane/envoy/extensions/clusters/aggregate/v3 (build check cache)",
+            "started_at_ms": 1796260446869,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 22,
+              "mode": "build check cache",
+              "package": "github.com/jackc/pgx/v5/pgtype",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446713,
+            "duration_ms": 24,
+            "id": "go-action:1781",
+            "label": "github.com/jackc/pgx/v5/pgtype (build check cache)",
+            "started_at_ms": 1796260446689,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "dependency_count": 4,
+              "mode": "build check cache",
+              "package": "runtime/metrics",
+              "ready_wait_ms": 500
+            },
+            "completed_at_ms": 1796260446523,
+            "duration_ms": 22,
+            "id": "go-action:1922",
+            "label": "runtime/metrics (build check cache)",
+            "started_at_ms": 1796260446501,
+            "state": "skipped"
+          },
+          {
+            "attributes": {
+              "cpu_ms": 18,
+              "dependency_count": 7,
+              "mode": "build",
+              "package": "github.com/zitadel/nextgen",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260448282,
+            "critical_path": true,
+            "duration_ms": 21,
+            "id": "go-action:2",
+            "key": "a66afe998effa71a847f4169ef217e5c6857882eec610906cff08233fe99736d",
+            "label": "github.com/zitadel/nextgen (build)",
+            "started_at_ms": 1796260448261,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "dependency_count": 34,
+              "mode": "build check cache",
+              "package": "cel.dev/cel-go/common/types",
+              "ready_wait_ms": 0
+            },
+            "completed_at_ms": 1796260446634,
+            "duration_ms": 20,
+            "id": "go-action:1456",
+            "label": "cel.dev/cel-go/common/types (build check cache)",
+            "started_at_ms": 1796260446614,
+            "state": "skipped"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "gocache",
+          "candidates": [
+            {
+              "confidence": "low",
+              "evidence": {
+                "bytes_read": 1093908194,
+                "hit_rate": 96.9,
+                "hits": 2721,
+                "misses": 88
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 40643,
+            "errors": 0,
+            "hit_rate": 96.9,
+            "hits": 2721,
+            "misses": 88,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 94
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 96.9,
+          "hits": 2721,
+          "likely_reason": "partial_key_churn_or_new_work",
+          "misses": 88,
+          "state": "mostly_hot_with_misses",
+          "writes": 94
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-go-github-rolling-92-47009559113.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.2"
+  },
+  "harness": {
+    "commit": "88b53bb492686c9a721a02f5049a5f7aa26489b3",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-03T01:13:27Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47009559113/job/143923986666",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-03T01:13:02Z",
+  "job_completed_at": "2026-12-03T01:14:20Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 78.0
+}
