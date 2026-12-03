@@ -1,0 +1,21 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "risingwave-patch-docker"
+no-git = true
+metadata-hints = ["benchmark=risingwave-patch", "upstream-job=buildkite-docker"]
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/docker/Dockerfile",
+  "--target", "risingwave",
+  "--build-arg", "CARGO_PROFILE=patch-production",
+  "--build-arg", "ENABLE_DOCKER_SCCACHE=false",
+  "--progress", "plain",
+  "--provenance", "false",
+  "--sbom", "false",
+  "--tag", "risingwave-patch-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

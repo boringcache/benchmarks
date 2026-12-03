@@ -19,6 +19,39 @@ every lane.
 | Trigger.dev | Build and push the AMD64 webapp image. Use commit time for reproducible build metadata and disable Sentry upload. Both Plus lanes retain the upstream pnpm mounts in the recipe. BoringCache also connects Turbo. Upstream publishes through Depot. |
 | Twenty | Run the native Nx dependencies and the first of eight Storybook modules shards. Install Yarn dependencies and Chromium before timing. Verify the three dependency build outputs. |
 
+`docker/risingwave-patch` uses the `patch-production` profile from the
+[RisingWave Docker sccache PR](https://github.com/risingwavelabs/risingwave/pull/26089).
+The PR reports AMD64 Buildkite measurements and uses the same profile in its
+ARM64 fast-build workflow. Both architectures run natively on GitHub-hosted
+8-vCPU, 32-GB runners and are compared separately. The existing production
+profile exceeded the standard runner's memory in
+[both lanes](https://github.com/boringcache/benchmarks/actions/runs/47080833959).
+
+Every lane builds the `risingwave` target with debug symbols, initializes the
+pinned Debezium submodule and passes the checked-out SHA as `GIT_SHA`. The
+timer includes the build, one benchmark GHCR image push, and the selected
+cache operations. Verification checks the published image's architecture and
+runs RisingWave's playground on that image after timing. The upstream job
+loads and tests `risingwave-nodwp` before publishing the final image.
+Docker Hub publication and manifest assembly are outside the measurement.
+
+The base lanes use the unmodified PR Dockerfile with layer caching. Both Plus
+lanes use the same checksum-verified sccache binary and preserve the Cargo
+registry and Git dependency mounts. The native Plus lane uses the
+[registry cache](https://docs.docker.com/build/cache/backends/registry/) with
+`mode=max` and [cache-dance](https://github.com/reproducible-containers/buildkit-cache-dance)
+for the mounts and local sccache directory. BoringCache Plus uses
+[Docker tool and mount caching](https://boringcache.com/docs/adapters/docker).
+The comparison uses GitHub cache for native compiler objects. The PR's S3
+setup uses RisingWave's Buildkite AWS role.
+
+Fresh runs qualify the pinned PR branch. The
+[upstream follow-up](https://github.com/risingwavelabs/risingwave/issues/26106)
+asks about builds whose Rust layer misses. An identical-source warm run
+measures layer replay. Compiler reuse after a source change requires a
+separate run on a later upstream revision with evidence that the Rust build
+executed and sccache recorded hits.
+
 Case `mise.toml` files pin Node 22.23.4, 24.22.1 or 26.12.1 and Go 1.27.3,
 which include the October 2026 certificate security updates. See the
 [Node security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)

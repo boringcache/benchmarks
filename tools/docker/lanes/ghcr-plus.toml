@@ -1,0 +1,14 @@
+provider = "github-container-registry"
+label = "ghcr plus"
+level = "plus"
+plan = "plus"
+actions_only = true
+setup = ["buildx", "ghcr", "cache-dance"]
+post_job_save = ["reproducible-containers/buildkit-cache-dance", "dance-cache"]
+args = ["--cache-from", "type=registry,ref=ghcr.io/${GITHUB_REPOSITORY}-cache:${BENCH_SCOPE}", "--cache-to", "type=registry,ref=ghcr.io/${GITHUB_REPOSITORY}-cache:${BENCH_SCOPE},mode=max"]
+
+[warm]
+args = ["--cache-from", "type=registry,ref=ghcr.io/${GITHUB_REPOSITORY}-cache:${BENCH_SCOPE}"]
+
+[env]
+BENCH_DOCKER_LOCAL_SCCACHE = "1"

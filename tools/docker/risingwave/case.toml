@@ -8,7 +8,7 @@ prepare = [
   'ruby overlay/prepare-cache.rb',
   'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare risingwave GIT_SHA',
 ]
-check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && ruby overlay/check-playground.rb'
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && ruby "$BENCH_ROOT/tools/docker/shared/check-risingwave-playground.rb"'
 
 [runs]
 ghcr-min = ["github"]

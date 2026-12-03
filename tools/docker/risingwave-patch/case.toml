@@ -1,0 +1,20 @@
+repo = "risingwavelabs/risingwave"
+branch = "codex/docker-sccache-cache"
+start_sha = "d4a3a4fafb763abfdcc8c2e7922a71f95417d71e"
+setup = ["ghcr"]
+prepare = [
+  'git -C upstream submodule update --init java/debezium',
+  'ruby overlay/prepare-cache.rb',
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare risingwave-patch GIT_SHA',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check "$(docker version --format "{{.Server.Os}}/{{.Server.Arch}}")" && ruby "$BENCH_ROOT/tools/docker/shared/check-risingwave-playground.rb"'
+
+[upstream]
+workflow = ".github/workflows/build-docker-image.yml"
+job = "build_image"
+
+[runs]
+ghcr = ["github-8", "github-arm-8"]
+boringcache-docker = ["github-8", "github-arm-8"]
+ghcr-plus = ["github-8", "github-arm-8"]
+boringcache-docker-plus = ["github-8", "github-arm-8"]
