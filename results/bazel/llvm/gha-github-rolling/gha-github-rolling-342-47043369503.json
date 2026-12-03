@@ -1,0 +1,51 @@
+{
+  "adapter_command": "bazel",
+  "case": "llvm",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 342,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "llvm/llvm-project",
+  "sha": "d43c083b2138136ded2116e6447620651ef45be7",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47043369503",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "bazel-llvm-gha-github-rolling-341",
+  "cache_restore_tracked": true,
+  "seconds": 636.292,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 70
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d56418ba14679bd3940e08b3028a437b7098d057",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-03T05:36:05Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47043369503/job/144037607517",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-03T05:34:21Z",
+  "job_completed_at": "2026-12-03T05:46:45Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 744.0
+}
