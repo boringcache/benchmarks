@@ -1,0 +1,51 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 645,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "2dab87abb2f1c32cd58ff394fe767da4017bddcd",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47135909160",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 45.256,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "032185d0d808ba2c9ddc6c771c3ca05d645b0f89",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-03T15:14:30Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47135909160/job/144358393909",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-03T15:14:09Z",
+  "job_completed_at": "2026-12-03T15:15:19Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 70.0
+}
