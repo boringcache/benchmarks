@@ -1,0 +1,53 @@
+{
+  "adapter_command": "cargo",
+  "case": "deno",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 44,
+  "scope": "gha-plus-github-rolling-2",
+  "cache_scope": "gha-plus-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "denoland/deno",
+  "sha": "83291dd2edbffba42e501b5b9f7573d09e144ad9",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47089130102",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 2073.273,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 74
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "bee072511016c63b80a576a720d779e9a2360a57",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-03T10:46:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47089130102/job/144193632530",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-03T10:45:54Z",
+  "job_completed_at": "2026-12-03T11:21:32Z",
+  "queue_seconds": 1.0,
+  "job_seconds": 2138.0
+}
