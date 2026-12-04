@@ -12,6 +12,23 @@ CacheOverlay.apply("upstream/docker/Dockerfile") do |dockerfile|
     "cargo-registry" => "/root/.cargo/registry",
     "cargo-git" => "/root/.cargo/git"
   }
+  if ENV["RISINGWAVE_CARGO_TARGET_CACHE"] == "1"
+    mounts["cargo-target"] = "/risingwave/target"
+    %w[risingwave risingwave.dwp].each do |artifact|
+      dockerfile.replace(%r{^  mv (/risingwave/target/\$\{CARGO_PROFILE\}/#{Regexp.escape(artifact)}) }, '  cp -p \1 ')
+    end
+    dockerfile.replace(/ && \\\n  cargo clean$/, "")
+
+    build_script = CacheOverlay.new("upstream/docker/build-with-dashboard.sh")
+    build_script.replace(/^cargo build "\$@"$/, <<~'BASH'.rstrip)
+      if [[ ! -f src/prost/src/catalog.rs ]]; then
+        cargo clean --profile "${CARGO_PROFILE}" -p risingwave_pb
+      fi
+      cargo build "$@"
+    BASH
+    build_script.write
+  end
+
   local_sccache = ENV["BENCH_DOCKER_LOCAL_SCCACHE"] == "1"
   mounts["sccache"] = "/root/.cache/sccache" if local_sccache
   mount_args = mounts.map do |name, path|

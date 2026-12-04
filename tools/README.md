@@ -57,6 +57,12 @@ lane uses the exact Dockerfile from the pinned PR head; Plus preparation
 applies the same cache changes as in fresh qualification. The changed-source
 builds need evidence that the Rust build executed and sccache recorded hits.
 
+The experimental `boringcache-risingwave-target` lane adds a Cargo `target/`
+cache mount to BoringCache Plus. It copies the release binary and debug symbols
+out of the mount and regenerates protobuf sources on fresh checkouts. Compare
+it with BoringCache Plus at the same revisions and runner class, including
+target mount restore and save. [Docker cache mounts](https://docs.docker.com/build/cache/optimize/#use-cache-mounts)
+
 Case `mise.toml` files pin Node 22.23.4, 24.22.1 or 26.12.1 and Go 1.27.3,
 which include the October 2026 certificate security updates. See the
 [Node security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)

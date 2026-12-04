@@ -1,0 +1,8 @@
+provider = "boringcache"
+label = "boringcache plus with Cargo target"
+level = "plus"
+plan = "plus"
+experimental = true
+
+[env]
+RISINGWAVE_CARGO_TARGET_CACHE = "1"
