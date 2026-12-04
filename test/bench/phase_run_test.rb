@@ -140,6 +140,28 @@ class PhaseRunTest < Minitest::Test
     assert_equal [5, second], record("remote-local-rolling", "remote-local-rolling-5").values_at("step", "sha")
   end
 
+  def test_replay_keeps_one_run_scope_and_warm_is_read_only
+    commits = [@upstream_sha, commit_upstream("two"), commit_upstream("three")]
+    pin_replay(commits)
+    phases = [["cold", 0], ["warm", 0], ["rolling", 1], ["rolling", 2]]
+    with_fixture_env do
+      phases.each do |phase, step|
+        assert_equal 0, cli("run", "demo/app", "--lane", "boringcache-demo", "--run-id", "r51", "--replay",
+                            "--phase", phase, "--sha", commits.fetch(step), "--step", step.to_s)
+      end
+      ENV["GITHUB_RUN_ATTEMPT"] = "2"
+      assert_equal 1, cli("prepare", "demo/app", "--lane", "boringcache-demo", "--run-id", "r51", "--replay",
+                          "--phase", "rolling", "--sha", commits.last, "--step", "2")
+    end
+
+    assert_equal ["demo ", "demo --read-only", "demo ", "demo "], File.readlines(File.join(@root, "stub.log"), chomp: true)
+    scope = "boringcache-demo-local-replay-r51"
+    phases.each do |phase, step|
+      result = record(scope, "boringcache-demo-local-#{phase}-#{step}")
+      assert_equal [scope, step, commits.fetch(step), "replay"], result.values_at("cache_scope", "step", "sha", "cadence")
+    end
+  end
+
   def test_a_failed_build_is_recorded_then_fails_the_step_on_actions
     out = StringIO.new
     with_fixture_env do

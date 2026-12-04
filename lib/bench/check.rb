@@ -72,6 +72,9 @@ module Bench
           problems << "#{kase.id}: [upstream] needs a workflow path under .github/workflows and a job key"
         end
         problems << "#{kase.id}: start_sha must be a full 40-character sha" unless kase.start_sha.to_s.match?(SHA)
+        if kase.replay && !valid_replay?(kase.replay)
+          problems << "#{kase.id}: [replay] needs a branch and three different full commit SHAs"
+        end
         problems << "#{kase.id}: prepare must be a list of commands" unless kase.prepare.is_a?(Array)
         problems << "#{kase.id}: setup must list supported setup names" unless kase.setup.is_a?(Array) && (kase.setup - Lane::SETUPS).empty?
         problems << "#{kase.id}: check must be a command" unless kase.check.is_a?(String)
@@ -87,6 +90,13 @@ module Bench
         upstream.is_a?(Hash) &&
           upstream["workflow"].is_a?(String) && upstream["workflow"].match?(%r{\A\.github/workflows/[a-zA-Z0-9_.-]+\.ya?ml\z}) &&
           upstream["job"].is_a?(String) && upstream["job"].match?(/\A[a-zA-Z_][a-zA-Z0-9_-]*\z/)
+      end
+
+      def valid_replay?(replay)
+        return false unless replay.is_a?(Hash) && replay["branch"].is_a?(String) && !replay["branch"].empty?
+
+        commits = replay["commits"]
+        commits.is_a?(Array) && commits.size == 3 && commits.uniq.size == 3 && commits.all? { it.to_s.match?(SHA) }
       end
 
       def sample_problems(kase)

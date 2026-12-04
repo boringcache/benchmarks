@@ -12,9 +12,9 @@ on:
         type: string
         required: true
       mode:
-        description: fresh (cold then warm), rolling (next commit), sample (completed GitHub commit), or preflight (setup probes)
+        description: fresh (cold then warm), rolling (next commit), replay (three pinned commits), sample, or preflight
         type: choice
-        options: [fresh, rolling, sample, preflight]
+        options: [fresh, rolling, replay, sample, preflight]
         default: fresh
       lane:
         description: only these lanes, space separated (optional, for debugging one lane)
@@ -22,7 +22,7 @@ on:
         required: false
         default: ""
       runner:
-        description: fresh, preflight or sample runner keys such as github macos windows (optional)
+        description: fresh, replay, preflight or sample runner keys such as github macos windows (optional)
         type: string
         default: ""
       sha:
@@ -70,6 +70,7 @@ jobs:
           TOOL: ${{ inputs.tool }}
           PROJECT: ${{ inputs.project }}
           ROLLING: ${{ inputs.mode == 'rolling' && 'true' || '' }}
+          REPLAY: ${{ inputs.mode == 'replay' && 'true' || '' }}
           LANE: ${{ inputs.lane }}
           CLI: ${{ inputs.cli }}
           STEP: ${{ inputs.step }}
@@ -84,7 +85,8 @@ jobs:
           fi
           bash scripts/checkout-records.sh
           if [ -n "$RUNNER" ] && [ -n "$ROLLING" ]; then echo 'rolling runs use every configured runner' >&2; exit 1; fi
-          matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" ${ROLLING:+--rolling} ${SAMPLE:+--sample} ${RUNNER:+--runner "$RUNNER"} ${SHA:+--sha "$SHA"} ${LANE:+--lane "$LANE"} ${CLI:+--cli "$CLI"} ${STEP:+--step "$STEP"} --results results)
+          if [ -n "$REPLAY" ] && [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then echo 'dispatch a new replay instead of retrying a job' >&2; exit 1; fi
+          matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" ${ROLLING:+--rolling} ${REPLAY:+--replay} ${SAMPLE:+--sample} ${RUNNER:+--runner "$RUNNER"} ${SHA:+--sha "$SHA"} ${LANE:+--lane "$LANE"} ${CLI:+--cli "$CLI"} ${STEP:+--step "$STEP"} --results results)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           if [ "$matrix" = '[]' ]; then
             echo 'No benchmark jobs are due for this selection.' >> "$GITHUB_STEP_SUMMARY"
@@ -92,7 +94,7 @@ jobs:
 
   cold:
     needs: plan
-    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' }}
+    if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'replay' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' }}
     name: "${{ inputs.mode == 'preflight' && 'preflight' || 'cold' }}: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 180
@@ -144,14 +146,14 @@ jobs:
           lane: ${{ matrix.lane }}
           runner: ${{ matrix.runner }}
           setup: ${{ matrix.setup }}
-          phase: ${{ (inputs.mode == 'preflight' || inputs.mode == 'sample') && inputs.mode || github.job }}
+          phase: ${{ (inputs.mode == 'preflight' || inputs.mode == 'sample') && inputs.mode || (startsWith(github.job, 'replay_') && 'rolling') || github.job }}
           run-id: ${{ github.run_id }}
-          sha: ${{ matrix.sha }}
-          step: ${{ matrix.step }}
+          sha: ${{ inputs.mode == 'replay' && matrix.replay[github.job == 'replay_first' && 1 || github.job == 'replay_second' && 2 || 0] || matrix.sha }}
+          step: ${{ inputs.mode == 'replay' && (github.job == 'replay_first' && '1' || github.job == 'replay_second' && '2' || '0') || matrix.step }}
           cache-scope: ${{ matrix.cache_scope }}
           cli-release: ${{ matrix.cli }}
-          continues: ${{ matrix.continues }}
-          cadence: ${{ matrix.cadence }}
+          continues: ${{ (startsWith(github.job, 'replay_') && 'true') || matrix.continues }}
+          cadence: ${{ inputs.mode == 'replay' && 'replay' || matrix.cadence }}
           cache-source: ${{ matrix.source }}
           static-cache-auth: ${{ github.ref == 'refs/heads/main' && matrix.case == 'docker/posthog-runners' && matrix.cli == '' && contains(matrix.secrets, 'POSTHOG_REMOTE_RESTORE_TOKEN') }}
           cache-restore-token: ${{ github.ref == 'refs/heads/main' && matrix.case == 'docker/posthog-runners' && matrix.cli == '' && inputs.mode != 'preflight' && contains(matrix.secrets, 'POSTHOG_REMOTE_RESTORE_TOKEN') && secrets.POSTHOG_REMOTE_RESTORE_TOKEN || '' }}
@@ -159,7 +161,7 @@ jobs:
 
   warm:
     needs: [plan, cold]
-    if: ${{ !cancelled() && inputs.mode == 'fresh' && needs.plan.outputs.matrix != '[]' }}
+    if: ${{ !cancelled() && (inputs.mode == 'fresh' || (inputs.mode == 'replay' && needs.cold.result == 'success')) && needs.plan.outputs.matrix != '[]' }}
     name: "warm: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 180
@@ -179,8 +181,30 @@ jobs:
     env: *secrets
     steps: *steps
 
+  replay_first:
+    needs: [plan, warm]
+    if: ${{ inputs.mode == 'replay' && needs.warm.result == 'success' && needs.plan.outputs.matrix != '[]' }}
+    name: "rolling 1: ${{ matrix.label }}"
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 180
+    permissions: *lane_permissions
+    strategy: *matrix
+    env: *secrets
+    steps: *steps
+
+  replay_second:
+    needs: [plan, replay_first]
+    if: ${{ inputs.mode == 'replay' && needs.replay_first.result == 'success' && needs.plan.outputs.matrix != '[]' }}
+    name: "rolling 2: ${{ matrix.label }}"
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 180
+    permissions: *lane_permissions
+    strategy: *matrix
+    env: *secrets
+    steps: *steps
+
   collect:
-    needs: [plan, cold, warm, rolling]
+    needs: [plan, cold, warm, rolling, replay_first, replay_second]
     if: ${{ always() && needs.plan.result == 'success' && inputs.mode != 'preflight' && needs.plan.outputs.matrix != '[]' }}
     runs-on: ubuntu-24.04
     outputs:
@@ -231,7 +255,7 @@ jobs:
 
   publish:
     needs: [plan, collect]
-    if: ${{ !cancelled() && needs.collect.result == 'success' && needs.collect.outputs.has-results == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && inputs.mode != 'replay' && needs.collect.result == 'success' && needs.collect.outputs.has-results == 'true' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write

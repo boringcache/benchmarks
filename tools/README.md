@@ -48,9 +48,14 @@ setup uses RisingWave's Buildkite AWS role.
 Fresh runs qualify the pinned PR branch. The
 [upstream follow-up](https://github.com/risingwavelabs/risingwave/issues/26106)
 asks about builds whose Rust layer misses. An identical-source warm run
-measures layer replay. Compiler reuse after a source change requires a
-separate run on a later upstream revision with evidence that the Rust build
-executed and sccache recorded hits.
+measures layer replay. The three-commit replay seeds on [a CDC change](https://github.com/risingwavelabs/risingwave/commit/063483dd079e1c1dd171e7b602c1302d81db5823),
+repeats that commit warm, then builds [the NATS change](https://github.com/risingwavelabs/risingwave/commit/55d9ead3eaae883ffda7a9734d41b024d83c82ba)
+and [the Debezium parser change](https://github.com/risingwavelabs/risingwave/commit/d4ef4ca76783d2a85ee6d9e8d0cf672807f06c87).
+These are consecutive first-parent commits on upstream main. They share the
+Rust toolchain, Cargo lockfile and Debezium submodule revision. Every replay
+lane uses the exact Dockerfile from the pinned PR head; Plus preparation
+applies the same cache changes as in fresh qualification. The changed-source
+builds need evidence that the Rust build executed and sccache recorded hits.
 
 Case `mise.toml` files pin Node 22.23.4, 24.22.1 or 26.12.1 and Go 1.27.3,
 which include the October 2026 certificate security updates. See the
@@ -303,6 +308,13 @@ gh workflow run project.yml -f tool=Nix -f project=Zed -f mode=preflight
 ```
 
 A preflight run (`<tool> - <project> (preflight)`) runs lane setup, credential checks and workload capability probes without checking out or building the upstream project. A cold phase refuses to run on a rerun attempt, because the run's cache scope may already hold data; dispatch a fresh run instead.
+
+`mode=replay` uses the three consecutive source revisions pinned in a case's
+`[replay]` table. Each lane seeds a new cache on the first revision, reads it
+on a fresh runner at the same revision, then updates it at each later revision
+in order. The next stage starts after the previous one passes. Each dispatch
+has its own cache scope and saves its records as a workflow artifact. Dispatch
+a new replay to retry the sequence with an empty cache.
 
 The collect job runs on main and branches. It keeps measured phase times and
 adds job status, job URLs, queue and assigned-job times where available, and

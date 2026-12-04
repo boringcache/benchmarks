@@ -82,6 +82,11 @@ module BenchFixture
     `git -C #{dir} rev-parse HEAD`.strip
   end
 
+  def pin_replay(commits)
+    path = "tools/demo/app/case.toml"
+    write path, File.read(File.join(@root, path)) + %(\n[replay]\nbranch = "main"\ncommits = #{commits.to_json}\n)
+  end
+
   private
     def create_upstream
       dir = File.join(@root, "upstream")

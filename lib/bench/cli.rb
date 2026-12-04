@@ -13,7 +13,7 @@ module Bench
         bin/bench prune-cache-dance <tool>/<case> --lane LANE
         bin/bench probe <tool>/<case> --lane LANE [--runner KEY] [--run-id ID]
         bin/bench label <runner>
-        bin/bench matrix <project|tool/case> [--tool TOOL] [--lane LANES] [--runner KEYS] [--rolling | --sample | --cli TAG]
+        bin/bench matrix <project|tool/case> [--tool TOOL] [--lane LANES] [--runner KEYS] [--rolling | --sample | --replay | --cli TAG]
         bin/bench rolling-projects
         bin/bench image
         bin/bench report [--results DIR] [--out DIR]
@@ -151,6 +151,9 @@ module Bench
 
       def matrix
         options = parse(defaults.except(:runner))
+        if options[:replay] && options.values_at(:rolling, :sample, :cli, :sha, :step).any?
+          raise Error, "replay uses the case's pinned commits and CLI"
+        end
         return sample_matrix(options) if options[:sample]
         raise Error, "matrix --sha requires --sample" if options[:sha]
         raise Error, "--cli takes a CLI release tag such as v1.41.0 or vcli-canary-<sha>" if options[:cli] && !options[:cli].match?(CLI_RELEASE)
@@ -159,6 +162,7 @@ module Bench
 
         rerun = Integer(options[:step]) if options[:step]
         cases = @catalog.project_cases(@argv.first || raise(Error, "matrix needs <project> or <tool>/<case>"), tool: options[:tool])
+        replay = replay_revisions(cases, options[:work]) if options[:replay]
         if options[:rolling] && options[:tool] && cases.any? { !it.tool.title.casecmp?(options[:tool]) }
           raise Error, "rolling requires the tool title #{cases.first.tool.title.inspect} so every dispatch uses the same concurrency group"
         end
@@ -178,6 +182,7 @@ module Bench
               next if @catalog.runners.dig(runner, "qualification") && (rolling || runners != [runner])
 
               { "case" => kase.id, "lane" => lane.name, "runner" => runner, "runs_on" => @catalog.runner_label(runner), "secrets" => lane.secrets, "setup" => kase.setups(lane).join(" "),
+                **({ "replay" => replay } if replay),
                 "label" => job_label(kase, lane, runner),
                 "step" => step&.to_s || "", "sha" => sha || "", "cache_scope" => rolling&.read_scope(lane, runner) || "", "continues" => rolling&.continues?(lane, runner) ? "true" : "",
                 "cadence" => rolling && kase.nightly?(lane.name, runner) ? "nightly" : "", "cli" => options[:cli] || @catalog.case_cli(kase) || "" }
@@ -187,6 +192,18 @@ module Bench
         lanes = options[:lane]&.split(/[\s,]+/)
         @out.puts JSON.generate(entries.select { (lanes.nil? || lanes.include?(it["lane"])) && (runners.nil? || runners.include?(it["runner"])) })
         0
+      end
+
+      def replay_revisions(cases, work)
+        raise Error, "replay needs one case with a pinned [replay] configuration" unless cases.size == 1 && cases.first.replay
+
+        kase = cases.first
+        commits = kase.replay.fetch("commits")
+        successors = Upstream.new(kase, root: work).commits_after(commits.first, branch: kase.replay.fetch("branch"))
+        unless commits.size == 3 && successors.first(2) == commits.drop(1)
+          raise Error, "#{kase.id}: replay commits must be consecutive on the declared branch's first-parent history"
+        end
+        commits
       end
 
       def planned?(kase, lane, runner, rolling, rerun)
@@ -247,10 +264,11 @@ module Bench
       def collect_jobs
         options = parse(defaults)
         matrix = JSON.parse(File.read(options[:matrix] || raise(Error, "collect-jobs needs --matrix")))
-        phases = case options[:mode]
-        when "fresh" then PHASES
-        when "rolling", "sample" then [options[:mode]]
-        else raise Error, "collect-jobs needs --mode fresh, rolling or sample"
+        stages = case options[:mode]
+        when "fresh" then PHASES.map { [it, it] }
+        when "rolling", "sample" then [[options[:mode], options[:mode]]]
+        when "replay" then [["cold", "cold", 0], ["warm", "warm", 0], [ROLLING, "rolling 1", 1], [ROLLING, "rolling 2", 2]]
+        else raise Error, "collect-jobs needs --mode fresh, rolling, sample or replay"
         end
         repo = ENV.fetch("GITHUB_REPOSITORY") { raise Error, "collect-jobs needs GITHUB_REPOSITORY" }
         attempt = ENV.fetch("GITHUB_RUN_ATTEMPT", "1").to_i
@@ -259,20 +277,22 @@ module Bench
           kase = @catalog.find_case(entry.fetch("case"))
           lane = kase.tool.lane(entry.fetch("lane"))
           runner = entry.fetch("runner")
-          phases.each do |phase|
-            job = jobs[["#{phase}: #{entry.fetch("label")}", attempt]]
+          stages.each do |phase, job_phase, replay_step|
+            job = jobs[["#{job_phase}: #{entry.fetch("label")}", attempt]]
             next unless job && job["conclusion"] && job["conclusion"] != "skipped"
 
-            env = ENV.to_h.merge("GITHUB_RUN_ID" => options[:run_id], "BENCH_CADENCE" => entry["cadence"], "BENCH_CACHE_SOURCE" => entry["source"],
+            env = ENV.to_h.merge("GITHUB_RUN_ID" => options[:run_id], "BENCH_CADENCE" => replay_step ? "replay" : entry["cadence"], "BENCH_CACHE_SOURCE" => entry["source"],
                                  "GITHUB_RUN_ATTEMPT" => attempt.to_s)
-            scope = case phase
-            when ROLLING then Rolling.scope(lane, runner, kase.rolling_series)
-            when "sample" then "#{lane.name}-#{runner}-sample-#{options[:run_id]}"
+            scope = case
+            when replay_step then replay_scope(lane, runner, options[:run_id])
+            when phase == ROLLING then Rolling.scope(lane, runner, kase.rolling_series)
+            when phase == "sample" then "#{lane.name}-#{runner}-sample-#{options[:run_id]}"
             else "#{lane.name}-#{runner}-#{options[:run_id]}"
             end
+            sha = replay_step ? entry.fetch("replay").fetch(replay_step) : presence(entry["sha"]) || kase.start_sha
             run = PhaseRun.new(kase, lane, phase:, runner:, scope:, work_root: options[:work], results_dir: options[:results],
-                               cache_scope: presence(entry["cache_scope"]), sha: presence(entry["sha"]) || kase.start_sha,
-                               step: presence(entry["step"])&.to_i, env:)
+                               cache_scope: presence(entry["cache_scope"]), sha:,
+                               step: replay_step || presence(entry["step"])&.to_i, env:)
             details = job_details(job)
             if File.file?(run.record_path)
               record = JSON.parse(File.read(run.record_path))
@@ -280,7 +300,7 @@ module Bench
             else
               next if job["conclusion"] == "success" && job.fetch("steps", []).any? { it["name"] == "Build benchmark phase" && it["conclusion"] == "skipped" }
 
-              marker = File.join(options[:results], kase.id, "#{lane.name}-#{runner}-#{phase}-#{attempt}.phase-state")
+              marker = File.join(options[:results], kase.id, "#{[lane.name, runner, phase, replay_step, attempt].compact.join("-")}.phase-state")
               state = File.read(marker).strip if File.file?(marker)
               next if state == "skipped" && job["conclusion"] == "success"
 
@@ -375,7 +395,9 @@ module Bench
       end
 
       def record_job(jobs, record, kase, lane)
-        jobs[["#{record["phase"]}: #{job_label(kase, lane, record["runner"])}", [record["attempt"].to_i, 1].max]]
+        phase = record["phase"]
+        phase = "rolling #{record.fetch("step")}" if phase == ROLLING && record["cadence"] == "replay"
+        jobs[["#{phase}: #{job_label(kase, lane, record["runner"])}", [record["attempt"].to_i, 1].max]]
       end
 
       def prune_caches
@@ -462,6 +484,18 @@ module Bench
 
       def phase_run(kase, lane, phase, options)
         common = { phase:, runner: options[:runner], work_root: options[:work], results_dir: options[:results] }
+        if options[:replay]
+          raise Error, "dispatch a new replay instead of retrying a job in an existing run" if ENV["GITHUB_RUN_ATTEMPT"].to_i > 1
+
+          step = Integer(options[:step].to_s, exception: false)
+          valid_step = phase == ROLLING ? (1..2).cover?(step) : step == 0 && PHASES.include?(phase)
+          sha = kase.replay&.fetch("commits")&.at(step) if valid_step
+          unless sha && sha == options[:sha] && !lane.reads && !lane.seed && !options[:cache_scope]
+            raise Error, "#{kase.id} #{lane.name}: replay needs its pinned revision and a lane with its own cache"
+          end
+          return PhaseRun.new(kase, lane, scope: replay_scope(lane, options[:runner], options[:run_id]), sha:, step:,
+                              env: ENV.to_h.merge("BENCH_CADENCE" => "replay"), **common)
+        end
         if phase == "sample"
           raise Error, "samples need --sha and --cache-scope from the sample matrix" unless options[:sha] && options[:cache_scope]
           return PhaseRun.new(kase, lane, scope: "#{lane.name}-#{options[:runner]}-sample-#{options[:run_id]}", cache_scope: options[:cache_scope],
@@ -489,6 +523,10 @@ module Bench
 
         @out.puts "#{kase.id} #{lane.name} rolling: no upstream commit after the last step"
         nil
+      end
+
+      def replay_scope(lane, runner, run_id)
+        "#{lane.name}-#{runner}-replay-#{run_id}"
       end
 
       def export_to_github(kase, lane, phase_run, continues: false)
@@ -564,6 +602,7 @@ module Bench
             opts.on("--github") { options[:github] = true }
             opts.on("--rolling") { options[:rolling] = true }
             opts.on("--sample") { options[:sample] = true }
+            opts.on("--replay") { options[:replay] = true }
             opts.on("--sha SHA") { options[:sha] = it }
             opts.on("--step N") { options[:step] = it }
             opts.on("--cache-scope SCOPE") { options[:cache_scope] = it }

@@ -212,14 +212,15 @@ runs:
         STEP: ${{ inputs.step }}
         CACHE_SCOPE: ${{ inputs.cache-scope }}
         CONTINUES: ${{ inputs.continues }}
+        REPLAY: ${{ inputs.cadence == 'replay' && 'true' || '' }}
       run: |
-        if [ "$BENCH_PHASE" = rolling ]; then
+        if [ "$BENCH_PHASE" = rolling ] && [ -z "$REPLAY" ]; then
           bash scripts/checkout-records.sh "results/$BENCH_CASE"
           if [ -d "results/$BENCH_CASE" ]; then
             RECORDED="$PWD/results"
           fi
         fi
-        bundle exec ruby bin/bench prepare "$BENCH_CASE" --lane "$BENCH_LANE" --phase "$BENCH_PHASE" --run-id "$BENCH_RUN_ID" ${SHA:+--sha "$SHA" --step "$STEP"} ${CACHE_SCOPE:+--cache-scope "$CACHE_SCOPE"} ${CONTINUES:+--continues} ${RECORDED:+--recorded "$RECORDED"} --github
+        bundle exec ruby bin/bench prepare "$BENCH_CASE" --lane "$BENCH_LANE" --phase "$BENCH_PHASE" --run-id "$BENCH_RUN_ID" ${SHA:+--sha "$SHA" --step "$STEP"} ${CACHE_SCOPE:+--cache-scope "$CACHE_SCOPE"} ${CONTINUES:+--continues} ${RECORDED:+--recorded "$RECORDED"} ${REPLAY:+--replay} --github
 
     - if: steps.prepare.outputs.ready == 'true' && steps.prepare.outputs.provider == 'boringcache'
       shell: bash
@@ -511,11 +512,12 @@ runs:
         LANE: ${{ inputs.lane }}
         RUNNER: ${{ inputs.runner }}
         PHASE: ${{ inputs.phase }}
+        REPLAY_STEP: ${{ inputs.cadence == 'replay' && inputs.step || '' }}
         OUTCOME: ${{ steps.prepare.outputs.ready == 'false' && 'skipped' || 'setup_failure' }}
       run: |
         dir="$RUNNER_TEMP/results/$CASE"
         mkdir -p "$dir"
-        printf '%s\n' "$OUTCOME" > "$dir/$LANE-$RUNNER-$PHASE-$GITHUB_RUN_ATTEMPT.phase-state"
+        printf '%s\n' "$OUTCOME" > "$dir/$LANE-$RUNNER-$PHASE${REPLAY_STEP:+-$REPLAY_STEP}-$GITHUB_RUN_ATTEMPT.phase-state"
 
     - if: always() && (steps.prepare.outputs.ready == 'true' || steps.phase-state.outcome == 'success')
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

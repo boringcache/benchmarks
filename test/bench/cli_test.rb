@@ -99,6 +99,34 @@ class CLITest < Minitest::Test
     assert_equal ["no_result", source, nil], sample.values_at("outcome", "cache_source", "seconds")
   end
 
+  def test_replay_matrix_and_collection_keep_the_three_source_revisions
+    commits = [@upstream_sha, commit_upstream("two"), commit_upstream("three")]
+    pin_replay(commits)
+    entries = matrix("app", "--replay", "--lane", "remote", "--work", @root)
+    entry, = entries
+    assert_equal commits, entry.fetch("replay")
+    write "matrix.json", JSON.generate(entries)
+    results = File.join(@root, "tmp/results")
+    jobs = ["cold", "warm", "rolling 1", "rolling 2"].map do |phase|
+      { "name" => "#{phase}: #{entry.fetch("label")}", "run_attempt" => 1, "conclusion" => "failure" }.to_json
+    end
+    write "tmp/results/demo/app/remote-github-rolling-2-1.phase-state", "setup_failure\n"
+    with_fixture_env do
+      ENV["GITHUB_REPOSITORY"] = "boringcache/benchmarks"
+      Bench.stub(:gh, jobs.join("\n")) do
+        assert_equal 0, Bench::CLI.new(%W[collect-jobs --run-id 42 --mode replay --matrix #{@root}/matrix.json --results #{results}], catalog:).call
+      end
+    ensure
+      ENV.delete("GITHUB_REPOSITORY")
+    end
+
+    records = Bench::Report.new(results).records.sort_by { |it| [it["step"], it["phase"]] }
+    assert_equal [["cold", 0, commits[0]], ["warm", 0, commits[0]], ["rolling", 1, commits[1]], ["rolling", 2, commits[2]]],
+                 records.map { it.values_at("phase", "step", "sha") }
+    assert_equal ["remote-github-replay-42"], records.map { it["cache_scope"] }.uniq
+    assert_equal "setup_failure", records.last.fetch("outcome")
+  end
+
   def test_report_excludes_experimental_lanes_even_before_the_record_flag_was_added
     path = "tools/demo/lanes/boringcache-demo.toml"
     write path, File.read(File.join(@root, path)) + "experimental = true\n"

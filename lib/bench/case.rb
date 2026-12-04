@@ -35,6 +35,10 @@ module Bench
       config["start_sha"]
     end
 
+    def replay
+      config["replay"]
+    end
+
     def rolling_series
       config["rolling_series"]
     end

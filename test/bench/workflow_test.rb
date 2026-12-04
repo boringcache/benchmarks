@@ -145,7 +145,7 @@ class WorkflowTest < Minitest::Test
     collect = workflow.fetch("jobs").fetch("collect")
     publish = workflow.fetch("jobs").fetch("publish")
 
-    assert_equal %w[plan cold warm rolling], collect.fetch("needs")
+    assert_equal %w[plan cold warm rolling replay_first replay_second], collect.fetch("needs")
     refute_includes collect.fetch("if"), "refs/heads/main"
     assert_equal "read", collect.dig("permissions", "contents")
     assert_equal "read", collect.dig("permissions", "actions")
@@ -156,8 +156,18 @@ class WorkflowTest < Minitest::Test
     assert_equal %w[plan collect], publish.fetch("needs")
     assert_includes publish.fetch("if"), "needs.collect.result == 'success'"
     assert_includes publish.fetch("if"), "github.ref == 'refs/heads/main'"
+    assert_includes publish.fetch("if"), "inputs.mode != 'replay'"
     download = publish.fetch("steps").find { it["uses"]&.start_with?("actions/download-artifact@") }
     assert_equal artifact.dig("with", "name"), download.dig("with", "name")
+  end
+
+  def test_replay_advances_after_the_previous_stage_passes
+    jobs = YAML.load_file(File.expand_path("../../.github/workflows/project.yml", __dir__), aliases: true).fetch("jobs")
+    assert_includes jobs.fetch("warm").fetch("if"), "needs.cold.result == 'success'"
+    assert_equal %w[plan warm], jobs.fetch("replay_first").fetch("needs")
+    assert_includes jobs.fetch("replay_first").fetch("if"), "needs.warm.result == 'success'"
+    assert_equal %w[plan replay_first], jobs.fetch("replay_second").fetch("needs")
+    assert_includes jobs.fetch("replay_second").fetch("if"), "needs.replay_first.result == 'success'"
   end
 
   def test_rolling_and_sample_runs_are_refused_outside_main
