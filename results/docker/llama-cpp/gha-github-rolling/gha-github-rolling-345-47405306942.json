@@ -1,0 +1,61 @@
+{
+  "adapter_command": "docker",
+  "case": "llama-cpp",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 345,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "ggml-org/llama.cpp",
+  "sha": "e86f02bcd58974baba75cc1f404486c0c7c7a111",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47405306942",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 5221.24,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-baebe188-2dc0-4bb3-a7e6-81a7cfce519e",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-baebe188-2dc0-4bb3-a7e6-81a7cfce519e0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "2bc3772e512345acbbc0bd6116bc306acbc8894f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-04T19:12:26Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47405306942/job/145295027110",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-04T19:10:49Z",
+  "job_completed_at": "2026-12-04T20:39:48Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 5339.0
+}
