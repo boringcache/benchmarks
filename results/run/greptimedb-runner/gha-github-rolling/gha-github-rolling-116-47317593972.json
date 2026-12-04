@@ -1,0 +1,51 @@
+{
+  "adapter_command": "run",
+  "case": "greptimedb-runner",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 116,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "GreptimeTeam/greptimedb",
+  "sha": "78673705f321d55cba1857df34bcb0c4fc0e8d52",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47317593972",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": "run-greptimedb-runner-gha-github-rolling-115",
+  "cache_restore_tracked": true,
+  "seconds": 3074.115,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 64
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "ba66656f37306ea79cdcea9dd091cd6e301ba4ea",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-04T10:39:13Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47317593972/job/144989205324",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-04T10:38:23Z",
+  "job_completed_at": "2026-12-04T11:30:32Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 3129.0
+}
