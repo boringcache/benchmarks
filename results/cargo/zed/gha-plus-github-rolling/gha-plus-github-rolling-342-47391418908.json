@@ -1,0 +1,53 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 342,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "f6b2faf8e992b85ded26be61797fd3e86beacaf8",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47391418908",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 3128.505,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 88
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "bfda69eea54f739ffadaab3563aa7954a0cc3e34",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-04T17:54:57Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47391418908/job/145246342089",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-04T17:52:28Z",
+  "job_completed_at": "2026-12-04T18:47:11Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 3283.0
+}
