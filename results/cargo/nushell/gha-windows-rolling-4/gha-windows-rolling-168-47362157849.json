@@ -1,0 +1,49 @@
+{
+  "adapter_command": "cargo",
+  "case": "nushell",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "windows",
+  "runner_label": "windows-2025",
+  "machine": "github windows 4c",
+  "phase": "rolling",
+  "step": 168,
+  "scope": "gha-windows-rolling-4",
+  "cache_scope": "gha-windows-rolling-4",
+  "cache_seeded": false,
+  "repo": "nushell/nushell",
+  "sha": "25628bdc114e664307785b07ee7e03431fe2f53d",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47362157849",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 1556.634,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "disk_gb": 149,
+      "disk_free_gb": 21
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "75f0c14dbed4546fc293c17b8b7902b763316434",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-04T15:14:38Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47362157849/job/145143070789",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-04T15:13:17Z",
+  "job_completed_at": "2026-12-04T15:40:50Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1653.0
+}
