@@ -1,0 +1,852 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "boringcache-turbo",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 3544,
+  "scope": "boringcache-turbo-github-rolling",
+  "cache_scope": "boringcache-turbo-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "6a1105444ecc48a3592349b0b2e5d2b421cb6859",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47269525675",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 63.102,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796360009281,
+      "run_id": "47269525675",
+      "session_id": "proxy-summary-9704f881-f020-425a-b2f6-eea7a0e0b8d4",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 39775,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "turborepo",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 27.4,
+          "cpu_iowait_percent": 19.4,
+          "cpu_pressure_percent": 5.3,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 64.6,
+          "disk_read_mb": 5.9,
+          "disk_written_mb": 9062.5,
+          "interval_ms": 61948,
+          "io_pressure_percent": 26.0,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "turborepo",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 39775,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 174,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 64,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_download_urls": 307,
+          "cache_blobs_upload_urls": 152,
+          "cache_finalize_publish": 229,
+          "cache_flush_upload": 108,
+          "cache_kv_entries_current_version": 86,
+          "cache_kv_entries_download_urls": 231,
+          "cache_kv_entry_reads": 74,
+          "cache_rollups_ingest": 95,
+          "cache_session_evidence_confirm": 107,
+          "cache_session_evidence_prepare": 82
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_download_urls": 307,
+          "cache_blobs_upload_urls": 210,
+          "cache_finalize_publish": 229,
+          "cache_flush_upload": 108,
+          "cache_kv_entries_current_version": 86,
+          "cache_kv_entries_download_urls": 231,
+          "cache_kv_entry_reads": 74,
+          "cache_rollups_ingest": 316,
+          "cache_session_evidence_confirm": 138,
+          "cache_session_evidence_prepare": 90
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 2,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 4,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 16,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_download_urls": 307,
+          "cache_blobs_upload_urls": 152,
+          "cache_finalize_publish": 229,
+          "cache_flush_upload": 108,
+          "cache_kv_entries_current_version": 86,
+          "cache_kv_entries_download_urls": 231,
+          "cache_kv_entry_reads": 74,
+          "cache_rollups_ingest": 95,
+          "cache_session_evidence_confirm": 107,
+          "cache_session_evidence_prepare": 82
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_download_urls": 307,
+          "cache_blobs_upload_urls": 210,
+          "cache_finalize_publish": 229,
+          "cache_flush_upload": 108,
+          "cache_kv_entries_current_version": 86,
+          "cache_kv_entries_download_urls": 231,
+          "cache_kv_entry_reads": 74,
+          "cache_rollups_ingest": 316,
+          "cache_session_evidence_confirm": 138,
+          "cache_session_evidence_prepare": 90
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 2,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 4,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 16,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 188
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 331433,
+        "startup_prefetch_blobs_per_sec": 273,
+        "startup_prefetch_bytes_per_sec": 90675172,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 174,
+        "startup_prefetch_concurrency_adjustment_count": 0,
+        "startup_prefetch_concurrency_reason": "machine_governor",
+        "startup_prefetch_concurrency_source": "auto",
+        "startup_prefetch_deferred_trial_blobs": 0,
+        "startup_prefetch_deferred_trial_bytes": 0,
+        "startup_prefetch_demand_max_wait_ms": 0,
+        "startup_prefetch_demand_wait_ms": 0,
+        "startup_prefetch_demand_waits": 0,
+        "startup_prefetch_duration_ms": 636,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 64,
+        "startup_prefetch_generation": 3140,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 0,
+        "startup_prefetch_initial_concurrency": 64,
+        "startup_prefetch_inserted": 174,
+        "startup_prefetch_max_concurrency": 1000,
+        "startup_prefetch_max_observed_concurrency": 64,
+        "startup_prefetch_mode": "recent-reads",
+        "startup_prefetch_observation_count": 2,
+        "startup_prefetch_recent_read_blobs": 170,
+        "startup_prefetch_recent_read_bytes": 49409017,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 174,
+        "startup_prefetch_target_bytes": 57669410,
+        "startup_prefetch_total_unique_blobs": 12249,
+        "startup_prefetch_trial_budget_bytes": 134217728,
+        "startup_prefetch_trial_expected_read_bytes": 8260393,
+        "startup_prefetch_unplanned_blobs": 0,
+        "startup_prefetch_unplanned_bytes": 0,
+        "startup_prefetch_unused_blobs": 2,
+        "startup_prefetch_unused_bytes": 962999,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 174,
+        "startup_prefetch_used_blobs": 172,
+        "startup_prefetch_used_bytes": 56706411,
+        "startup_prefetch_write_trial_blobs": 4,
+        "startup_prefetch_write_trial_bytes": 8260393
+      },
+      "kv_upload": {},
+      "singleflight": {
+        "singleflight_kv_download_leaders": 174
+      },
+      "kv_lookup": {
+        "kv_lookup_turbo_published_fast_hit": 86
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 56706411,
+          "blob_read_local_count": 172,
+          "blob_read_local_hit_rate_pct": 50,
+          "blob_read_remote_avg_ms": 154,
+          "blob_read_remote_bytes": 57669410,
+          "blob_read_remote_count": 174
+        },
+        "blob_read_cache_bytes": 57669410,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "schema_version": "native_tool_evidence.v1",
+        "source": "turbo_run_summary",
+        "summary_version": "1",
+        "tasks_cached_without_source": 0,
+        "tasks_executed": 0,
+        "tasks_failed": 0,
+        "tasks_local_cache_hits": 0,
+        "tasks_remote_cache_hits": 86,
+        "tasks_total": 86,
+        "tool": "turborepo",
+        "tool_version": "2.11.4"
+      },
+      "unit_evidence": {
+        "capabilities": {
+          "cache_source": true,
+          "critical_path": true,
+          "dependencies": true,
+          "execution_reasons": false,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 86,
+          "cached_local": 0,
+          "cached_remote": 86,
+          "executed": 0,
+          "failed": 0,
+          "observed": 86,
+          "scope": "tasks"
+        },
+        "critical_path": {
+          "completed_at_ms": 1796359993985,
+          "ready_gap_ms": 27,
+          "source": "turbo_task_dependencies",
+          "started_at_ms": 1796359990349,
+          "truncated": false,
+          "unit_count": 18,
+          "unit_duration_ms": 3609,
+          "units": [
+            {
+              "duration_ms": 6,
+              "id": "@n8n/vitest-config#build",
+              "label": "@n8n/vitest-config#build"
+            },
+            {
+              "duration_ms": 5,
+              "id": "@n8n/eslint-plugin-design-system#build",
+              "label": "@n8n/eslint-plugin-design-system#build"
+            },
+            {
+              "duration_ms": 20,
+              "id": "@n8n/eslint-config#build",
+              "label": "@n8n/eslint-config#build"
+            },
+            {
+              "duration_ms": 4,
+              "id": "@n8n/oxlint-config#build",
+              "label": "@n8n/oxlint-config#build"
+            },
+            {
+              "duration_ms": 31,
+              "id": "@n8n/constants#build",
+              "label": "@n8n/constants#build"
+            },
+            {
+              "duration_ms": 42,
+              "id": "@n8n/utils#build",
+              "label": "@n8n/utils#build"
+            },
+            {
+              "duration_ms": 50,
+              "id": "@n8n/expression-runtime#build",
+              "label": "@n8n/expression-runtime#build"
+            },
+            {
+              "duration_ms": 68,
+              "id": "n8n-workflow#build",
+              "label": "n8n-workflow#build"
+            },
+            {
+              "duration_ms": 6,
+              "id": "@n8n/inbound-auth#build",
+              "label": "@n8n/inbound-auth#build"
+            },
+            {
+              "duration_ms": 112,
+              "id": "@n8n/api-types#build",
+              "label": "@n8n/api-types#build"
+            },
+            {
+              "duration_ms": 20,
+              "id": "@n8n/decorators#build",
+              "label": "@n8n/decorators#build"
+            },
+            {
+              "duration_ms": 8,
+              "id": "@n8n/backend-common#build",
+              "label": "@n8n/backend-common#build"
+            },
+            {
+              "duration_ms": 16,
+              "id": "@n8n/backend-network#build",
+              "label": "@n8n/backend-network#build"
+            },
+            {
+              "duration_ms": 13,
+              "id": "@n8n/client-oauth2#build",
+              "label": "@n8n/client-oauth2#build"
+            },
+            {
+              "duration_ms": 45,
+              "id": "n8n-core#build",
+              "label": "n8n-core#build"
+            },
+            {
+              "duration_ms": 2263,
+              "id": "n8n-nodes-base#build",
+              "label": "n8n-nodes-base#build"
+            },
+            {
+              "duration_ms": 250,
+              "id": "@n8n/n8n-nodes-langchain#build",
+              "label": "@n8n/n8n-nodes-langchain#build"
+            },
+            {
+              "duration_ms": 650,
+              "id": "n8n#build",
+              "label": "n8n#build"
+            }
+          ]
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "turbo_run_summary",
+        "tool": "turborepo",
+        "tool_version": "2.11.4",
+        "truncated": true,
+        "unit_kind": "task",
+        "units": [
+          {
+            "attributes": {
+              "dependency_count": 17,
+              "package": "n8n-nodes-base",
+              "task": "build",
+              "time_saved_ms": 48710
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359993085,
+            "critical_path": true,
+            "duration_ms": 2263,
+            "id": "n8n-nodes-base#build",
+            "label": "n8n-nodes-base#build",
+            "started_at_ms": 1796359990822,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 55,
+              "package": "n8n",
+              "task": "build",
+              "time_saved_ms": 22954
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359993985,
+            "critical_path": true,
+            "duration_ms": 650,
+            "id": "n8n#build",
+            "label": "n8n#build",
+            "started_at_ms": 1796359993335,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 13,
+              "package": "@n8n/n8n-nodes-langchain",
+              "task": "build",
+              "time_saved_ms": 13356
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359993335,
+            "critical_path": true,
+            "duration_ms": 250,
+            "id": "@n8n/n8n-nodes-langchain#build",
+            "label": "@n8n/n8n-nodes-langchain#build",
+            "started_at_ms": 1796359993085,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 43,
+              "package": "n8n-editor-ui",
+              "task": "build",
+              "time_saved_ms": 18069
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359991047,
+            "duration_ms": 235,
+            "id": "n8n-editor-ui#build",
+            "label": "n8n-editor-ui#build",
+            "started_at_ms": 1796359990812,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 17,
+              "package": "@n8n/db",
+              "task": "build",
+              "time_saved_ms": 10579
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359991032,
+            "duration_ms": 210,
+            "id": "@n8n/db#build",
+            "label": "@n8n/db#build",
+            "started_at_ms": 1796359990822,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 7,
+              "package": "@n8n/api-types",
+              "task": "build",
+              "time_saved_ms": 3672
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990719,
+            "critical_path": true,
+            "duration_ms": 112,
+            "id": "@n8n/api-types#build",
+            "label": "@n8n/api-types#build",
+            "started_at_ms": 1796359990607,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 0,
+              "package": "@n8n/typeorm",
+              "task": "build",
+              "time_saved_ms": 1164
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990454,
+            "duration_ms": 106,
+            "id": "@n8n/typeorm#build",
+            "label": "@n8n/typeorm#build",
+            "started_at_ms": 1796359990348,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 7,
+              "package": "@n8n/agents",
+              "task": "build",
+              "time_saved_ms": 2359
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990936,
+            "duration_ms": 86,
+            "id": "@n8n/agents#build",
+            "label": "@n8n/agents#build",
+            "started_at_ms": 1796359990850,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 8,
+              "package": "@n8n/ai-utilities",
+              "task": "build",
+              "time_saved_ms": 6066
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990849,
+            "duration_ms": 85,
+            "id": "@n8n/ai-utilities#build",
+            "label": "@n8n/ai-utilities#build",
+            "started_at_ms": 1796359990764,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 11,
+              "package": "@n8n/instance-ai",
+              "task": "build",
+              "time_saved_ms": 3697
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359991019,
+            "duration_ms": 80,
+            "id": "@n8n/instance-ai#build",
+            "label": "@n8n/instance-ai#build",
+            "started_at_ms": 1796359990939,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 10,
+              "package": "n8n-workflow",
+              "task": "build",
+              "time_saved_ms": 2207
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990600,
+            "critical_path": true,
+            "duration_ms": 68,
+            "id": "n8n-workflow#build",
+            "label": "n8n-workflow#build",
+            "started_at_ms": 1796359990532,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 1,
+              "package": "@n8n/test-impact",
+              "task": "build",
+              "time_saved_ms": 1319
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990443,
+            "duration_ms": 56,
+            "id": "@n8n/test-impact#build",
+            "label": "@n8n/test-impact#build",
+            "started_at_ms": 1796359990387,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 12,
+              "package": "@n8n/ai-workflow-builder",
+              "task": "build",
+              "time_saved_ms": 12289
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990900,
+            "duration_ms": 50,
+            "id": "@n8n/ai-workflow-builder#build",
+            "label": "@n8n/ai-workflow-builder#build",
+            "started_at_ms": 1796359990850,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 6,
+              "package": "@n8n/expression-runtime",
+              "task": "build",
+              "time_saved_ms": 2551
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990532,
+            "critical_path": true,
+            "duration_ms": 50,
+            "id": "@n8n/expression-runtime#build",
+            "label": "@n8n/expression-runtime#build",
+            "started_at_ms": 1796359990482,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 8,
+              "package": "@n8n/workflow-sdk",
+              "task": "build",
+              "time_saved_ms": 665
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990669,
+            "duration_ms": 46,
+            "id": "@n8n/workflow-sdk#build",
+            "label": "@n8n/workflow-sdk#build",
+            "started_at_ms": 1796359990623,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 18,
+              "package": "n8n-core",
+              "task": "build",
+              "time_saved_ms": 3372
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990822,
+            "critical_path": true,
+            "duration_ms": 45,
+            "id": "n8n-core#build",
+            "label": "n8n-core#build",
+            "started_at_ms": 1796359990777,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 5,
+              "package": "@n8n/playwright-janitor",
+              "task": "build",
+              "time_saved_ms": 2228
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990488,
+            "duration_ms": 44,
+            "id": "@n8n/playwright-janitor#build",
+            "label": "@n8n/playwright-janitor#build",
+            "started_at_ms": 1796359990444,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 3,
+              "package": "@n8n/errors",
+              "task": "build",
+              "time_saved_ms": 1159
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990429,
+            "duration_ms": 43,
+            "id": "@n8n/errors#build",
+            "label": "@n8n/errors#build",
+            "started_at_ms": 1796359990386,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 11,
+              "package": "@n8n/rest-api-client",
+              "task": "build",
+              "time_saved_ms": 17454
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990762,
+            "duration_ms": 43,
+            "id": "@n8n/rest-api-client#build",
+            "label": "@n8n/rest-api-client#build",
+            "started_at_ms": 1796359990719,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "dependency_count": 4,
+              "package": "@n8n/utils",
+              "task": "build",
+              "time_saved_ms": 3680
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796359990480,
+            "critical_path": true,
+            "duration_ms": 42,
+            "id": "@n8n/utils#build",
+            "label": "@n8n/utils#build",
+            "started_at_ms": 1796359990438,
+            "state": "cached"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "turborepo",
+          "candidates": [],
+          "evidence": {
+            "duration_ms": 39775,
+            "errors": 0,
+            "hit_rate": 100.0,
+            "hits": 86,
+            "misses": 0,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 0
+          },
+          "primary_bottleneck": null,
+          "state": "cache_side_clear"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 100.0,
+          "hits": 86,
+          "likely_reason": "all_reads_hit",
+          "misses": 0,
+          "state": "hot",
+          "writes": 0
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": null
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [
+    "boringcache-turbo-github-rolling-3544-47269525675.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.2"
+  },
+  "harness": {
+    "commit": "c0c19c5c6fe00a0db62c08d23cc27c0dc24f554c",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-04T04:52:26Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47269525675/job/144828824583",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-04T04:51:53Z",
+  "job_completed_at": "2026-12-04T04:53:33Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 100.0
+}
