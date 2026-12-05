@@ -1,0 +1,56 @@
+{
+  "name": "update-posthog-pnpm-github-actions-cache",
+  "kind": "update",
+  "case": "posthog-pnpm",
+  "tool": "pnpm",
+  "repo": "PostHog/posthog",
+  "sha": "41457ecc938b31430e5966e82fe6356dddd9af1b",
+  "before_sha": "5871475311c8664a32c7132e94bc17451e8c03d5",
+  "after_sha": "41457ecc938b31430e5966e82fe6356dddd9af1b",
+  "lockfile": "pnpm-lock.yaml",
+  "lane": "actions-cache",
+  "runner": "github",
+  "machine": "github 4c",
+  "producer": "github",
+  "cache_backend": "github",
+  "key": "deps-47472993253-posthog-pnpm-github",
+  "run_id": "47472993253",
+  "step": 0,
+  "attempt": 1,
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47472993253",
+  "recorded_at": "2026-12-05T03:27:04Z",
+  "versions": {
+    "actions_cache": "6.1.0"
+  },
+  "observed": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 4,
+    "disk_free_bytes": 89114066944
+  },
+  "restore": {
+    "seconds": 18.789,
+    "network_bytes": 757345052,
+    "step_ok": true,
+    "ok": true
+  },
+  "install": {
+    "seconds": 20.795,
+    "network_bytes": 930468,
+    "step_ok": true,
+    "ok": true
+  },
+  "save": {
+    "seconds": 10.317,
+    "network_bytes": 756550524,
+    "step_ok": true,
+    "ok": true
+  },
+  "exit_status": 0,
+  "output_ok": true,
+  "cache": {
+    "bytes": 2720950667,
+    "files": 163161
+  },
+  "cache_restored_key": "deps-47472993253-posthog-pnpm-github-5942a72b167c692a",
+  "harness_commit": "661685573653288c0187accd59b128211ab52966"
+}
