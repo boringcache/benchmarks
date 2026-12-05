@@ -1,0 +1,54 @@
+{
+  "adapter_command": "cargo",
+  "case": "codex",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-26",
+  "runner_label": "ubuntu-26.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 358,
+  "scope": "gha-plus-github-26-rolling-5",
+  "cache_scope": "gha-plus-github-26-rolling-5",
+  "cache_seeded": false,
+  "repo": "openai/codex",
+  "sha": "5148e3d6421c3adb9991b712b85f973ac33b9e50",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47479536570",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": "cargo-codex-gha-plus-github-26-rolling-5-357",
+  "cache_restore_tracked": true,
+  "seconds": 1604.894,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 48
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c77799e6952788049c2cd2a4e97c3fab2b6b1b06",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-05T04:40:05Z",
+  "cache_saved_key": "cargo-codex-gha-plus-github-26-rolling-5-358",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47479536570/job/145547207145",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-05T04:37:18Z",
+  "job_completed_at": "2026-12-05T05:06:55Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1777.0
+}
