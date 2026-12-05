@@ -16,16 +16,16 @@
 | bazel | llvm | boringcache-bazel | github | 368 | ebc70b6a8c609b995576943744d5b2e9dce46526 | 1.50.2 | 2026-12-04T23:12:15Z | 1 | passed | 410.491 | 2.0 | 512.0 | https://github.com/boringcache/benchmarks/actions/runs/47444377090 |
 | bazel | llvm | gha | github | 368 | ebc70b6a8c609b995576943744d5b2e9dce46526 | unmeasured | 2026-12-04T23:12:21Z | 1 | passed | 454.367 | 2.0 | 563.0 | https://github.com/boringcache/benchmarks/actions/runs/47444377090 |
 | bazel | llvm | nativelink | github | 368 | ebc70b6a8c609b995576943744d5b2e9dce46526 | unmeasured | 2026-12-04T23:12:16Z | 1 | passed | 784.035 | 2.0 | 887.0 | https://github.com/boringcache/benchmarks/actions/runs/47444377090 |
-| buck2 | executorch | boringcache-buck2 | github | 1599 | 7060464eb79b9c475e609d36cc0ba2277869fc66 | 1.50.2 | 2026-12-05T00:29:22Z | 1 | passed | 12.73 | 2.0 | 209.0 | https://github.com/boringcache/benchmarks/actions/runs/47454184699 |
-| buck2 | executorch | nativelink | github | 1599 | 7060464eb79b9c475e609d36cc0ba2277869fc66 | unmeasured | 2026-12-05T00:29:09Z | 1 | passed | 8.011 | 2.0 | 189.0 | https://github.com/boringcache/benchmarks/actions/runs/47454184699 |
+| buck2 | executorch | boringcache-buck2 | github | 1600 | e36946ae050e39461b658ec9f91b3ca7d401ea4b | 1.50.2 | 2026-12-05T00:52:16Z | 1 | passed | 8.789 | 2.0 | 172.0 | https://github.com/boringcache/benchmarks/actions/runs/47457042528 |
+| buck2 | executorch | nativelink | github | 1600 | e36946ae050e39461b658ec9f91b3ca7d401ea4b | unmeasured | 2026-12-05T00:52:34Z | 1 | passed | 6.945 | 2.0 | 187.0 | https://github.com/boringcache/benchmarks/actions/runs/47457042528 |
 | cargo | bevy-explorer | boringcache-cargo | github | 8 | a428c82bb9cbd45bf4c7fb18f09b9c3d1e6ebf2b | 1.45.0 | 2026-10-28T12:20:23Z | 1 | passed | 959.824 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40686361441 |
 | cargo | bevy-explorer | boringcache-cargo-plus | github | 8 | a428c82bb9cbd45bf4c7fb18f09b9c3d1e6ebf2b | 1.45.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 2026-10-28T12:21:34Z | 1 | passed | 675.573 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40686361441 |
 | cargo | bevy-explorer | gha | github | 8 | a428c82bb9cbd45bf4c7fb18f09b9c3d1e6ebf2b | unmeasured | 2026-10-28T12:20:32Z | 1 | passed | 966.921 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40686361441 |
 | cargo | bevy-explorer | gha-plus | github | 8 | a428c82bb9cbd45bf4c7fb18f09b9c3d1e6ebf2b | unmeasured | 2026-10-28T12:21:16Z | 1 | passed | 989.454 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40686361441 |
-| cargo | codex | boringcache-cargo | github-26 | 351 | 2f83e4843fddcf15fb451224d973773a387254e9 | 1.50.2 | 2026-12-04T23:40:25Z | 1 | passed | 1436.022 | 2.0 | 1547.0 | https://github.com/boringcache/benchmarks/actions/runs/47448214654 |
-| cargo | codex | boringcache-cargo-plus | github-26 | 351 | 2f83e4843fddcf15fb451224d973773a387254e9 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 2026-12-04T23:41:53Z | 1 | passed | 633.8 | 2.0 | 836.0 | https://github.com/boringcache/benchmarks/actions/runs/47448214654 |
-| cargo | codex | gha | github-26 | 351 | 2f83e4843fddcf15fb451224d973773a387254e9 | unmeasured | 2026-12-04T23:41:21Z | 1 | passed | 1484.727 | 3.0 | 1656.0 | https://github.com/boringcache/benchmarks/actions/runs/47448214654 |
-| cargo | codex | gha-plus | github-26 | 351 | 2f83e4843fddcf15fb451224d973773a387254e9 | unmeasured | 2026-12-04T23:40:18Z | 1 | passed | 1383.564 | 2.0 | 1487.0 | https://github.com/boringcache/benchmarks/actions/runs/47448214654 |
+| cargo | codex | boringcache-cargo | github-26 | 352 | ad07f04e470afd3ed700d591c58f8ab7ae57b94f | 1.50.2 | 2026-12-05T00:27:36Z | 1 | passed | 1492.953 | 2.0 | 1602.0 | https://github.com/boringcache/benchmarks/actions/runs/47454188123 |
+| cargo | codex | boringcache-cargo-plus | github-26 | 352 | ad07f04e470afd3ed700d591c58f8ab7ae57b94f | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 2026-12-05T00:28:01Z | 1 | passed | 648.087 | 2.0 | 782.0 | https://github.com/boringcache/benchmarks/actions/runs/47454188123 |
+| cargo | codex | gha | github-26 | 352 | ad07f04e470afd3ed700d591c58f8ab7ae57b94f | unmeasured | 2026-12-05T00:27:50Z | 1 | passed | 1585.768 | 3.0 | 1710.0 | https://github.com/boringcache/benchmarks/actions/runs/47454188123 |
+| cargo | codex | gha-plus | github-26 | 352 | ad07f04e470afd3ed700d591c58f8ab7ae57b94f | unmeasured | 2026-12-05T00:29:19Z | 1 | passed | 1666.742 | 2.0 | 1879.0 | https://github.com/boringcache/benchmarks/actions/runs/47454188123 |
 | cargo | codex-release | boringcache-cargo | avrea-macos-8 | 1 | fe6dca34229d9db8f5be09f7dc4b99c2de9ee44e | 1.48.2 | 2026-11-27T07:14:12Z | 1 | passed | 1235.105 | 24.0 | 1304.0 | https://github.com/boringcache/benchmarks/actions/runs/45956768361 |
 | cargo | codex-release | boringcache-cargo-plus | avrea-macos-8 | 1 | fe6dca34229d9db8f5be09f7dc4b99c2de9ee44e | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 2026-11-27T07:14:21Z | 1 | passed | 1049.554 | 26.0 | 1121.0 | https://github.com/boringcache/benchmarks/actions/runs/45956768361 |
 | cargo | codex-release | gha | avrea-macos-8 | 1 | fe6dca34229d9db8f5be09f7dc4b99c2de9ee44e | unmeasured | 2026-11-27T07:14:14Z | 1 | passed | 1224.4 | 24.0 | 1291.0 | https://github.com/boringcache/benchmarks/actions/runs/45956768361 |
@@ -40,8 +40,8 @@
 | cargo | ferrum-fuzz | boringcache-cargo | github-26 | 525 | d23c1f9cc16573ee7c982d735d7ffc1960c96128 | 1.50.2 | 2026-12-04T23:12:13Z | 1 | passed | 1233.704 | 2.0 | 1354.0 | https://github.com/boringcache/benchmarks/actions/runs/47444384546 |
 | cargo | ferrum-fuzz | boringcache-cargo-plus | github-26 | 525 | d23c1f9cc16573ee7c982d735d7ffc1960c96128 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 2026-12-04T23:12:30Z | 1 | passed | 1928.177 | 2.0 | 2065.0 | https://github.com/boringcache/benchmarks/actions/runs/47444384546 |
 | cargo | ferrum-fuzz | gha-plus | github-26 | 525 | d23c1f9cc16573ee7c982d735d7ffc1960c96128 | unmeasured | 2026-12-04T23:12:32Z | 1 | passed | 1003.985 | 2.0 | 1144.0 | https://github.com/boringcache/benchmarks/actions/runs/47444384546 |
-| cargo | greptimedb | boringcache-cargo-plus | github | 130 | e52013ac0a89ace155f371aa367e72894eaa96a8 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 2026-12-04T23:11:04Z | 1 | passed | 3161.431 | 3.0 | 3186.0 | https://github.com/boringcache/benchmarks/actions/runs/47444388548 |
-| cargo | greptimedb-runner | boringcache-cargo-plus | github | 130 | e52013ac0a89ace155f371aa367e72894eaa96a8 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 2026-12-04T23:11:23Z | 1 | passed | 2370.829 | 3.0 | 2419.0 | https://github.com/boringcache/benchmarks/actions/runs/47444391943 |
+| cargo | greptimedb | boringcache-cargo-plus | github | 131 | bf4d317bed207abff9b09fb2386de40bd42ee76d | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 2026-12-05T00:26:21Z | 1 | passed | 2524.106 | 1.0 | 2544.0 | https://github.com/boringcache/benchmarks/actions/runs/47454191641 |
+| cargo | greptimedb-runner | boringcache-cargo-plus | github | 131 | bf4d317bed207abff9b09fb2386de40bd42ee76d | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 2026-12-05T00:26:52Z | 1 | passed | 3284.484 | 2.0 | 3338.0 | https://github.com/boringcache/benchmarks/actions/runs/47454194954 |
 | cargo | nushell | boringcache-cargo | github | 169 | b707d49b1883663bceacafa42f4a201081429b95 | 1.50.2 | 2026-12-04T18:27:10Z | 1 | passed | 442.117 | 2.0 | 470.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
 | cargo | nushell | boringcache-cargo | macos | 169 | b707d49b1883663bceacafa42f4a201081429b95 | 1.50.2 | 2026-12-04T18:27:32Z | 1 | passed | 984.066 | 3.0 | 1046.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
 | cargo | nushell | boringcache-cargo | windows | 169 | b707d49b1883663bceacafa42f4a201081429b95 | 1.50.2 | 2026-12-04T18:28:19Z | 1 | passed | 1307.655 | 2.0 | 1418.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
@@ -54,21 +54,21 @@
 | cargo | nushell | gha-plus | github | 169 | b707d49b1883663bceacafa42f4a201081429b95 | unmeasured | 2026-12-04T18:27:14Z | 1 | passed | 494.736 | 2.0 | 530.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
 | cargo | nushell | gha-plus | macos | 169 | b707d49b1883663bceacafa42f4a201081429b95 | unmeasured | 2026-12-04T18:27:29Z | 1 | passed | 831.66 | 4.0 | 882.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
 | cargo | nushell | gha-plus | windows | 169 | b707d49b1883663bceacafa42f4a201081429b95 | unmeasured | 2026-12-04T18:28:15Z | 1 | passed | 1340.392 | 3.0 | 1445.0 | https://github.com/boringcache/benchmarks/actions/runs/47397567466 |
-| cargo | posthog-mcp | boringcache-cargo | github | 544 | 33a8dcbaf13f73b5efd059e6f0de744761a3d4ae | 1.50.2 | 2026-12-05T00:27:29Z | 1 | passed | 112.24 | 2.0 | 189.0 | https://github.com/boringcache/benchmarks/actions/runs/47454200422 |
-| cargo | posthog-mcp | boringcache-cargo-plus | github | 544 | 33a8dcbaf13f73b5efd059e6f0de744761a3d4ae | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 2026-12-05T00:27:23Z | 1 | passed | 53.111 | 2.0 | 127.0 | https://github.com/boringcache/benchmarks/actions/runs/47454200422 |
-| cargo | posthog-mcp | gha | github | 544 | 33a8dcbaf13f73b5efd059e6f0de744761a3d4ae | unmeasured | 2026-12-05T00:27:17Z | 1 | passed | 201.584 | 2.0 | 270.0 | https://github.com/boringcache/benchmarks/actions/runs/47454200422 |
-| cargo | posthog-mcp | gha-plus | github | 544 | 33a8dcbaf13f73b5efd059e6f0de744761a3d4ae | unmeasured | 2026-12-05T00:27:10Z | 1 | passed | 31.196 | 2.0 | 90.0 | https://github.com/boringcache/benchmarks/actions/runs/47454200422 |
+| cargo | posthog-mcp | boringcache-cargo | github | 546 | bf50e80fedcb9acfba309cb3b8d356a09645585b | 1.50.2 | 2026-12-05T01:13:38Z | 1 | passed | 113.171 | 1.0 | 184.0 | https://github.com/boringcache/benchmarks/actions/runs/47459651978 |
+| cargo | posthog-mcp | boringcache-cargo-plus | github | 546 | bf50e80fedcb9acfba309cb3b8d356a09645585b | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 2026-12-05T01:13:37Z | 1 | passed | 47.029 | 2.0 | 115.0 | https://github.com/boringcache/benchmarks/actions/runs/47459651978 |
+| cargo | posthog-mcp | gha | github | 546 | bf50e80fedcb9acfba309cb3b8d356a09645585b | unmeasured | 2026-12-05T01:13:25Z | 1 | passed | 137.401 | 1.0 | 193.0 | https://github.com/boringcache/benchmarks/actions/runs/47459651978 |
+| cargo | posthog-mcp | gha-plus | github | 546 | bf50e80fedcb9acfba309cb3b8d356a09645585b | unmeasured | 2026-12-05T01:13:32Z | 1 | passed | 38.603 | 2.0 | 102.0 | https://github.com/boringcache/benchmarks/actions/runs/47459651978 |
 | cargo | qdrant | boringcache-cargo | github | 87 | be91894f840160dc9db02c1369d5b69ce9e7d43e | 1.50.2 | 2026-12-05T00:26:34Z | 1 | passed | 288.46 | 2.0 | 329.0 | https://github.com/boringcache/benchmarks/actions/runs/47454203980 |
 | cargo | qdrant | boringcache-cargo-plus | github | 87 | be91894f840160dc9db02c1369d5b69ce9e7d43e | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 2026-12-05T00:26:44Z | 1 | passed | 199.624 | 3.0 | 252.0 | https://github.com/boringcache/benchmarks/actions/runs/47454203980 |
 | cargo | qdrant | gha | github | 87 | be91894f840160dc9db02c1369d5b69ce9e7d43e | unmeasured | 2026-12-05T00:26:39Z | 1 | passed | 266.729 | 2.0 | 313.0 | https://github.com/boringcache/benchmarks/actions/runs/47454203980 |
 | cargo | qdrant | gha-plus | github | 87 | be91894f840160dc9db02c1369d5b69ce9e7d43e | unmeasured | 2026-12-05T00:27:01Z | 1 | passed | 232.841 | 3.0 | 304.0 | https://github.com/boringcache/benchmarks/actions/runs/47454203980 |
-| cargo | zed | boringcache-cargo | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | 1.50.2 | 2026-12-04T23:14:14Z | 1 | passed | 2305.225 | 2.0 | 2515.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | boringcache-cargo-plus | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 2026-12-04T23:13:39Z | 1 | passed | 2212.085 | 3.0 | 2387.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | depot-cache | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | unmeasured | 2026-12-04T23:13:59Z | 1 | failed | unmeasured | 3.0 | 195.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | gha | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | unmeasured | 2026-12-04T23:14:03Z | 1 | passed | 2274.192 | 3.0 | 2474.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | gha-plus | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | unmeasured | 2026-12-04T23:12:56Z | 1 | passed | 1823.823 | 2.0 | 1955.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | kache | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | unmeasured | 2026-12-04T23:12:43Z | 1 | passed | 2109.022 | 3.0 | 2227.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
-| cargo | zed | mbx | github | 344 | d21ee128d0220ded9d88b66ebe783b3950dcb89a | unmeasured | 2026-12-04T23:13:43Z | 1 | passed | 2077.092 | 4.0 | 2254.0 | https://github.com/boringcache/benchmarks/actions/runs/47444398532 |
+| cargo | zed | boringcache-cargo | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | 1.50.2 | 2026-12-05T00:28:09Z | 1 | passed | 1559.189 | 2.0 | 1678.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | boringcache-cargo-plus | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 2026-12-05T00:28:16Z | 1 | passed | 2240.217 | 3.0 | 2366.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | depot-cache | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | unmeasured | 2026-12-05T00:29:37Z | 1 | failed | unmeasured | 2.0 | 207.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | gha | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | unmeasured | 2026-12-05T00:28:19Z | 1 | passed | 2022.856 | 2.0 | 2153.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | gha-plus | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | unmeasured | 2026-12-05T00:28:42Z | 1 | passed | 2152.307 | 2.0 | 2305.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | kache | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | unmeasured | 2026-12-05T00:28:11Z | 1 | passed | 2359.006 | 2.0 | 2482.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
+| cargo | zed | mbx | github | 345 | 76de8c16600ce7f21da4f74d3b6ac05ef759a08e | unmeasured | 2026-12-05T00:30:03Z | 1 | passed | 2309.015 | 2.0 | 2543.0 | https://github.com/boringcache/benchmarks/actions/runs/47454207710 |
 | ccache | llvm | boringcache-ccache | github-26 | 368 | ebc70b6a8c609b995576943744d5b2e9dce46526 | 1.50.2 | 2026-12-04T23:12:30Z | 1 | passed | 745.974 | 2.0 | 842.0 | https://github.com/boringcache/benchmarks/actions/runs/47444402174 |
 | ccache | llvm | gha | github-26 | 368 | ebc70b6a8c609b995576943744d5b2e9dce46526 | unmeasured | 2026-12-04T23:12:28Z | 1 | passed | 422.631 | 2.0 | 516.0 | https://github.com/boringcache/benchmarks/actions/runs/47444402174 |
 | ccache | obs-studio | boringcache-ccache | github-26 | 105 | d6101e1a8a38447f10eddc434c30f347ea827452 | 1.50.2 | 2026-12-03T20:32:09Z | 1 | passed | 90.8 | 3.0 | 320.0 | https://github.com/boringcache/benchmarks/actions/runs/47196142057 |
@@ -87,8 +87,8 @@
 | docker | chroma | ghcr | github-arm | 19 | de23e66316caa9edbc571427c9d9e617a8abf458 | unmeasured | 2026-11-28T03:12:46Z | 1 | passed | 3479.574 | 5.0 | 3533.0 | https://github.com/boringcache/benchmarks/actions/runs/46101648382 |
 | docker | chroma-release | blacksmith-builder | blacksmith-arm-16 | 5 | de23e66316caa9edbc571427c9d9e617a8abf458 | unmeasured | 2026-11-28T20:25:12Z | 1 | passed | 975.643 | 8.0 | 1011.0 | https://github.com/boringcache/benchmarks/actions/runs/46186160431 |
 | docker | chroma-release | boringcache-docker-plus | github-arm | 5 | de23e66316caa9edbc571427c9d9e617a8abf458 | 1.48.2 | 2026-11-28T20:24:55Z | 1 | passed | 3127.034 | 4.0 | 3148.0 | https://github.com/boringcache/benchmarks/actions/runs/46186160431 |
-| docker | dify | boringcache-docker-plus | github | 261 | f12b07a2a8470d41aa644180f90fe1193c50422e | 1.50.2 | 2026-12-04T23:39:31Z | 1 | passed | 156.079 | 2.0 | 198.0 | https://github.com/boringcache/benchmarks/actions/runs/47448222699 |
-| docker | dify | gha-plus | github | 261 | f12b07a2a8470d41aa644180f90fe1193c50422e | unmeasured | 2026-12-04T23:39:36Z | 1 | passed | 896.005 | 2.0 | 1008.0 | https://github.com/boringcache/benchmarks/actions/runs/47448222699 |
+| docker | dify | boringcache-docker-plus | github | 263 | 0bf255698c3e919757cea53df2fc517e11cb869b | 1.50.2 | 2026-12-05T00:50:23Z | 1 | passed | 16.754 | 2.0 | 46.0 | https://github.com/boringcache/benchmarks/actions/runs/47457049505 |
+| docker | dify | gha-plus | github | 263 | 0bf255698c3e919757cea53df2fc517e11cb869b | unmeasured | 2026-12-05T00:50:34Z | 1 | passed | 478.211 | 2.0 | 556.0 | https://github.com/boringcache/benchmarks/actions/runs/47457049505 |
 | docker | discourse | boringcache-docker | github | 34 | e00572d3e3de9768dd609c1a35ee93cd40e7c8e5 | 1.48.2 | 2026-11-26T15:51:31Z | 1 | passed | 272.364 | 2.0 | 293.0 | https://github.com/boringcache/benchmarks/actions/runs/45853039199 |
 | docker | discourse | boringcache-docker | github-arm | 34 | e00572d3e3de9768dd609c1a35ee93cd40e7c8e5 | 1.48.2 | 2026-11-26T15:51:31Z | 1 | passed | 290.385 | 4.0 | 309.0 | https://github.com/boringcache/benchmarks/actions/runs/45853039199 |
 | docker | discourse | gha-bake | github | 34 | e00572d3e3de9768dd609c1a35ee93cd40e7c8e5 | unmeasured | 2026-11-26T15:51:38Z | 1 | passed | 376.841 | 2.0 | 451.0 | https://github.com/boringcache/benchmarks/actions/runs/45853039199 |
@@ -109,17 +109,17 @@
 | docker | duckgres | gha | github-arm | 22 | e0f0e42043600d934bff2627071aab18531f7f02 | unmeasured | 2026-11-23T17:51:50Z | 1 | passed | 368.478 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45231989455 |
 | docker | duckgres | ghcr | github | 22 | e0f0e42043600d934bff2627071aab18531f7f02 | unmeasured | 2026-11-23T17:51:58Z | 1 | passed | 273.002 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45231989455 |
 | docker | duckgres | ghcr | github-arm | 22 | e0f0e42043600d934bff2627071aab18531f7f02 | unmeasured | 2026-11-23T17:51:55Z | 1 | passed | 208.199 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45231989455 |
-| docker | euro-office | boringcache-docker | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | 1.50.2 | 2026-12-04T22:52:58Z | 1 | failed | unmeasured | 2.0 | 2625.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office | gha-bake-euro-office | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T22:53:12Z | 1 | failed | unmeasured | 2.0 | 2873.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office | ghcr-bake-euro-office | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T22:53:05Z | 1 | failed | unmeasured | 3.0 | 3537.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office-cache | boringcache-docker-plus | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | 1.50.2 | 2026-12-04T23:23:00Z | 1 | failed | unmeasured | 2.0 | 1878.0 | https://github.com/boringcache/benchmarks/actions/runs/47446015354 |
-| docker | euro-office-cache | ghcr-bake-euro-office | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T23:23:14Z | 1 | failed | unmeasured | 2.0 | 2512.0 | https://github.com/boringcache/benchmarks/actions/runs/47446015354 |
-| docker | euro-office-cache | ghcr-bake-euro-office-plus | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T23:23:03Z | 1 | failed | unmeasured | 1.0 | 3103.0 | https://github.com/boringcache/benchmarks/actions/runs/47446015354 |
-| docker | euro-office-core | boringcache-docker | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | 1.50.2 | 2026-12-04T22:52:28Z | 1 | passed | 69.248 | 2.0 | 99.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office-core | boringcache-docker-plus | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | 1.50.2 | 2026-12-04T22:52:31Z | 1 | passed | 83.588 | 3.0 | 117.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office-core | gha | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T22:52:35Z | 1 | passed | 55.574 | 2.0 | 95.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office-core | gha-plus | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T22:52:37Z | 1 | passed | 282.972 | 4.0 | 335.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
-| docker | euro-office-core | ghcr | github | 101 | d69d00a333d1f7003ae615295fa1b0ed7fabfed5 | unmeasured | 2026-12-04T22:52:32Z | 1 | passed | 53.224 | 2.0 | 89.0 | https://github.com/boringcache/benchmarks/actions/runs/47441729798 |
+| docker | euro-office | boringcache-docker | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | 1.50.2 | 2026-12-05T00:27:32Z | 1 | failed | unmeasured | 2.0 | 3186.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office | gha-bake-euro-office | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:56Z | 1 | failed | unmeasured | 2.0 | 3376.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office | ghcr-bake-euro-office | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:22Z | 1 | failed | unmeasured | 1.0 | 2953.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office-cache | boringcache-docker-plus | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | 1.50.2 | 2026-12-05T00:27:01Z | 1 | failed | unmeasured | 3.0 | 1957.0 | https://github.com/boringcache/benchmarks/actions/runs/47454218145 |
+| docker | euro-office-cache | ghcr-bake-euro-office | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:19Z | 1 | failed | unmeasured | 3.0 | 3263.0 | https://github.com/boringcache/benchmarks/actions/runs/47454218145 |
+| docker | euro-office-cache | ghcr-bake-euro-office-plus | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:22Z | 1 | failed | unmeasured | 3.0 | 3127.0 | https://github.com/boringcache/benchmarks/actions/runs/47454218145 |
+| docker | euro-office-core | boringcache-docker | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | 1.50.2 | 2026-12-05T00:26:56Z | 1 | passed | 69.601 | 2.0 | 100.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office-core | boringcache-docker-plus | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | 1.50.2 | 2026-12-05T00:27:02Z | 1 | passed | 83.523 | 2.0 | 120.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office-core | gha | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:08Z | 1 | passed | 89.601 | 2.0 | 134.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office-core | gha-plus | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:02Z | 1 | passed | 274.354 | 1.0 | 325.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
+| docker | euro-office-core | ghcr | github | 102 | c9d03915031090fda607ddd861a04a65a4681651 | unmeasured | 2026-12-05T00:27:08Z | 1 | passed | 57.68 | 2.0 | 101.0 | https://github.com/boringcache/benchmarks/actions/runs/47454214768 |
 | docker | firecrawl | boringcache-docker | github | 42 | 60e708c9588cdd027f24cd1b6de29abc0c6c3cb0 | 1.50.2 | 2026-12-04T21:11:04Z | 1 | passed | 64.969 | 2.0 | 95.0 | https://github.com/boringcache/benchmarks/actions/runs/47425827715 |
 | docker | firecrawl | boringcache-docker | github-arm | 42 | 60e708c9588cdd027f24cd1b6de29abc0c6c3cb0 | 1.50.2 | 2026-12-04T21:10:59Z | 1 | passed | 60.436 | 4.0 | 83.0 | https://github.com/boringcache/benchmarks/actions/runs/47425827715 |
 | docker | firecrawl | boringcache-docker-plus | github | 42 | 60e708c9588cdd027f24cd1b6de29abc0c6c3cb0 | 1.50.2 | 2026-12-04T21:11:01Z | 1 | passed | 86.856 | 2.0 | 113.0 | https://github.com/boringcache/benchmarks/actions/runs/47425827715 |
@@ -136,16 +136,16 @@
 | docker | gram | boringcache-docker | github | 76 | e3bc5059ea255b1682978d197e15457a90c3ab7d | 1.48.2 | 2026-11-28T22:51:46Z | 1 | passed | 15.024 | 3.0 | 55.0 | https://github.com/boringcache/benchmarks/actions/runs/46198618184 |
 | docker | gram | gha | github | 76 | e3bc5059ea255b1682978d197e15457a90c3ab7d | unmeasured | 2026-11-28T22:51:54Z | 1 | passed | 9.329 | 4.0 | 58.0 | https://github.com/boringcache/benchmarks/actions/runs/46198618184 |
 | docker | gram | ghcr | github | 76 | e3bc5059ea255b1682978d197e15457a90c3ab7d | unmeasured | 2026-11-28T22:51:47Z | 1 | passed | 4.943 | 3.0 | 45.0 | https://github.com/boringcache/benchmarks/actions/runs/46198618184 |
-| docker | hermes | boringcache-docker | github | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | 1.50.2 | 2026-12-05T00:26:56Z | 1 | passed | 163.004 | 2.0 | 194.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | boringcache-docker | github-arm | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | 1.50.2 | 2026-12-05T00:26:55Z | 1 | passed | 115.005 | 4.0 | 144.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | boringcache-docker-plus | github | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | 1.50.2 | 2026-12-05T00:26:53Z | 1 | passed | 143.642 | 2.0 | 173.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | boringcache-docker-plus | github-arm | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | 1.50.2 | 2026-12-05T00:26:55Z | 1 | passed | 117.795 | 4.0 | 149.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | gha | github | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:04Z | 1 | passed | 291.785 | 2.0 | 352.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | gha | github-arm | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:02Z | 1 | passed | 196.807 | 4.0 | 243.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | gha-plus | github | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:06Z | 1 | passed | 349.177 | 2.0 | 424.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | gha-plus | github-arm | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:03Z | 1 | passed | 346.1 | 4.0 | 478.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | ghcr | github | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:02Z | 1 | passed | 194.585 | 2.0 | 265.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
-| docker | hermes | ghcr | github-arm | 527 | 998f1ef7f9fe3470673c57287c2f4767d1a5d7fe | unmeasured | 2026-12-05T00:27:01Z | 1 | passed | 172.115 | 4.0 | 217.0 | https://github.com/boringcache/benchmarks/actions/runs/47454221807 |
+| docker | hermes | boringcache-docker | github | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | 1.50.2 | 2026-12-05T01:12:49Z | 1 | passed | 95.663 | 3.0 | 128.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | boringcache-docker | github-arm | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | 1.50.2 | 2026-12-05T01:12:53Z | 1 | passed | 78.384 | 5.0 | 114.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | boringcache-docker-plus | github | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | 1.50.2 | 2026-12-05T01:12:45Z | 1 | passed | 94.777 | 3.0 | 124.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | boringcache-docker-plus | github-arm | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | 1.50.2 | 2026-12-05T01:12:48Z | 1 | passed | 80.477 | 5.0 | 111.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | gha | github | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:13:04Z | 1 | passed | 131.05 | 4.0 | 195.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | gha | github-arm | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:12:47Z | 1 | passed | 105.701 | 5.0 | 155.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | gha-plus | github | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:12:47Z | 1 | passed | 205.81 | 2.0 | 284.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | gha-plus | github-arm | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:12:48Z | 1 | passed | 225.077 | 5.0 | 330.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | ghcr | github | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:12:47Z | 1 | passed | 108.455 | 3.0 | 148.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
+| docker | hermes | ghcr | github-arm | 529 | b08c37ff404105e31740aa7e705b2555b25b9fb7 | unmeasured | 2026-12-05T01:12:48Z | 1 | passed | 97.242 | 5.0 | 132.0 | https://github.com/boringcache/benchmarks/actions/runs/47459660805 |
 | docker | honeybeepf-llm | boringcache-docker | github | 47 | a3c232b4aca5b4acd400d7d09da7e4b552626f9d | 1.50.2 | 2026-12-03T21:52:30Z | 1 | passed | 227.651 | 2.0 | 246.0 | https://github.com/boringcache/benchmarks/actions/runs/47211112880 |
 | docker | honeybeepf-llm | boringcache-docker-plus | github | 47 | a3c232b4aca5b4acd400d7d09da7e4b552626f9d | 1.50.2 | 2026-12-03T21:52:30Z | 1 | passed | 76.306 | 2.0 | 94.0 | https://github.com/boringcache/benchmarks/actions/runs/47211112880 |
 | docker | honeybeepf-llm | gha | github | 47 | a3c232b4aca5b4acd400d7d09da7e4b552626f9d | unmeasured | 2026-12-03T21:52:40Z | 1 | passed | 475.637 | 2.0 | 513.0 | https://github.com/boringcache/benchmarks/actions/runs/47211112880 |
@@ -179,26 +179,26 @@
 | docker | immich-base-images | gha-plus | github | 30 | 4a477e8fd23c374031212734868c9ed4f0eb3b35 | unmeasured | 2026-12-04T21:37:47Z | 1 | passed | 56.277 | 2.0 | 88.0 | https://github.com/boringcache/benchmarks/actions/runs/47430241920 |
 | docker | immich-base-images | ghcr | github | 30 | 4a477e8fd23c374031212734868c9ed4f0eb3b35 | unmeasured | 2026-12-04T21:37:40Z | 1 | passed | 824.216 | 2.0 | 851.0 | https://github.com/boringcache/benchmarks/actions/runs/47430241920 |
 | docker | immich-base-images | ghcr | github-arm | 30 | 4a477e8fd23c374031212734868c9ed4f0eb3b35 | unmeasured | 2026-12-04T21:37:45Z | 1 | passed | 513.096 | 5.0 | 540.0 | https://github.com/boringcache/benchmarks/actions/runs/47430241920 |
-| docker | infisical | boringcache-docker | github | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | 1.50.2 | 2026-12-04T23:52:19Z | 1 | passed | 58.9 | 2.0 | 114.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | boringcache-docker | github-arm | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | 1.50.2 | 2026-12-04T23:52:19Z | 1 | passed | 59.266 | 5.0 | 110.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | boringcache-docker-plus | github | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | 1.50.2 | 2026-12-04T23:52:16Z | 1 | passed | 63.497 | 2.0 | 114.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | boringcache-docker-plus | github-arm | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | 1.50.2 | 2026-12-04T23:52:25Z | 1 | passed | 62.313 | 5.0 | 120.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | gha | github | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:17Z | 1 | passed | 57.713 | 2.0 | 110.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | gha | github-arm | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:32Z | 1 | passed | 66.329 | 5.0 | 132.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | gha-plus | github | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:19Z | 1 | passed | 101.57 | 2.0 | 160.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | gha-plus | github-arm | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:21Z | 1 | passed | 67.5 | 5.0 | 121.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | ghcr | github | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:17Z | 1 | passed | 53.522 | 2.0 | 106.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | infisical | ghcr | github-arm | 113 | bcc9149557c3cfdc89ea53a3a78f2f16ee3c7560 | unmeasured | 2026-12-04T23:52:18Z | 1 | passed | 56.102 | 4.0 | 107.0 | https://github.com/boringcache/benchmarks/actions/runs/47449882265 |
-| docker | langfuse | boringcache-docker | github | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | 1.50.2 | 2026-12-04T23:51:48Z | 1 | passed | 382.462 | 2.0 | 411.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | boringcache-docker | github-arm | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | 1.50.2 | 2026-12-04T23:51:53Z | 1 | passed | 298.385 | 4.0 | 328.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | boringcache-docker-plus | github | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | 1.50.2 | 2026-12-04T23:51:44Z | 1 | passed | 157.099 | 2.0 | 180.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | boringcache-docker-plus | github-arm | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | 1.50.2 | 2026-12-04T23:51:53Z | 1 | passed | 155.71 | 4.0 | 186.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | gha | github | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:52:02Z | 1 | passed | 691.241 | 2.0 | 750.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | gha | github-arm | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:51:58Z | 1 | passed | 608.334 | 4.0 | 695.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | gha-plus | github | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:52:01Z | 1 | passed | 1449.342 | 2.0 | 1496.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | gha-plus | github-arm | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:51:52Z | 1 | passed | 1397.903 | 4.0 | 1439.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | ghcr | github | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:52:00Z | 1 | passed | 397.211 | 3.0 | 468.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
-| docker | langfuse | ghcr | github-arm | 183 | 87328dd40ca150d5916b98b6b2e6cba76414dfa1 | unmeasured | 2026-12-04T23:52:00Z | 1 | passed | 411.206 | 4.0 | 464.0 | https://github.com/boringcache/benchmarks/actions/runs/47449885604 |
+| docker | infisical | boringcache-docker | github | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | 1.50.2 | 2026-12-05T00:50:39Z | 1 | passed | 60.465 | 2.0 | 114.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | boringcache-docker | github-arm | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | 1.50.2 | 2026-12-05T00:50:47Z | 1 | passed | 50.013 | 4.0 | 109.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | boringcache-docker-plus | github | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | 1.50.2 | 2026-12-05T00:50:34Z | 1 | passed | 64.388 | 2.0 | 111.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | boringcache-docker-plus | github-arm | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | 1.50.2 | 2026-12-05T00:50:58Z | 1 | passed | 57.516 | 4.0 | 128.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | gha | github | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:42Z | 1 | passed | 56.607 | 2.0 | 114.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | gha | github-arm | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:43Z | 1 | passed | 48.095 | 4.0 | 103.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | gha-plus | github | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:44Z | 1 | passed | 100.927 | 2.0 | 160.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | gha-plus | github-arm | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:43Z | 1 | passed | 55.759 | 4.0 | 111.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | ghcr | github | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:38Z | 1 | passed | 54.18 | 2.0 | 106.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | infisical | ghcr | github-arm | 114 | bcaa9eb00f7635c55750b44591fcea2faa40797f | unmeasured | 2026-12-05T00:50:47Z | 1 | passed | 43.233 | 4.0 | 102.0 | https://github.com/boringcache/benchmarks/actions/runs/47457055693 |
+| docker | langfuse | boringcache-docker | github | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | 1.50.2 | 2026-12-05T00:26:49Z | 1 | passed | 372.246 | 2.0 | 406.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | boringcache-docker | github-arm | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | 1.50.2 | 2026-12-05T00:26:41Z | 1 | passed | 283.454 | 4.0 | 306.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | boringcache-docker-plus | github | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | 1.50.2 | 2026-12-05T00:26:43Z | 1 | passed | 220.411 | 2.0 | 249.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | boringcache-docker-plus | github-arm | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | 1.50.2 | 2026-12-05T00:26:42Z | 1 | passed | 168.747 | 4.0 | 192.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | gha | github | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:47Z | 1 | passed | 1375.545 | 2.0 | 1443.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | gha | github-arm | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:47Z | 1 | passed | 540.527 | 4.0 | 583.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | gha-plus | github | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:52Z | 1 | passed | 1553.724 | 3.0 | 1603.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | gha-plus | github-arm | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:47Z | 1 | passed | 1521.436 | 4.0 | 1561.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | ghcr | github | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:42Z | 1 | passed | 497.619 | 2.0 | 548.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
+| docker | langfuse | ghcr | github-arm | 184 | 6bf955033d0c084072fc1a93e022fcd77b5b1308 | unmeasured | 2026-12-05T00:26:51Z | 1 | passed | 405.653 | 4.0 | 492.0 | https://github.com/boringcache/benchmarks/actions/runs/47454226531 |
 | docker | langfuse-release | blacksmith-builder | blacksmith-arm-4 | 10 | 5ddd634f34e5b25e547deb6634cb381f27001073 | unmeasured | 2026-11-28T19:11:21Z | 1 | passed | 298.874 | 8.0 | 337.0 | https://github.com/boringcache/benchmarks/actions/runs/46179728848 |
 | docker | langfuse-release | boringcache-docker-plus | github-arm | 10 | 5ddd634f34e5b25e547deb6634cb381f27001073 | 1.48.2 | 2026-11-28T19:11:12Z | 1 | passed | 188.141 | 5.0 | 218.0 | https://github.com/boringcache/benchmarks/actions/runs/46179728848 |
 | docker | linkerd2 | boringcache-docker | github | 53 | 65d412d0f52e816b26db9a145db7c86c96652f81 | 1.50.2 | 2026-12-04T20:38:52Z | 1 | passed | 142.037 | 3.0 | 174.0 | https://github.com/boringcache/benchmarks/actions/runs/47420474366 |
@@ -221,26 +221,26 @@
 | docker | mastodon | ghcr | github-arm | 939 | 230877f62396a1fdc0b0f71fa6fd56a0f56e1ef8 | unmeasured | 2026-12-04T17:12:04Z | 1 | passed | 121.655 | 5.0 | 162.0 | https://github.com/boringcache/benchmarks/actions/runs/47384085176 |
 | docker | meilisearch | boringcache-docker-plus | github | 19 | 94a613c7958f3da90495a2950772392cd77ca247 | 1.50.2 | 2026-12-03T16:55:38Z | 1 | passed | 542.625 | 3.0 | 572.0 | https://github.com/boringcache/benchmarks/actions/runs/47156066827 |
 | docker | meilisearch | gha-plus | github | 19 | 94a613c7958f3da90495a2950772392cd77ca247 | unmeasured | 2026-12-03T16:55:47Z | 1 | passed | 890.665 | 2.0 | 955.0 | https://github.com/boringcache/benchmarks/actions/runs/47156066827 |
-| docker | n8n | boringcache-docker | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:31:12Z | 1 | passed | 143.765 | 2.0 | 410.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n | boringcache-docker | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:30:31Z | 1 | passed | 116.3 | 4.0 | 338.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n | gha | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:31:12Z | 1 | passed | 166.78 | 2.0 | 449.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n | gha | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:26Z | 1 | passed | 148.614 | 4.0 | 379.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n | ghcr | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:31:11Z | 1 | passed | 156.242 | 2.0 | 460.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n | ghcr | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:29:44Z | 1 | passed | 105.466 | 3.0 | 307.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | boringcache-docker | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:31:08Z | 1 | passed | 62.581 | 2.0 | 323.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | boringcache-docker | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:29:42Z | 1 | passed | 45.839 | 4.0 | 221.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | gha | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:31:34Z | 1 | passed | 85.22 | 1.0 | 392.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | gha | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:19Z | 1 | passed | 74.614 | 4.0 | 290.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | ghcr | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:31:16Z | 1 | passed | 75.955 | 2.0 | 360.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners | ghcr | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:24Z | 1 | passed | 67.251 | 4.0 | 287.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | boringcache-docker | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:31:08Z | 1 | passed | 99.074 | 2.0 | 361.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | boringcache-docker | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | 1.50.2 | 2026-12-05T00:29:31Z | 1 | passed | 65.61 | 4.0 | 228.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | gha | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:34Z | 1 | passed | 119.533 | 1.0 | 370.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | gha | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:19Z | 1 | passed | 127.435 | 4.0 | 345.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | ghcr | github | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:42Z | 1 | passed | 102.905 | 2.0 | 382.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | n8n-runners-distroless | ghcr | github-arm | 3568 | 2229860b575e9290c0dbf9206c3ad4e468182931 | unmeasured | 2026-12-05T00:30:16Z | 1 | passed | 106.666 | 4.0 | 320.0 | https://github.com/boringcache/benchmarks/actions/runs/47454230496 |
-| docker | onyx-devcontainer | boringcache-docker | github | 253 | 53d59125f8d08074e759d7f2d8d9bc26d6e95455 | 1.50.2 | 2026-12-05T00:26:30Z | 1 | passed | 12.228 | 2.0 | 42.0 | https://github.com/boringcache/benchmarks/actions/runs/47454234158 |
-| docker | onyx-devcontainer | ghcr-min | github | 253 | 53d59125f8d08074e759d7f2d8d9bc26d6e95455 | unmeasured | 2026-12-05T00:26:31Z | 1 | passed | 3.551 | 2.0 | 35.0 | https://github.com/boringcache/benchmarks/actions/runs/47454234158 |
+| docker | n8n | boringcache-docker | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:17:26Z | 1 | passed | 163.579 | 3.0 | 451.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n | boringcache-docker | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:16:31Z | 1 | passed | 120.217 | 5.0 | 351.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n | gha | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:17:03Z | 1 | passed | 180.028 | 3.0 | 481.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n | gha | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:17Z | 1 | passed | 146.908 | 4.0 | 377.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n | ghcr | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:17:27Z | 1 | passed | 153.329 | 2.0 | 464.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n | ghcr | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:59Z | 1 | passed | 140.687 | 5.0 | 453.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | boringcache-docker | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:17:04Z | 1 | passed | 67.33 | 2.0 | 334.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | boringcache-docker | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:15:49Z | 1 | passed | 44.732 | 4.0 | 232.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | gha | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:17:28Z | 1 | passed | 86.501 | 2.0 | 385.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | gha | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:16Z | 1 | passed | 77.984 | 4.0 | 298.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | ghcr | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:31Z | 1 | passed | 70.771 | 3.0 | 318.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners | ghcr | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:15:45Z | 1 | passed | 57.217 | 4.0 | 253.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | boringcache-docker | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:17:13Z | 1 | passed | 103.925 | 2.0 | 378.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | boringcache-docker | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | 1.50.2 | 2026-12-05T01:16:08Z | 1 | passed | 78.264 | 4.0 | 284.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | gha | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:48Z | 1 | passed | 158.082 | 2.0 | 431.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | gha | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:34Z | 1 | passed | 135.33 | 4.0 | 402.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | ghcr | github | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:17:29Z | 1 | passed | 134.895 | 4.0 | 448.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | n8n-runners-distroless | ghcr | github-arm | 3570 | 4233092c8cbe0d1fe60f5dee25627a28c1f1fbc5 | unmeasured | 2026-12-05T01:16:14Z | 1 | passed | 109.553 | 5.0 | 331.0 | https://github.com/boringcache/benchmarks/actions/runs/47459665921 |
+| docker | onyx-devcontainer | boringcache-docker | github | 255 | 7c1dbfc35a845404b71e9be50efb2055ede024bb | 1.50.2 | 2026-12-05T01:12:50Z | 1 | passed | 18.175 | 2.0 | 49.0 | https://github.com/boringcache/benchmarks/actions/runs/47459668826 |
+| docker | onyx-devcontainer | ghcr-min | github | 255 | 7c1dbfc35a845404b71e9be50efb2055ede024bb | unmeasured | 2026-12-05T01:12:59Z | 1 | passed | 5.179 | 3.0 | 44.0 | https://github.com/boringcache/benchmarks/actions/runs/47459668826 |
 | docker | opensovd | boringcache-docker | github | 10 | 5d8d4c063555ea3a28df11f14fbbc0f5fa7c5c3d | 1.45.0 | 2026-10-28T10:37:24Z | 1 | passed | 187.218 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40673476105 |
 | docker | opensovd | boringcache-docker-plus | github | 10 | 5d8d4c063555ea3a28df11f14fbbc0f5fa7c5c3d | 1.45.0 | 2026-10-28T10:37:28Z | 1 | passed | 188.534 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40673476105 |
 | docker | opensovd | gha | github | 10 | 5d8d4c063555ea3a28df11f14fbbc0f5fa7c5c3d | unmeasured | 2026-10-28T10:37:39Z | 1 | passed | 215.816 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/40673476105 |
@@ -255,16 +255,16 @@
 | docker | outline | gha-plus | github-arm | 102 | 43eca25a1e42cdd6aa5a643ffb8cab5c29fc257f | unmeasured | 2026-12-04T14:13:34Z | 1 | passed | 159.237 | 4.0 | 194.0 | https://github.com/boringcache/benchmarks/actions/runs/47351373469 |
 | docker | outline | ghcr | github | 102 | 43eca25a1e42cdd6aa5a643ffb8cab5c29fc257f | unmeasured | 2026-12-04T14:13:43Z | 1 | passed | 111.2 | 2.0 | 171.0 | https://github.com/boringcache/benchmarks/actions/runs/47351373469 |
 | docker | outline | ghcr | github-arm | 102 | 43eca25a1e42cdd6aa5a643ffb8cab5c29fc257f | unmeasured | 2026-12-04T14:13:29Z | 1 | passed | 82.45 | 4.0 | 118.0 | https://github.com/boringcache/benchmarks/actions/runs/47351373469 |
-| docker | posthog | boringcache-docker | github | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | 1.50.2 | 2026-12-04T23:25:51Z | 1 | passed | 1186.803 | 2.0 | 1666.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | boringcache-docker | github-arm | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | 1.50.2 | 2026-12-04T23:23:43Z | 1 | passed | 766.586 | 9.0 | 837.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | boringcache-docker-plus | github | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | 1.50.2 | 2026-12-04T23:24:34Z | 1 | passed | 1153.341 | 2.0 | 1280.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | boringcache-docker-plus | github-arm | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | 1.50.2 | 2026-12-04T23:23:33Z | 1 | passed | 906.144 | 5.0 | 968.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | gha | github | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:25:09Z | 1 | passed | 1353.054 | 2.0 | 1658.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | gha | github-arm | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:23:46Z | 1 | passed | 3049.911 | 5.0 | 3189.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | gha-plus | github | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:24:23Z | 1 | passed | 2443.721 | 2.0 | 2685.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | gha-plus | github-arm | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:23:31Z | 1 | passed | 2316.575 | 4.0 | 2454.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | ghcr | github | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:25:57Z | 1 | passed | 1570.977 | 2.0 | 1948.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
-| docker | posthog | ghcr | github-arm | 905 | febb14948d6d7ef945102d0b48dd08747fc76018 | unmeasured | 2026-12-04T23:23:32Z | 1 | passed | 980.27 | 4.0 | 1149.0 | https://github.com/boringcache/benchmarks/actions/runs/47446035495 |
+| docker | posthog | boringcache-docker | github | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | 1.50.2 | 2026-12-05T00:29:25Z | 1 | passed | 1130.121 | 2.0 | 1540.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | boringcache-docker | github-arm | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | 1.50.2 | 2026-12-05T00:27:26Z | 1 | passed | 826.179 | 5.0 | 878.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | boringcache-docker-plus | github | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | 1.50.2 | 2026-12-05T00:29:18Z | 1 | passed | 1185.407 | 3.0 | 1353.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | boringcache-docker-plus | github-arm | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | 1.50.2 | 2026-12-05T00:27:26Z | 1 | passed | 788.968 | 4.0 | 842.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | gha | github | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:28:57Z | 1 | passed | 1740.991 | 2.0 | 2036.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | gha | github-arm | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:27:25Z | 1 | passed | 1304.208 | 4.0 | 1402.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | gha-plus | github | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:28:31Z | 1 | passed | 3197.011 | 2.0 | 3367.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | gha-plus | github-arm | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:27:44Z | 1 | passed | 2216.701 | 4.0 | 2348.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | ghcr | github | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:28:40Z | 1 | passed | 1387.473 | 2.0 | 1654.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
+| docker | posthog | ghcr | github-arm | 906 | 3af3f507d93d602ba385ff772679305203d592c6 | unmeasured | 2026-12-05T00:27:36Z | 1 | passed | 1220.076 | 5.0 | 1475.0 | https://github.com/boringcache/benchmarks/actions/runs/47454238038 |
 | docker | posthog-runners | blacksmith-builder-plus | blacksmith-8 | 3 | 0562836ba812ee79531037302f9766ce34704024 | unmeasured | 2026-11-23T16:59:06Z | 1 | passed | 425.907 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45222321144 |
 | docker | posthog-runners | boringcache-docker-plus | blacksmith-8 | 3 | 0562836ba812ee79531037302f9766ce34704024 | 1.48.2 | 2026-11-23T16:59:08Z | 1 | passed | 586.474 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45222321144 |
 | docker | posthog-runners | boringcache-docker-plus | depot-8 | 3 | 0562836ba812ee79531037302f9766ce34704024 | 1.48.2 | 2026-11-23T16:59:42Z | 1 | passed | 703.134 | unmeasured | unmeasured | https://github.com/boringcache/benchmarks/actions/runs/45222321144 |
@@ -288,8 +288,8 @@
 | docker | semgrep | gha | github-arm | 45 | f769b01a94fbe8cb4f71bc71a6590f37c0596b0a | unmeasured | 2026-12-03T03:38:08Z | 1 | passed | 654.536 | 5.0 | 743.0 | https://github.com/boringcache/benchmarks/actions/runs/47028963151 |
 | docker | semgrep | gha-plus | github | 45 | f769b01a94fbe8cb4f71bc71a6590f37c0596b0a | unmeasured | 2026-12-03T03:38:08Z | 1 | passed | 919.063 | 2.0 | 982.0 | https://github.com/boringcache/benchmarks/actions/runs/47028963151 |
 | docker | semgrep | gha-plus | github-arm | 45 | f769b01a94fbe8cb4f71bc71a6590f37c0596b0a | unmeasured | 2026-12-03T03:38:08Z | 1 | passed | 595.592 | 4.0 | 648.0 | https://github.com/boringcache/benchmarks/actions/runs/47028963151 |
-| docker | trigger-dev | boringcache-docker-plus | github | 155 | b3881e530f02819881bc887bb255b1d1dead6b8a | 1.50.2 | 2026-12-04T23:38:55Z | 1 | failed | unmeasured | 2.0 | 362.0 | https://github.com/boringcache/benchmarks/actions/runs/47448241484 |
-| docker | trigger-dev | gha-plus | github | 155 | b3881e530f02819881bc887bb255b1d1dead6b8a | unmeasured | 2026-12-04T23:38:53Z | 1 | passed | 1072.275 | 2.0 | 1204.0 | https://github.com/boringcache/benchmarks/actions/runs/47448241484 |
+| docker | trigger-dev | boringcache-docker-plus | github | 156 | 4d81a3f9f88ab390509bf0704e94fa30d1bc6428 | 1.50.2 | 2026-12-05T00:26:43Z | 1 | failed | unmeasured | 3.0 | 293.0 | https://github.com/boringcache/benchmarks/actions/runs/47454245756 |
+| docker | trigger-dev | gha-plus | github | 156 | 4d81a3f9f88ab390509bf0704e94fa30d1bc6428 | unmeasured | 2026-12-05T00:26:54Z | 1 | passed | 1312.712 | 3.0 | 1528.0 | https://github.com/boringcache/benchmarks/actions/runs/47454245756 |
 | docker | uv | blacksmith-builder | blacksmith-16 | 10 | 9bf01bef71c76643290ca17635970076fab1bd0d | unmeasured | 2026-11-28T21:29:31Z | 1 | passed | 4.475 | 6.0 | 32.0 | https://github.com/boringcache/benchmarks/actions/runs/46191736535 |
 | docker | uv | boringcache-docker-plus | blacksmith-8 | 10 | 9bf01bef71c76643290ca17635970076fab1bd0d | 1.48.2 | 2026-11-28T21:29:31Z | 1 | passed | 10.001 | 6.0 | 38.0 | https://github.com/boringcache/benchmarks/actions/runs/46191736535 |
 | docker | uv | boringcache-docker-plus | github | 10 | 9bf01bef71c76643290ca17635970076fab1bd0d | 1.48.2 | 2026-11-28T21:29:28Z | 1 | passed | 19.947 | 3.0 | 48.0 | https://github.com/boringcache/benchmarks/actions/runs/46191736535 |
@@ -321,25 +321,25 @@
 | nx | storybook | depot-cache | github | 659 | 925c7d74b76dc291e1922eceafefe54af7dc2cde | unmeasured | 2026-12-04T13:38:52Z | 1 | failed | unmeasured | 2.0 | 70.0 | https://github.com/boringcache/benchmarks/actions/runs/47345590240 |
 | nx | storybook | gha | github | 659 | 925c7d74b76dc291e1922eceafefe54af7dc2cde | unmeasured | 2026-12-04T13:38:55Z | 1 | passed | 120.886 | 2.0 | 152.0 | https://github.com/boringcache/benchmarks/actions/runs/47345590240 |
 | nx | storybook | nx-cloud | github | 659 | 925c7d74b76dc291e1922eceafefe54af7dc2cde | unmeasured | 2026-12-04T13:38:48Z | 1 | passed | 67.812 | 2.0 | 90.0 | https://github.com/boringcache/benchmarks/actions/runs/47345590240 |
-| nx | twenty | boringcache-nx | github | 320 | 5f614a3b774ad8397f4be7ddcbf53e6f1dafbe1b | 1.50.2 | 2026-12-05T00:29:52Z | 1 | passed | 323.786 | 3.0 | 510.0 | https://github.com/boringcache/benchmarks/actions/runs/47454258104 |
-| nx | twenty | gha | github | 320 | 5f614a3b774ad8397f4be7ddcbf53e6f1dafbe1b | unmeasured | 2026-12-05T00:29:47Z | 1 | passed | 428.177 | 3.0 | 609.0 | https://github.com/boringcache/benchmarks/actions/runs/47454258104 |
+| nx | twenty | boringcache-nx | github | 322 | 7246809f835e4cfea4e7faec28fc0e482a8c2552 | 1.50.2 | 2026-12-05T01:15:12Z | 1 | passed | 58.889 | 2.0 | 240.0 | https://github.com/boringcache/benchmarks/actions/runs/47459675142 |
+| nx | twenty | gha | github | 322 | 7246809f835e4cfea4e7faec28fc0e482a8c2552 | unmeasured | 2026-12-05T01:14:55Z | 1 | passed | 283.783 | 2.0 | 446.0 | https://github.com/boringcache/benchmarks/actions/runs/47459675142 |
 | pants | backend-ai | boringcache-pants | github | 100 | 927460a1b73a14ab9bf66469bcc6f6a064fb0a27 | 1.50.2 | 2026-12-04T08:28:57Z | 1 | passed | 167.194 | 2.0 | 209.0 | https://github.com/boringcache/benchmarks/actions/runs/47297650614 |
 | pants | backend-ai | depot-cache | github | 100 | 927460a1b73a14ab9bf66469bcc6f6a064fb0a27 | unmeasured | 2026-12-04T08:28:53Z | 1 | passed | 145.296 | 2.0 | 184.0 | https://github.com/boringcache/benchmarks/actions/runs/47297650614 |
 | pants | backend-ai | nativelink | github | 100 | 927460a1b73a14ab9bf66469bcc6f6a064fb0a27 | unmeasured | 2026-12-04T08:28:52Z | 1 | failed | unmeasured | 2.0 | 113.0 | https://github.com/boringcache/benchmarks/actions/runs/47297650614 |
 | run | appsmith | boringcache-run | github | 30 | c15a27bc4f65be1d86e4af8186fcf9618a0ad058 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 2026-12-03T23:29:10Z | 1 | passed | 157.012 | 2.0 | 268.0 | https://github.com/boringcache/benchmarks/actions/runs/47227331550 |
 | run | appsmith | gha | github | 30 | c15a27bc4f65be1d86e4af8186fcf9618a0ad058 | unmeasured | 2026-12-03T23:29:44Z | 1 | passed | 185.079 | 3.0 | 330.0 | https://github.com/boringcache/benchmarks/actions/runs/47227331550 |
-| run | greptimedb | boringcache-run | github | 127 | 39c6d4fd896ab531417fea1070d4348e144a44f9 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 2026-12-04T23:11:13Z | 1 | passed | 3288.69 | 2.0 | 3317.0 | https://github.com/boringcache/benchmarks/actions/runs/47444424482 |
-| run | greptimedb | gha | github | 127 | 39c6d4fd896ab531417fea1070d4348e144a44f9 | unmeasured | 2026-12-04T23:11:09Z | 1 | passed | 2623.293 | 2.0 | 2646.0 | https://github.com/boringcache/benchmarks/actions/runs/47444424482 |
-| run | greptimedb-runner | boringcache-run | github | 128 | 4b205bc0f023781f2fcdf538f636d44052be4cfd | 1.50.2 --profile=build --no-git --fail-on-cache-error | 2026-12-04T23:11:37Z | 1 | passed | 3012.111 | 2.0 | 3068.0 | https://github.com/boringcache/benchmarks/actions/runs/47444428684 |
-| run | greptimedb-runner | gha | github | 128 | 4b205bc0f023781f2fcdf538f636d44052be4cfd | unmeasured | 2026-12-04T23:11:21Z | 1 | passed | 2505.221 | 2.0 | 2545.0 | https://github.com/boringcache/benchmarks/actions/runs/47444428684 |
+| run | greptimedb | boringcache-run | github | 128 | 4b205bc0f023781f2fcdf538f636d44052be4cfd | 1.50.2 --profile=build --no-git --fail-on-cache-error | 2026-12-05T00:27:03Z | 1 | passed | 2150.393 | 3.0 | 2183.0 | https://github.com/boringcache/benchmarks/actions/runs/47454261207 |
+| run | greptimedb | gha | github | 128 | 4b205bc0f023781f2fcdf538f636d44052be4cfd | unmeasured | 2026-12-05T00:27:03Z | 1 | passed | 3192.668 | 3.0 | 3225.0 | https://github.com/boringcache/benchmarks/actions/runs/47454261207 |
+| run | greptimedb-runner | boringcache-run | github | 129 | 3a1d0d110f44516d35dfb32b3f23d4dd48ea598e | 1.50.2 --profile=build --no-git --fail-on-cache-error | 2026-12-05T00:27:33Z | 1 | passed | 3129.388 | 3.0 | 3182.0 | https://github.com/boringcache/benchmarks/actions/runs/47454264603 |
+| run | greptimedb-runner | gha | github | 129 | 3a1d0d110f44516d35dfb32b3f23d4dd48ea598e | unmeasured | 2026-12-05T00:27:24Z | 1 | passed | 3000.318 | 2.0 | 3041.0 | https://github.com/boringcache/benchmarks/actions/runs/47454264603 |
 | sbt | lila | boringcache-sbt | github | 1060 | 7170e95cab984e2f91b3a439463797754fe1a515 | 1.50.2 | 2026-12-04T08:53:06Z | 1 | passed | 148.003 | 3.0 | 201.0 | https://github.com/boringcache/benchmarks/actions/runs/47301183599 |
 | sbt | lila | gha | github | 1060 | 7170e95cab984e2f91b3a439463797754fe1a515 | unmeasured | 2026-12-04T08:53:05Z | 1 | passed | 137.94 | 3.0 | 190.0 | https://github.com/boringcache/benchmarks/actions/runs/47301183599 |
 | sbt | play | boringcache-sbt | github | 111 | 3312bd19fd65b625d84f1522336af2fdb5110199 | 1.50.2 | 2026-12-03T11:30:16Z | 1 | passed | 69.982 | 3.0 | 108.0 | https://github.com/boringcache/benchmarks/actions/runs/47096308942 |
 | sbt | play | gha | github | 111 | 3312bd19fd65b625d84f1522336af2fdb5110199 | unmeasured | 2026-12-03T11:30:13Z | 1 | passed | 49.987 | 2.0 | 86.0 | https://github.com/boringcache/benchmarks/actions/runs/47096308942 |
-| turbo | n8n | boringcache-turbo | github | 3620 | c85e075d6fd918e7008d1461020bc5fb53e2d3f7 | 1.50.2 | 2026-12-05T00:27:09Z | 1 | passed | 78.171 | 2.0 | 113.0 | https://github.com/boringcache/benchmarks/actions/runs/47454267593 |
-| turbo | n8n | depot-cache | github | 3620 | c85e075d6fd918e7008d1461020bc5fb53e2d3f7 | unmeasured | 2026-12-05T00:27:06Z | 1 | passed | 188.061 | 2.0 | 219.0 | https://github.com/boringcache/benchmarks/actions/runs/47454267593 |
-| turbo | n8n | gha | github | 3620 | c85e075d6fd918e7008d1461020bc5fb53e2d3f7 | unmeasured | 2026-12-05T00:27:14Z | 1 | passed | 246.58 | 3.0 | 289.0 | https://github.com/boringcache/benchmarks/actions/runs/47454267593 |
-| turbo | n8n | vercel | github | 3620 | c85e075d6fd918e7008d1461020bc5fb53e2d3f7 | unmeasured | 2026-12-05T00:27:11Z | 1 | passed | 81.654 | 2.0 | 121.0 | https://github.com/boringcache/benchmarks/actions/runs/47454267593 |
+| turbo | n8n | boringcache-turbo | github | 3622 | d9bcfe6cffbfd9f768444117e02b2921fe4487b9 | 1.50.2 | 2026-12-05T01:13:28Z | 1 | passed | 194.848 | 2.0 | 246.0 | https://github.com/boringcache/benchmarks/actions/runs/47459677746 |
+| turbo | n8n | depot-cache | github | 3622 | d9bcfe6cffbfd9f768444117e02b2921fe4487b9 | unmeasured | 2026-12-05T01:13:31Z | 1 | passed | 182.039 | 2.0 | 237.0 | https://github.com/boringcache/benchmarks/actions/runs/47459677746 |
+| turbo | n8n | gha | github | 3622 | d9bcfe6cffbfd9f768444117e02b2921fe4487b9 | unmeasured | 2026-12-05T01:13:34Z | 1 | passed | 205.905 | 3.0 | 264.0 | https://github.com/boringcache/benchmarks/actions/runs/47459677746 |
+| turbo | n8n | vercel | github | 3622 | d9bcfe6cffbfd9f768444117e02b2921fe4487b9 | unmeasured | 2026-12-05T01:13:16Z | 1 | passed | 151.764 | 2.0 | 191.0 | https://github.com/boringcache/benchmarks/actions/runs/47459677746 |
 | xcode | obs-studio | bitrise | macos | 105 | d6101e1a8a38447f10eddc434c30f347ea827452 | unmeasured | 2026-12-03T20:29:27Z | 1 | failed | unmeasured | 3.0 | 677.0 | https://github.com/boringcache/benchmarks/actions/runs/47196190104 |
 | xcode | obs-studio | boringcache-xcode | macos | 105 | d6101e1a8a38447f10eddc434c30f347ea827452 | 1.50.2 | 2026-12-03T20:29:36Z | 1 | passed | 774.793 | 4.0 | 836.0 | https://github.com/boringcache/benchmarks/actions/runs/47196190104 |
 | xcode | obs-studio | gha | macos | 105 | d6101e1a8a38447f10eddc434c30f347ea827452 | unmeasured | 2026-12-03T20:29:35Z | 1 | seed failed | unmeasured | 4.0 | 754.0 | https://github.com/boringcache/benchmarks/actions/runs/47196190104 |
@@ -3587,6 +3587,7 @@
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 1599 | 7060464eb79b | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 12.73 | 12.73 | 12.73 | 0 |
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 16 | a702383aea56 | 1.40.1 | 1 | true | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 31.026 | 31.026 | 31.026 | 0 |
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 160 | 86896d4e5760 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 13.468 | 13.468 | 13.468 | 0 |
+| buck2 | executorch | boringcache-buck2 | base | github | rolling | 1600 | e36946ae050e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 8.789 | 8.789 | 8.789 | 0 |
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 161 | 20a9d8ca70b8 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 12.018 | 12.018 | 12.018 | 0 |
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 162 | 9c3bcd80eb55 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 9.125 | 9.125 | 9.125 | 0 |
 | buck2 | executorch | boringcache-buck2 | base | github | rolling | 163 | 3114ccc7a9c0 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 12.283 | 12.283 | 12.283 | 0 |
@@ -5191,6 +5192,7 @@
 | buck2 | executorch | nativelink | base | github | rolling | 1599 | 7060464eb79b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 8.011 | 8.011 | 8.011 | - |
 | buck2 | executorch | nativelink | base | github | rolling | 16 | a702383aea56 | - | 1 | true | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 30.782 | 30.782 | 30.782 | - |
 | buck2 | executorch | nativelink | base | github | rolling | 160 | 86896d4e5760 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 11.449 | 11.449 | 11.449 | - |
+| buck2 | executorch | nativelink | base | github | rolling | 1600 | e36946ae050e | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 6.945 | 6.945 | 6.945 | - |
 | buck2 | executorch | nativelink | base | github | rolling | 161 | 20a9d8ca70b8 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 10.981 | 10.981 | 10.981 | - |
 | buck2 | executorch | nativelink | base | github | rolling | 162 | 9c3bcd80eb55 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 11.453 | 11.453 | 11.453 | - |
 | buck2 | executorch | nativelink | base | github | rolling | 163 | 3114ccc7a9c0 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 10.973 | 10.973 | 10.973 | - |
@@ -6447,6 +6449,7 @@
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 35 | 7fcb825b4643 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1794.123 | 1794.123 | 1794.123 | 0 |
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 350 | 653def34fbbe | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1481.421 | 1481.421 | 1481.421 | 0 |
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 351 | 2f83e4843fdd | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1436.022 | 1436.022 | 1436.022 | 0 |
+| cargo | codex | boringcache-cargo | base | github-26 | rolling | 352 | ad07f04e470a | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1492.953 | 1492.953 | 1492.953 | 0 |
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 36 | ab7a93771efc | 1.48.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1680.747 | 1680.747 | 1680.747 | 0 |
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 37 | 0a0b1021f06d | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1464.919 | 1464.919 | 1464.919 | 0 |
 | cargo | codex | boringcache-cargo | base | github-26 | rolling | 38 | a1afa1227383 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1413.719 | 1413.719 | 1413.719 | 0 |
@@ -6799,6 +6802,7 @@
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 35 | 7fcb825b4643 | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1672.74 | 1672.74 | 1672.74 | 0 |
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 350 | 653def34fbbe | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1108.667 | 1108.667 | 1108.667 | 0 |
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 351 | 2f83e4843fdd | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 633.8 | 633.8 | 633.8 | 0 |
+| cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 352 | ad07f04e470a | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 648.087 | 648.087 | 648.087 | 0 |
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 36 | ab7a93771efc | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1330.472 | 1330.472 | 1330.472 | 0 |
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 37 | 0a0b1021f06d | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1725.144 | 1725.144 | 1725.144 | 0 |
 | cargo | codex | boringcache-cargo-plus | plus | github-26 | rolling | 38 | a1afa1227383 | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2051.006 | 2051.006 | 2051.006 | 0 |
@@ -7151,6 +7155,7 @@
 | cargo | codex | gha | base | github-26 | rolling | 35 | 7fcb825b4643 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1477.188 | 1477.188 | 1477.188 | - |
 | cargo | codex | gha | base | github-26 | rolling | 350 | 653def34fbbe | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1697.548 | 1697.548 | 1697.548 | - |
 | cargo | codex | gha | base | github-26 | rolling | 351 | 2f83e4843fdd | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1484.727 | 1484.727 | 1484.727 | - |
+| cargo | codex | gha | base | github-26 | rolling | 352 | ad07f04e470a | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1585.768 | 1585.768 | 1585.768 | - |
 | cargo | codex | gha | base | github-26 | rolling | 36 | ab7a93771efc | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1737.931 | 1737.931 | 1737.931 | - |
 | cargo | codex | gha | base | github-26 | rolling | 37 | 0a0b1021f06d | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1453.283 | 1453.283 | 1453.283 | - |
 | cargo | codex | gha | base | github-26 | rolling | 38 | a1afa1227383 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1790.95 | 1790.95 | 1790.95 | - |
@@ -7421,6 +7426,7 @@
 | cargo | codex | gha-plus | plus | github-26 | rolling | 349 | e54baff04295 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1677.335 | 1677.335 | 1677.335 | - |
 | cargo | codex | gha-plus | plus | github-26 | rolling | 350 | 653def34fbbe | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1840.428 | 1840.428 | 1840.428 | - |
 | cargo | codex | gha-plus | plus | github-26 | rolling | 351 | 2f83e4843fdd | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1383.564 | 1383.564 | 1383.564 | - |
+| cargo | codex | gha-plus | plus | github-26 | rolling | 352 | ad07f04e470a | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1666.742 | 1666.742 | 1666.742 | - |
 | cargo | codex | gha-plus | plus | github-26 | rolling | 69 | f63f8b9bc663 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | cargo | codex | gha-plus | plus | github-26 | rolling | 70 | ddfaef91b258 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | cargo | codex | gha-plus | plus | github-26 | rolling | 71 | 556901ba7218 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
@@ -9377,6 +9383,7 @@
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 128 | 4b205bc0f023 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2508.769 | 2508.769 | 2508.769 | 0 |
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 129 | 3a1d0d110f44 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2804.523 | 2804.523 | 2804.523 | 0 |
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 130 | e52013ac0a89 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3161.431 | 3161.431 | 3161.431 | 0 |
+| cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 131 | bf4d317bed20 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2524.106 | 2524.106 | 2524.106 | 0 |
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 47 | 768834c4659c | 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 48 | 7f367720f66e | 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2626.151 | 2626.151 | 2626.151 | 0 |
 | cargo | greptimedb | boringcache-cargo-plus | plus | github | rolling | 49 | dca65604a9f3 | - | 1 | false | in-phase | github 4c | - | - | - | - | 1 | 1 | setup_failure (1) | 0 | unmeasured | unmeasured | unmeasured | - |
@@ -9461,6 +9468,7 @@
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 128 | 4b205bc0f023 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3294.239 | 3294.239 | 3294.239 | 0 |
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 129 | 3a1d0d110f44 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3220.902 | 3220.902 | 3220.902 | 0 |
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 130 | e52013ac0a89 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2370.829 | 2370.829 | 2370.829 | 0 |
+| cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 131 | bf4d317bed20 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3284.484 | 3284.484 | 3284.484 | 0 |
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 47 | 768834c4659c | 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2996.481 | 2996.481 | 2996.481 | 0 |
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 48 | 7f367720f66e | 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2350.937 | 2350.937 | 2350.937 | 0 |
 | cargo | greptimedb-runner | boringcache-cargo-plus | plus | github | rolling | 49 | dca65604a9f3 | 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2430.491 | 2430.491 | 2430.491 | 0 |
@@ -13108,6 +13116,8 @@
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 542 | 5c5c932284e9 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 94.39 | 94.39 | 94.39 | 0 |
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 543 | b7cb64f60a95 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 113.324 | 113.324 | 113.324 | 0 |
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 544 | 33a8dcbaf13f | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 112.24 | 112.24 | 112.24 | 0 |
+| cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 545 | 195b12ca5315 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 121.84 | 121.84 | 121.84 | 0 |
+| cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 546 | bf50e80fedcb | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 113.171 | 113.171 | 113.171 | 0 |
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 55 | 931a72867991 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 137.439 | 137.439 | 137.439 | 0 |
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 56 | 5a4333f7c462 | 1.48.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 117.716 | 117.716 | 117.716 | 0 |
 | cargo | posthog-mcp | boringcache-cargo | base | github | rolling | 57 | b82cdcaacf6e | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 102.786 | 102.786 | 102.786 | 0 |
@@ -13679,6 +13689,8 @@
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 542 | 5c5c932284e9 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 41.802 | 41.802 | 41.802 | 0 |
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 543 | b7cb64f60a95 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 43.33 | 43.33 | 43.33 | 0 |
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 544 | 33a8dcbaf13f | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 53.111 | 53.111 | 53.111 | 0 |
+| cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 545 | 195b12ca5315 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 49.264 | 49.264 | 49.264 | 0 |
+| cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 546 | bf50e80fedcb | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 47.029 | 47.029 | 47.029 | 0 |
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 55 | 931a72867991 | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 50.5 | 50.5 | 50.5 | 0 |
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 56 | 5a4333f7c462 | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 45.155 | 45.155 | 45.155 | 0 |
 | cargo | posthog-mcp | boringcache-cargo-plus | plus | github | rolling | 57 | b82cdcaacf6e | 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 53.731 | 53.731 | 53.731 | 0 |
@@ -14246,6 +14258,8 @@
 | cargo | posthog-mcp | gha | base | github | rolling | 542 | 5c5c932284e9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 128.805 | 128.805 | 128.805 | - |
 | cargo | posthog-mcp | gha | base | github | rolling | 543 | b7cb64f60a95 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 189.115 | 189.115 | 189.115 | - |
 | cargo | posthog-mcp | gha | base | github | rolling | 544 | 33a8dcbaf13f | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 201.584 | 201.584 | 201.584 | - |
+| cargo | posthog-mcp | gha | base | github | rolling | 545 | 195b12ca5315 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 143.889 | 143.889 | 143.889 | - |
+| cargo | posthog-mcp | gha | base | github | rolling | 546 | bf50e80fedcb | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 137.401 | 137.401 | 137.401 | - |
 | cargo | posthog-mcp | gha | base | github | rolling | 55 | 931a72867991 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 145.096 | 145.096 | 145.096 | - |
 | cargo | posthog-mcp | gha | base | github | rolling | 56 | 5a4333f7c462 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 226.059 | 226.059 | 226.059 | - |
 | cargo | posthog-mcp | gha | base | github | rolling | 57 | b82cdcaacf6e | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 190.137 | 190.137 | 190.137 | - |
@@ -14821,6 +14835,8 @@
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 542 | 5c5c932284e9 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 29.808 | 29.808 | 29.808 | - |
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 543 | b7cb64f60a95 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 119.2 | 119.2 | 119.2 | - |
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 544 | 33a8dcbaf13f | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 31.196 | 31.196 | 31.196 | - |
+| cargo | posthog-mcp | gha-plus | plus | github | rolling | 545 | 195b12ca5315 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 38.633 | 38.633 | 38.633 | - |
+| cargo | posthog-mcp | gha-plus | plus | github | rolling | 546 | bf50e80fedcb | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 38.603 | 38.603 | 38.603 | - |
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 55 | 931a72867991 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 30.703 | 30.703 | 30.703 | - |
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 56 | 5a4333f7c462 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 30.557 | 30.557 | 30.557 | - |
 | cargo | posthog-mcp | gha-plus | plus | github | rolling | 57 | b82cdcaacf6e | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 32.878 | 32.878 | 32.878 | - |
@@ -15541,6 +15557,7 @@
 | cargo | zed | boringcache-cargo | base | github | rolling | 342 | f6b2faf8e992 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2315.524 | 2315.524 | 2315.524 | 0 |
 | cargo | zed | boringcache-cargo | base | github | rolling | 343 | d5223e3f3453 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1701.653 | 1701.653 | 1701.653 | 0 |
 | cargo | zed | boringcache-cargo | base | github | rolling | 344 | d21ee128d022 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2305.225 | 2305.225 | 2305.225 | 0 |
+| cargo | zed | boringcache-cargo | base | github | rolling | 345 | 76de8c16600c | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1559.189 | 1559.189 | 1559.189 | 0 |
 | cargo | zed | boringcache-cargo | base | github | rolling | 35 | c62f92d6aa2c | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1821.61 | 1821.61 | 1821.61 | 0 |
 | cargo | zed | boringcache-cargo | base | github | rolling | 36 | 533fe08cfb92 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1778.129 | 1778.129 | 1778.129 | 0 |
 | cargo | zed | boringcache-cargo | base | github | rolling | 37 | d6b7f24b7b86 | 1.41.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | - | - | 1 | 0 | - | 0 | 1377.255 | 1377.255 | 1377.255 | 0 |
@@ -15894,6 +15911,7 @@
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 342 | f6b2faf8e992 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2205.274 | 2205.274 | 2205.274 | 0 |
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 343 | d5223e3f3453 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1864.611 | 1864.611 | 1864.611 | 0 |
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 344 | d21ee128d022 | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2212.085 | 2212.085 | 2212.085 | 0 |
+| cargo | zed | boringcache-cargo-plus | plus | github | rolling | 345 | 76de8c16600c | 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2240.217 | 2240.217 | 2240.217 | 0 |
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 35 | c62f92d6aa2c | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1588.972 | 1588.972 | 1588.972 | 0 |
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 36 | 533fe08cfb92 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1890.507 | 1890.507 | 1890.507 | 0 |
 | cargo | zed | boringcache-cargo-plus | plus | github | rolling | 37 | d6b7f24b7b86 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1529.789 | 1529.789 | 1529.789 | 0 |
@@ -16248,6 +16266,7 @@
 | cargo | zed | depot-cache | base | github | rolling | 342 | f6b2faf8e992 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | cargo | zed | depot-cache | base | github | rolling | 343 | d5223e3f3453 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | cargo | zed | depot-cache | base | github | rolling | 344 | d21ee128d022 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
+| cargo | zed | depot-cache | base | github | rolling | 345 | 76de8c16600c | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | cargo | zed | depot-cache | base | github | rolling | 35 | c62f92d6aa2c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1819.427 | 1819.427 | 1819.427 | - |
 | cargo | zed | depot-cache | base | github | rolling | 36 | 533fe08cfb92 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 2068.737 | 2068.737 | 2068.737 | - |
 | cargo | zed | depot-cache | base | github | rolling | 37 | d6b7f24b7b86 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 1743.938 | 1743.938 | 1743.938 | - |
@@ -16600,6 +16619,7 @@
 | cargo | zed | gha | base | github | rolling | 342 | f6b2faf8e992 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2201.053 | 2201.053 | 2201.053 | - |
 | cargo | zed | gha | base | github | rolling | 343 | d5223e3f3453 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1982.804 | 1982.804 | 1982.804 | - |
 | cargo | zed | gha | base | github | rolling | 344 | d21ee128d022 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2274.192 | 2274.192 | 2274.192 | - |
+| cargo | zed | gha | base | github | rolling | 345 | 76de8c16600c | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2022.856 | 2022.856 | 2022.856 | - |
 | cargo | zed | gha | base | github | rolling | 35 | c62f92d6aa2c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1844.358 | 1844.358 | 1844.358 | - |
 | cargo | zed | gha | base | github | rolling | 36 | 533fe08cfb92 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1745.859 | 1745.859 | 1745.859 | - |
 | cargo | zed | gha | base | github | rolling | 37 | d6b7f24b7b86 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1775.502 | 1775.502 | 1775.502 | - |
@@ -16947,6 +16967,7 @@
 | cargo | zed | gha-plus | plus | github | rolling | 342 | f6b2faf8e992 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | cargo | zed | gha-plus | plus | github | rolling | 343 | d5223e3f3453 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2090.427 | 2090.427 | 2090.427 | - |
 | cargo | zed | gha-plus | plus | github | rolling | 344 | d21ee128d022 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1823.823 | 1823.823 | 1823.823 | - |
+| cargo | zed | gha-plus | plus | github | rolling | 345 | 76de8c16600c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2152.307 | 2152.307 | 2152.307 | - |
 | cargo | zed | gha-plus | plus | github | rolling | 35 | c62f92d6aa2c | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1522.423 | 1522.423 | 1522.423 | - |
 | cargo | zed | gha-plus | plus | github | rolling | 36 | 533fe08cfb92 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1834.97 | 1834.97 | 1834.97 | - |
 | cargo | zed | gha-plus | plus | github | rolling | 37 | d6b7f24b7b86 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1599.898 | 1599.898 | 1599.898 | - |
@@ -17299,6 +17320,7 @@
 | cargo | zed | kache | base | github | rolling | 342 | f6b2faf8e992 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1876.016 | 1876.016 | 1876.016 | - |
 | cargo | zed | kache | base | github | rolling | 343 | d5223e3f3453 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1477.91 | 1477.91 | 1477.91 | - |
 | cargo | zed | kache | base | github | rolling | 344 | d21ee128d022 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2109.022 | 2109.022 | 2109.022 | - |
+| cargo | zed | kache | base | github | rolling | 345 | 76de8c16600c | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2359.006 | 2359.006 | 2359.006 | - |
 | cargo | zed | kache | base | github | rolling | 35 | c62f92d6aa2c | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1874.466 | 1874.466 | 1874.466 | - |
 | cargo | zed | kache | base | github | rolling | 36 | 533fe08cfb92 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1936.412 | 1936.412 | 1936.412 | - |
 | cargo | zed | kache | base | github | rolling | 37 | d6b7f24b7b86 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1240.198 | 1240.198 | 1240.198 | - |
@@ -17648,6 +17670,7 @@
 | cargo | zed | mbx | plus | github | rolling | 342 | f6b2faf8e992 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2877.455 | 2877.455 | 2877.455 | - |
 | cargo | zed | mbx | plus | github | rolling | 343 | d5223e3f3453 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2107.856 | 2107.856 | 2107.856 | - |
 | cargo | zed | mbx | plus | github | rolling | 344 | d21ee128d022 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2077.092 | 2077.092 | 2077.092 | - |
+| cargo | zed | mbx | plus | github | rolling | 345 | 76de8c16600c | - | 1 | false | post-job, timed | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2309.015 | 2309.015 | 2309.015 | - |
 | cargo | zed | mbx | plus | github | rolling | 35 | c62f92d6aa2c | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 2130.452 | 2130.452 | 2130.452 | - |
 | cargo | zed | mbx | plus | github | rolling | 36 | 533fe08cfb92 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1957.981 | 1957.981 | 1957.981 | - |
 | cargo | zed | mbx | plus | github | rolling | 37 | d6b7f24b7b86 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1986.983 | 1986.983 | 1986.983 | - |
@@ -19458,6 +19481,8 @@
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 26 | 8b9c72f9558b | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 183.624 | 183.624 | 183.624 | 0 |
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 260 | d5d4aa93a287 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 12.483 | 12.483 | 12.483 | 0 |
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 261 | f12b07a2a847 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 156.079 | 156.079 | 156.079 | 0 |
+| docker | dify | boringcache-docker-plus | plus | github | rolling | 262 | 10239f05a8a7 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 217.734 | 217.734 | 217.734 | 0 |
+| docker | dify | boringcache-docker-plus | plus | github | rolling | 263 | 0bf255698c3e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 16.754 | 16.754 | 16.754 | 0 |
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 27 | 59878ede464f | 1.50.0 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 23.377 | 23.377 | 23.377 | 0 |
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 28 | 9547c33067f7 | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 190.332 | 190.332 | 190.332 | 0 |
 | docker | dify | boringcache-docker-plus | plus | github | rolling | 29 | 96f7e3fee55d | 1.50.0 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 295.274 | 295.274 | 295.274 | 0 |
@@ -19720,6 +19745,8 @@
 | docker | dify | gha-plus | plus | github | rolling | 26 | 8b9c72f9558b | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 633.597 | 633.597 | 633.597 | - |
 | docker | dify | gha-plus | plus | github | rolling | 260 | d5d4aa93a287 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 497.615 | 497.615 | 497.615 | - |
 | docker | dify | gha-plus | plus | github | rolling | 261 | f12b07a2a847 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 896.005 | 896.005 | 896.005 | - |
+| docker | dify | gha-plus | plus | github | rolling | 262 | 10239f05a8a7 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 854.114 | 854.114 | 854.114 | - |
+| docker | dify | gha-plus | plus | github | rolling | 263 | 0bf255698c3e | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 478.211 | 478.211 | 478.211 | - |
 | docker | dify | gha-plus | plus | github | rolling | 27 | 59878ede464f | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 347.164 | 347.164 | 347.164 | - |
 | docker | dify | gha-plus | plus | github | rolling | 28 | 9547c33067f7 | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 821.145 | 821.145 | 821.145 | - |
 | docker | dify | gha-plus | plus | github | rolling | 29 | 96f7e3fee55d | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 628.739 | 628.739 | 628.739 | - |
@@ -20423,6 +20450,7 @@
 | docker | euro-office | boringcache-docker | base | github | rolling | 10 | c750910cc00f | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 318.217 | 318.217 | 318.217 | 0 |
 | docker | euro-office | boringcache-docker | base | github | rolling | 100 | 09688aac3bfc | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | euro-office | boringcache-docker | base | github | rolling | 101 | d69d00a333d1 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
+| docker | euro-office | boringcache-docker | base | github | rolling | 102 | c9d039150310 | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | euro-office | boringcache-docker | base | github | rolling | 11 | 5518878b4758 | 1.46.0 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 933.686 | 933.686 | 933.686 | 0 |
 | docker | euro-office | boringcache-docker | base | github | rolling | 12 | 578614761559 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 288.133 | 288.133 | 288.133 | 0 |
 | docker | euro-office | boringcache-docker | base | github | rolling | 13 | ad6c1f0a41e7 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 231.001 | 231.001 | 231.001 | 0 |
@@ -20527,6 +20555,7 @@
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 10 | c750910cc00f | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 7310.202 | 7310.202 | 7310.202 | - |
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 100 | 09688aac3bfc | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 101 | d69d00a333d1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
+| docker | euro-office | gha-bake-euro-office | base | github | rolling | 102 | c9d039150310 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 11 | 5518878b4758 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | - | - | 1 | 0 | - | 0 | 896.666 | 896.666 | 896.666 | - |
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 12 | 578614761559 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 322.684 | 322.684 | 322.684 | - |
 | docker | euro-office | gha-bake-euro-office | base | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 288.244 | 288.244 | 288.244 | - |
@@ -20627,6 +20656,7 @@
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 10 | c750910cc00f | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 222.964 | 222.964 | 222.964 | - |
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 100 | 09688aac3bfc | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 101 | d69d00a333d1 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
+| docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 102 | c9d039150310 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 11 | 5518878b4758 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1152.425 | 1152.425 | 1152.425 | - |
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 12 | 578614761559 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 234.032 | 234.032 | 234.032 | - |
 | docker | euro-office | ghcr-bake-euro-office | base | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 290.285 | 290.285 | 290.285 | - |
@@ -20730,6 +20760,7 @@
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 10 | c750910cc00f | 1.47.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 281.305 | 281.305 | 281.305 | 0 |
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 100 | 09688aac3bfc | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 101 | d69d00a333d1 | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
+| docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 102 | c9d039150310 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 11 | 5518878b4758 | 1.47.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 340.187 | 340.187 | 340.187 | 0 |
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 12 | 578614761559 | 1.47.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 293.865 | 293.865 | 293.865 | 0 |
 | docker | euro-office-cache | boringcache-docker-plus | plus | github | rolling | 13 | ad6c1f0a41e7 | 1.47.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 231.677 | 231.677 | 231.677 | 0 |
@@ -20813,6 +20844,7 @@
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 10 | c750910cc00f | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 288.278 | 288.278 | 288.278 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 100 | 09688aac3bfc | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 101 | d69d00a333d1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
+| docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 102 | c9d039150310 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 11 | 5518878b4758 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 963.024 | 963.024 | 963.024 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 12 | 578614761559 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 282.215 | 282.215 | 282.215 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office | base | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 286.727 | 286.727 | 286.727 | - |
@@ -20916,6 +20948,7 @@
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 10 | c750910cc00f | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 415.385 | 415.385 | 415.385 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 100 | 09688aac3bfc | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 101 | d69d00a333d1 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
+| docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 102 | c9d039150310 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 11 | 5518878b4758 | - | 1 | false | post-job | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 314.346 | 314.346 | 314.346 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 12 | 578614761559 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 327.933 | 327.933 | 327.933 | - |
 | docker | euro-office-cache | ghcr-bake-euro-office-plus | plus | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 346.014 | 346.014 | 346.014 | - |
@@ -20995,6 +21028,7 @@
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 10 | c750910cc00f | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 73.814 | 73.814 | 73.814 | 0 |
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 100 | 09688aac3bfc | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 62.126 | 62.126 | 62.126 | 0 |
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 101 | d69d00a333d1 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 69.248 | 69.248 | 69.248 | 0 |
+| docker | euro-office-core | boringcache-docker | base | github | rolling | 102 | c9d039150310 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 69.601 | 69.601 | 69.601 | 0 |
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 11 | 5518878b4758 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 74.843 | 74.843 | 74.843 | 0 |
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 12 | 578614761559 | 1.46.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 71.358 | 71.358 | 71.358 | 0 |
 | docker | euro-office-core | boringcache-docker | base | github | rolling | 13 | ad6c1f0a41e7 | 1.46.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 71.151 | 71.151 | 71.151 | 0 |
@@ -21099,6 +21133,7 @@
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 10 | c750910cc00f | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 64.342 | 64.342 | 64.342 | 0 |
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 100 | 09688aac3bfc | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 82.02 | 82.02 | 82.02 | 0 |
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 101 | d69d00a333d1 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 83.588 | 83.588 | 83.588 | 0 |
+| docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 102 | c9d039150310 | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 83.523 | 83.523 | 83.523 | 0 |
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 11 | 5518878b4758 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 63.547 | 63.547 | 63.547 | 0 |
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 12 | 578614761559 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 61.301 | 61.301 | 61.301 | 0 |
 | docker | euro-office-core | boringcache-docker-plus | plus | github | rolling | 13 | ad6c1f0a41e7 | 1.46.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 64.836 | 64.836 | 64.836 | 0 |
@@ -21192,6 +21227,7 @@
 | docker | euro-office-core | gha | base | github | rolling | 10 | c750910cc00f | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 108.677 | 108.677 | 108.677 | - |
 | docker | euro-office-core | gha | base | github | rolling | 100 | 09688aac3bfc | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 86.168 | 86.168 | 86.168 | - |
 | docker | euro-office-core | gha | base | github | rolling | 101 | d69d00a333d1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 55.574 | 55.574 | 55.574 | - |
+| docker | euro-office-core | gha | base | github | rolling | 102 | c9d039150310 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 89.601 | 89.601 | 89.601 | - |
 | docker | euro-office-core | gha | base | github | rolling | 11 | 5518878b4758 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 82.867 | 82.867 | 82.867 | - |
 | docker | euro-office-core | gha | base | github | rolling | 12 | 578614761559 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 75.577 | 75.577 | 75.577 | - |
 | docker | euro-office-core | gha | base | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 83.521 | 83.521 | 83.521 | - |
@@ -21296,6 +21332,7 @@
 | docker | euro-office-core | gha-plus | plus | github | rolling | 10 | c750910cc00f | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 941.387 | 941.387 | 941.387 | - |
 | docker | euro-office-core | gha-plus | plus | github | rolling | 100 | 09688aac3bfc | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 288.292 | 288.292 | 288.292 | - |
 | docker | euro-office-core | gha-plus | plus | github | rolling | 101 | d69d00a333d1 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 282.972 | 282.972 | 282.972 | - |
+| docker | euro-office-core | gha-plus | plus | github | rolling | 102 | c9d039150310 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 274.354 | 274.354 | 274.354 | - |
 | docker | euro-office-core | gha-plus | plus | github | rolling | 11 | 5518878b4758 | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 1166.858 | 1166.858 | 1166.858 | - |
 | docker | euro-office-core | gha-plus | plus | github | rolling | 12 | 578614761559 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 870.319 | 870.319 | 870.319 | - |
 | docker | euro-office-core | gha-plus | plus | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1164.276 | 1164.276 | 1164.276 | - |
@@ -21388,6 +21425,7 @@
 | docker | euro-office-core | ghcr | base | github | rolling | 10 | c750910cc00f | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 68.555 | 68.555 | 68.555 | - |
 | docker | euro-office-core | ghcr | base | github | rolling | 100 | 09688aac3bfc | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 56.754 | 56.754 | 56.754 | - |
 | docker | euro-office-core | ghcr | base | github | rolling | 101 | d69d00a333d1 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 53.224 | 53.224 | 53.224 | - |
+| docker | euro-office-core | ghcr | base | github | rolling | 102 | c9d039150310 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 57.68 | 57.68 | 57.68 | - |
 | docker | euro-office-core | ghcr | base | github | rolling | 11 | 5518878b4758 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 78.933 | 78.933 | 78.933 | - |
 | docker | euro-office-core | ghcr | base | github | rolling | 12 | 578614761559 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 77.317 | 77.317 | 77.317 | - |
 | docker | euro-office-core | ghcr | base | github | rolling | 13 | ad6c1f0a41e7 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 80.135 | 80.135 | 80.135 | - |
@@ -22917,6 +22955,8 @@
 | docker | hermes | boringcache-docker | base | github | rolling | 525 | 47c93443a6a3 | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 174.311 | 174.311 | 174.311 | 0 |
 | docker | hermes | boringcache-docker | base | github | rolling | 526 | a30074a73330 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 163.5 | 163.5 | 163.5 | 0 |
 | docker | hermes | boringcache-docker | base | github | rolling | 527 | 998f1ef7f9fe | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 163.004 | 163.004 | 163.004 | 0 |
+| docker | hermes | boringcache-docker | base | github | rolling | 528 | cba0e8d64976 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 139.457 | 139.457 | 139.457 | 0 |
+| docker | hermes | boringcache-docker | base | github | rolling | 529 | b08c37ff4041 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 95.663 | 95.663 | 95.663 | 0 |
 | docker | hermes | boringcache-docker | base | github | rolling | 53 | 77db55019561 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 95.874 | 95.874 | 95.874 | 0 |
 | docker | hermes | boringcache-docker | base | github | rolling | 54 | 00ec9ed1f167 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 94.314 | 94.314 | 94.314 | 0 |
 | docker | hermes | boringcache-docker | base | github | rolling | 55 | 1bee035dd530 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 78.999 | 78.999 | 78.999 | 0 |
@@ -23446,6 +23486,8 @@
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 525 | 47c93443a6a3 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 147.792 | 147.792 | 147.792 | 0 |
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 526 | a30074a73330 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 131.728 | 131.728 | 131.728 | 0 |
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 527 | 998f1ef7f9fe | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 115.005 | 115.005 | 115.005 | 0 |
+| docker | hermes | boringcache-docker | base | github-arm | rolling | 528 | cba0e8d64976 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 136.272 | 136.272 | 136.272 | 0 |
+| docker | hermes | boringcache-docker | base | github-arm | rolling | 529 | b08c37ff4041 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 78.384 | 78.384 | 78.384 | 0 |
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 53 | 77db55019561 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 83.816 | 83.816 | 83.816 | 0 |
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 54 | 00ec9ed1f167 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 102.018 | 102.018 | 102.018 | 0 |
 | docker | hermes | boringcache-docker | base | github-arm | rolling | 55 | 1bee035dd530 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 79.979 | 79.979 | 79.979 | 0 |
@@ -23974,6 +24016,8 @@
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 525 | 47c93443a6a3 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 151.392 | 151.392 | 151.392 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 526 | a30074a73330 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 159.576 | 159.576 | 159.576 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 527 | 998f1ef7f9fe | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 143.642 | 143.642 | 143.642 | 0 |
+| docker | hermes | boringcache-docker-plus | plus | github | rolling | 528 | cba0e8d64976 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 171.114 | 171.114 | 171.114 | 0 |
+| docker | hermes | boringcache-docker-plus | plus | github | rolling | 529 | b08c37ff4041 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 94.777 | 94.777 | 94.777 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 53 | 77db55019561 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 103.604 | 103.604 | 103.604 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 54 | 00ec9ed1f167 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 95.295 | 95.295 | 95.295 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github | rolling | 55 | 1bee035dd530 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 90.783 | 90.783 | 90.783 | 0 |
@@ -24502,6 +24546,8 @@
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 525 | 47c93443a6a3 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 154.975 | 154.975 | 154.975 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 526 | a30074a73330 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 141.631 | 141.631 | 141.631 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 527 | 998f1ef7f9fe | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 117.795 | 117.795 | 117.795 | 0 |
+| docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 528 | cba0e8d64976 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 129.019 | 129.019 | 129.019 | 0 |
+| docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 529 | b08c37ff4041 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 80.477 | 80.477 | 80.477 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 53 | 77db55019561 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 91.211 | 91.211 | 91.211 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 54 | 00ec9ed1f167 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 85.732 | 85.732 | 85.732 | 0 |
 | docker | hermes | boringcache-docker-plus | plus | github-arm | rolling | 55 | 1bee035dd530 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 73.279 | 73.279 | 73.279 | 0 |
@@ -25054,6 +25100,8 @@
 | docker | hermes | gha | base | github | rolling | 525 | 47c93443a6a3 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 225.469 | 225.469 | 225.469 | - |
 | docker | hermes | gha | base | github | rolling | 526 | a30074a73330 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 264.146 | 264.146 | 264.146 | - |
 | docker | hermes | gha | base | github | rolling | 527 | 998f1ef7f9fe | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 291.785 | 291.785 | 291.785 | - |
+| docker | hermes | gha | base | github | rolling | 528 | cba0e8d64976 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 213.11 | 213.11 | 213.11 | - |
+| docker | hermes | gha | base | github | rolling | 529 | b08c37ff4041 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 131.05 | 131.05 | 131.05 | - |
 | docker | hermes | gha | base | github | rolling | 53 | 77db55019561 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 121.576 | 121.576 | 121.576 | - |
 | docker | hermes | gha | base | github | rolling | 54 | 00ec9ed1f167 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 124.816 | 124.816 | 124.816 | - |
 | docker | hermes | gha | base | github | rolling | 55 | 1bee035dd530 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 102.81 | 102.81 | 102.81 | - |
@@ -25586,6 +25634,8 @@
 | docker | hermes | gha | base | github-arm | rolling | 525 | 47c93443a6a3 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 181.877 | 181.877 | 181.877 | - |
 | docker | hermes | gha | base | github-arm | rolling | 526 | a30074a73330 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 177.703 | 177.703 | 177.703 | - |
 | docker | hermes | gha | base | github-arm | rolling | 527 | 998f1ef7f9fe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 196.807 | 196.807 | 196.807 | - |
+| docker | hermes | gha | base | github-arm | rolling | 528 | cba0e8d64976 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 173.109 | 173.109 | 173.109 | - |
+| docker | hermes | gha | base | github-arm | rolling | 529 | b08c37ff4041 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 105.701 | 105.701 | 105.701 | - |
 | docker | hermes | gha | base | github-arm | rolling | 53 | 77db55019561 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 111.78 | 111.78 | 111.78 | - |
 | docker | hermes | gha | base | github-arm | rolling | 54 | 00ec9ed1f167 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 124.126 | 124.126 | 124.126 | - |
 | docker | hermes | gha | base | github-arm | rolling | 55 | 1bee035dd530 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 105.202 | 105.202 | 105.202 | - |
@@ -26114,6 +26164,8 @@
 | docker | hermes | gha-plus | plus | github | rolling | 525 | 47c93443a6a3 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 346.046 | 346.046 | 346.046 | - |
 | docker | hermes | gha-plus | plus | github | rolling | 526 | a30074a73330 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 509.823 | 509.823 | 509.823 | - |
 | docker | hermes | gha-plus | plus | github | rolling | 527 | 998f1ef7f9fe | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 349.177 | 349.177 | 349.177 | - |
+| docker | hermes | gha-plus | plus | github | rolling | 528 | cba0e8d64976 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 380.88 | 380.88 | 380.88 | - |
+| docker | hermes | gha-plus | plus | github | rolling | 529 | b08c37ff4041 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 205.81 | 205.81 | 205.81 | - |
 | docker | hermes | gha-plus | plus | github | rolling | 53 | 77db55019561 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 228.939 | 228.939 | 228.939 | - |
 | docker | hermes | gha-plus | plus | github | rolling | 54 | 00ec9ed1f167 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 263.264 | 263.264 | 263.264 | - |
 | docker | hermes | gha-plus | plus | github | rolling | 55 | 1bee035dd530 | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 204.758 | 204.758 | 204.758 | - |
@@ -26642,6 +26694,8 @@
 | docker | hermes | gha-plus | plus | github-arm | rolling | 525 | 47c93443a6a3 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 285.22 | 285.22 | 285.22 | - |
 | docker | hermes | gha-plus | plus | github-arm | rolling | 526 | a30074a73330 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 299.12 | 299.12 | 299.12 | - |
 | docker | hermes | gha-plus | plus | github-arm | rolling | 527 | 998f1ef7f9fe | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 346.1 | 346.1 | 346.1 | - |
+| docker | hermes | gha-plus | plus | github-arm | rolling | 528 | cba0e8d64976 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 308.105 | 308.105 | 308.105 | - |
+| docker | hermes | gha-plus | plus | github-arm | rolling | 529 | b08c37ff4041 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 225.077 | 225.077 | 225.077 | - |
 | docker | hermes | gha-plus | plus | github-arm | rolling | 53 | 77db55019561 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 200.413 | 200.413 | 200.413 | - |
 | docker | hermes | gha-plus | plus | github-arm | rolling | 54 | 00ec9ed1f167 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 221.002 | 221.002 | 221.002 | - |
 | docker | hermes | gha-plus | plus | github-arm | rolling | 55 | 1bee035dd530 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 188.467 | 188.467 | 188.467 | - |
@@ -27193,6 +27247,8 @@
 | docker | hermes | ghcr | base | github | rolling | 525 | 47c93443a6a3 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 196.501 | 196.501 | 196.501 | - |
 | docker | hermes | ghcr | base | github | rolling | 526 | a30074a73330 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 213.549 | 213.549 | 213.549 | - |
 | docker | hermes | ghcr | base | github | rolling | 527 | 998f1ef7f9fe | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 194.585 | 194.585 | 194.585 | - |
+| docker | hermes | ghcr | base | github | rolling | 528 | cba0e8d64976 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 187.979 | 187.979 | 187.979 | - |
+| docker | hermes | ghcr | base | github | rolling | 529 | b08c37ff4041 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 108.455 | 108.455 | 108.455 | - |
 | docker | hermes | ghcr | base | github | rolling | 53 | 77db55019561 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 103.965 | 103.965 | 103.965 | - |
 | docker | hermes | ghcr | base | github | rolling | 54 | 00ec9ed1f167 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 108.367 | 108.367 | 108.367 | - |
 | docker | hermes | ghcr | base | github | rolling | 55 | 1bee035dd530 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 80.151 | 80.151 | 80.151 | - |
@@ -27725,6 +27781,8 @@
 | docker | hermes | ghcr | base | github-arm | rolling | 525 | 47c93443a6a3 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 162.933 | 162.933 | 162.933 | - |
 | docker | hermes | ghcr | base | github-arm | rolling | 526 | a30074a73330 | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 201.066 | 201.066 | 201.066 | - |
 | docker | hermes | ghcr | base | github-arm | rolling | 527 | 998f1ef7f9fe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 172.115 | 172.115 | 172.115 | - |
+| docker | hermes | ghcr | base | github-arm | rolling | 528 | cba0e8d64976 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 161.547 | 161.547 | 161.547 | - |
+| docker | hermes | ghcr | base | github-arm | rolling | 529 | b08c37ff4041 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 97.242 | 97.242 | 97.242 | - |
 | docker | hermes | ghcr | base | github-arm | rolling | 53 | 77db55019561 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 106.753 | 106.753 | 106.753 | - |
 | docker | hermes | ghcr | base | github-arm | rolling | 54 | 00ec9ed1f167 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 95.284 | 95.284 | 95.284 | - |
 | docker | hermes | ghcr | base | github-arm | rolling | 55 | 1bee035dd530 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 64.04 | 64.04 | 64.04 | - |
@@ -36827,6 +36885,7 @@
 | docker | infisical | boringcache-docker | base | github | rolling | 111 | 4aedf2dca6df | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 59.304 | 59.304 | 59.304 | 0 |
 | docker | infisical | boringcache-docker | base | github | rolling | 112 | 9e9493b037fd | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 209.942 | 209.942 | 209.942 | 0 |
 | docker | infisical | boringcache-docker | base | github | rolling | 113 | bcc9149557c3 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 58.9 | 58.9 | 58.9 | 0 |
+| docker | infisical | boringcache-docker | base | github | rolling | 114 | bcaa9eb00f76 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 60.465 | 60.465 | 60.465 | 0 |
 | docker | infisical | boringcache-docker | base | github | rolling | 12 | 956514830274 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 194.742 | 194.742 | 194.742 | 0 |
 | docker | infisical | boringcache-docker | base | github | rolling | 13 | 8a4f02ed41d6 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 198.806 | 198.806 | 198.806 | 0 |
 | docker | infisical | boringcache-docker | base | github | rolling | 14 | 6a71c1904be1 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 170.98 | 170.98 | 170.98 | 0 |
@@ -36948,6 +37007,7 @@
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 111 | 4aedf2dca6df | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 53.754 | 53.754 | 53.754 | 0 |
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 112 | 9e9493b037fd | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 177.14 | 177.14 | 177.14 | 0 |
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 113 | bcc9149557c3 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 59.266 | 59.266 | 59.266 | 0 |
+| docker | infisical | boringcache-docker | base | github-arm | rolling | 114 | bcaa9eb00f76 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 50.013 | 50.013 | 50.013 | 0 |
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 12 | 956514830274 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 141.913 | 141.913 | 141.913 | 0 |
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 13 | 8a4f02ed41d6 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 151.877 | 151.877 | 151.877 | 0 |
 | docker | infisical | boringcache-docker | base | github-arm | rolling | 14 | 6a71c1904be1 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 150.817 | 150.817 | 150.817 | 0 |
@@ -37062,6 +37122,7 @@
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 111 | 4aedf2dca6df | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 61.586 | 61.586 | 61.586 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 112 | 9e9493b037fd | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 183.965 | 183.965 | 183.965 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 113 | bcc9149557c3 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 63.497 | 63.497 | 63.497 | 0 |
+| docker | infisical | boringcache-docker-plus | plus | github | rolling | 114 | bcaa9eb00f76 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 64.388 | 64.388 | 64.388 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 12 | 956514830274 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 170.509 | 170.509 | 170.509 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 13 | 8a4f02ed41d6 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 196.356 | 196.356 | 196.356 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github | rolling | 14 | 6a71c1904be1 | 1.48.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 185.318 | 185.318 | 185.318 | 0 |
@@ -37176,6 +37237,7 @@
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 111 | 4aedf2dca6df | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 55.317 | 55.317 | 55.317 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 112 | 9e9493b037fd | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 146.385 | 146.385 | 146.385 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 113 | bcc9149557c3 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 62.313 | 62.313 | 62.313 | 0 |
+| docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 114 | bcaa9eb00f76 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 57.516 | 57.516 | 57.516 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 12 | 956514830274 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 145.316 | 145.316 | 145.316 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 13 | 8a4f02ed41d6 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 155.054 | 155.054 | 155.054 | 0 |
 | docker | infisical | boringcache-docker-plus | plus | github-arm | rolling | 14 | 6a71c1904be1 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 138.417 | 138.417 | 138.417 | 0 |
@@ -37294,6 +37356,7 @@
 | docker | infisical | gha | base | github | rolling | 111 | 4aedf2dca6df | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 58.336 | 58.336 | 58.336 | - |
 | docker | infisical | gha | base | github | rolling | 112 | 9e9493b037fd | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 344.113 | 344.113 | 344.113 | - |
 | docker | infisical | gha | base | github | rolling | 113 | bcc9149557c3 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 57.713 | 57.713 | 57.713 | - |
+| docker | infisical | gha | base | github | rolling | 114 | bcaa9eb00f76 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 56.607 | 56.607 | 56.607 | - |
 | docker | infisical | gha | base | github | rolling | 12 | 956514830274 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 292.402 | 292.402 | 292.402 | - |
 | docker | infisical | gha | base | github | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 378.074 | 378.074 | 378.074 | - |
 | docker | infisical | gha | base | github | rolling | 14 | 6a71c1904be1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 277.145 | 277.145 | 277.145 | - |
@@ -37415,6 +37478,7 @@
 | docker | infisical | gha | base | github-arm | rolling | 111 | 4aedf2dca6df | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 62.562 | 62.562 | 62.562 | - |
 | docker | infisical | gha | base | github-arm | rolling | 112 | 9e9493b037fd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 280.632 | 280.632 | 280.632 | - |
 | docker | infisical | gha | base | github-arm | rolling | 113 | bcc9149557c3 | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 66.329 | 66.329 | 66.329 | - |
+| docker | infisical | gha | base | github-arm | rolling | 114 | bcaa9eb00f76 | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 48.095 | 48.095 | 48.095 | - |
 | docker | infisical | gha | base | github-arm | rolling | 12 | 956514830274 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 234.728 | 234.728 | 234.728 | - |
 | docker | infisical | gha | base | github-arm | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 246.665 | 246.665 | 246.665 | - |
 | docker | infisical | gha | base | github-arm | rolling | 14 | 6a71c1904be1 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 231.5 | 231.5 | 231.5 | - |
@@ -37529,6 +37593,7 @@
 | docker | infisical | gha-plus | plus | github | rolling | 111 | 4aedf2dca6df | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 101.737 | 101.737 | 101.737 | - |
 | docker | infisical | gha-plus | plus | github | rolling | 112 | 9e9493b037fd | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 483.032 | 483.032 | 483.032 | - |
 | docker | infisical | gha-plus | plus | github | rolling | 113 | bcc9149557c3 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 101.57 | 101.57 | 101.57 | - |
+| docker | infisical | gha-plus | plus | github | rolling | 114 | bcaa9eb00f76 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 100.927 | 100.927 | 100.927 | - |
 | docker | infisical | gha-plus | plus | github | rolling | 12 | 956514830274 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 335.098 | 335.098 | 335.098 | - |
 | docker | infisical | gha-plus | plus | github | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 358.92 | 358.92 | 358.92 | - |
 | docker | infisical | gha-plus | plus | github | rolling | 14 | 6a71c1904be1 | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 325.413 | 325.413 | 325.413 | - |
@@ -37643,6 +37708,7 @@
 | docker | infisical | gha-plus | plus | github-arm | rolling | 111 | 4aedf2dca6df | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 100.571 | 100.571 | 100.571 | - |
 | docker | infisical | gha-plus | plus | github-arm | rolling | 112 | 9e9493b037fd | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | docker | infisical | gha-plus | plus | github-arm | rolling | 113 | bcc9149557c3 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 67.5 | 67.5 | 67.5 | - |
+| docker | infisical | gha-plus | plus | github-arm | rolling | 114 | bcaa9eb00f76 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 55.759 | 55.759 | 55.759 | - |
 | docker | infisical | gha-plus | plus | github-arm | rolling | 12 | 956514830274 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 337.515 | 337.515 | 337.515 | - |
 | docker | infisical | gha-plus | plus | github-arm | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 301.741 | 301.741 | 301.741 | - |
 | docker | infisical | gha-plus | plus | github-arm | rolling | 14 | 6a71c1904be1 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 266.501 | 266.501 | 266.501 | - |
@@ -37760,6 +37826,7 @@
 | docker | infisical | ghcr | base | github | rolling | 111 | 4aedf2dca6df | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 59.341 | 59.341 | 59.341 | - |
 | docker | infisical | ghcr | base | github | rolling | 112 | 9e9493b037fd | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 291.542 | 291.542 | 291.542 | - |
 | docker | infisical | ghcr | base | github | rolling | 113 | bcc9149557c3 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 53.522 | 53.522 | 53.522 | - |
+| docker | infisical | ghcr | base | github | rolling | 114 | bcaa9eb00f76 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 54.18 | 54.18 | 54.18 | - |
 | docker | infisical | ghcr | base | github | rolling | 12 | 956514830274 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 260.354 | 260.354 | 260.354 | - |
 | docker | infisical | ghcr | base | github | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 278.359 | 278.359 | 278.359 | - |
 | docker | infisical | ghcr | base | github | rolling | 14 | 6a71c1904be1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 232.284 | 232.284 | 232.284 | - |
@@ -37879,6 +37946,7 @@
 | docker | infisical | ghcr | base | github-arm | rolling | 111 | 4aedf2dca6df | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 45.482 | 45.482 | 45.482 | - |
 | docker | infisical | ghcr | base | github-arm | rolling | 112 | 9e9493b037fd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 238.004 | 238.004 | 238.004 | - |
 | docker | infisical | ghcr | base | github-arm | rolling | 113 | bcc9149557c3 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 56.102 | 56.102 | 56.102 | - |
+| docker | infisical | ghcr | base | github-arm | rolling | 114 | bcaa9eb00f76 | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 43.233 | 43.233 | 43.233 | - |
 | docker | infisical | ghcr | base | github-arm | rolling | 12 | 956514830274 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 211.972 | 211.972 | 211.972 | - |
 | docker | infisical | ghcr | base | github-arm | rolling | 13 | 8a4f02ed41d6 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 221.492 | 221.492 | 221.492 | - |
 | docker | infisical | ghcr | base | github-arm | rolling | 14 | 6a71c1904be1 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 218.599 | 218.599 | 218.599 | - |
@@ -38073,6 +38141,7 @@
 | docker | langfuse | boringcache-docker | base | github | rolling | 181 | fc83fc2a9931 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 341.992 | 341.992 | 341.992 | 0 |
 | docker | langfuse | boringcache-docker | base | github | rolling | 182 | 3fec64a4fa93 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 34.831 | 34.831 | 34.831 | 0 |
 | docker | langfuse | boringcache-docker | base | github | rolling | 183 | 87328dd40ca1 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 382.462 | 382.462 | 382.462 | 0 |
+| docker | langfuse | boringcache-docker | base | github | rolling | 184 | 6bf955033d0c | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 372.246 | 372.246 | 372.246 | 0 |
 | docker | langfuse | boringcache-docker | base | github | rolling | 19 | 85a0e241c05c | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 353.93 | 353.93 | 353.93 | 0 |
 | docker | langfuse | boringcache-docker | base | github | rolling | 2 | 40ea4e3abaa5 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 2 | 0 | - | 0 | 361.983 | 358.862 | 365.103 | 0 |
 | docker | langfuse | boringcache-docker | base | github | rolling | 20 | b7a4e7bfc1cd | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 392.906 | 392.906 | 392.906 | 0 |
@@ -38262,6 +38331,7 @@
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 181 | fc83fc2a9931 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 290.562 | 290.562 | 290.562 | 0 |
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 182 | 3fec64a4fa93 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 40.02 | 40.02 | 40.02 | 0 |
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 183 | 87328dd40ca1 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 298.385 | 298.385 | 298.385 | 0 |
+| docker | langfuse | boringcache-docker | base | github-arm | rolling | 184 | 6bf955033d0c | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 283.454 | 283.454 | 283.454 | 0 |
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 19 | 85a0e241c05c | 1.50.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 272.908 | 272.908 | 272.908 | 0 |
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 2 | 40ea4e3abaa5 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 2 | 0 | - | 0 | 299.895 | 298.033 | 301.757 | 0 |
 | docker | langfuse | boringcache-docker | base | github-arm | rolling | 20 | b7a4e7bfc1cd | 1.50.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 306.994 | 306.994 | 306.994 | 0 |
@@ -38446,6 +38516,7 @@
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 181 | fc83fc2a9931 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 188.486 | 188.486 | 188.486 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 182 | 3fec64a4fa93 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 50.643 | 50.643 | 50.643 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 183 | 87328dd40ca1 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 157.099 | 157.099 | 157.099 | 0 |
+| docker | langfuse | boringcache-docker-plus | plus | github | rolling | 184 | 6bf955033d0c | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 220.411 | 220.411 | 220.411 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 19 | 85a0e241c05c | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 207.072 | 207.072 | 207.072 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 2 | 40ea4e3abaa5 | 1.48.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 234.285 | 234.285 | 234.285 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github | rolling | 20 | b7a4e7bfc1cd | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 192.378 | 192.378 | 192.378 | 0 |
@@ -38630,6 +38701,7 @@
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 181 | fc83fc2a9931 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 167.733 | 167.733 | 167.733 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 182 | 3fec64a4fa93 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 43.236 | 43.236 | 43.236 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 183 | 87328dd40ca1 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 155.71 | 155.71 | 155.71 | 0 |
+| docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 184 | 6bf955033d0c | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 168.747 | 168.747 | 168.747 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 19 | 85a0e241c05c | 1.50.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 170.882 | 170.882 | 170.882 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 2 | 40ea4e3abaa5 | 1.48.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 182.858 | 182.858 | 182.858 | 0 |
 | docker | langfuse | boringcache-docker-plus | plus | github-arm | rolling | 20 | b7a4e7bfc1cd | 1.50.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 143.704 | 143.704 | 143.704 | 0 |
@@ -38815,6 +38887,7 @@
 | docker | langfuse | gha | base | github | rolling | 181 | fc83fc2a9931 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 777.614 | 777.614 | 777.614 | - |
 | docker | langfuse | gha | base | github | rolling | 182 | 3fec64a4fa93 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 37.492 | 37.492 | 37.492 | - |
 | docker | langfuse | gha | base | github | rolling | 183 | 87328dd40ca1 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 691.241 | 691.241 | 691.241 | - |
+| docker | langfuse | gha | base | github | rolling | 184 | 6bf955033d0c | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1375.545 | 1375.545 | 1375.545 | - |
 | docker | langfuse | gha | base | github | rolling | 19 | 85a0e241c05c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 621.734 | 621.734 | 621.734 | - |
 | docker | langfuse | gha | base | github | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 735.751 | 735.751 | 735.751 | - |
 | docker | langfuse | gha | base | github | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 663.349 | 663.349 | 663.349 | - |
@@ -39005,6 +39078,7 @@
 | docker | langfuse | gha | base | github-arm | rolling | 181 | fc83fc2a9931 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 552.716 | 552.716 | 552.716 | - |
 | docker | langfuse | gha | base | github-arm | rolling | 182 | 3fec64a4fa93 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 36.989 | 36.989 | 36.989 | - |
 | docker | langfuse | gha | base | github-arm | rolling | 183 | 87328dd40ca1 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 608.334 | 608.334 | 608.334 | - |
+| docker | langfuse | gha | base | github-arm | rolling | 184 | 6bf955033d0c | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 540.527 | 540.527 | 540.527 | - |
 | docker | langfuse | gha | base | github-arm | rolling | 19 | 85a0e241c05c | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 640.472 | 640.472 | 640.472 | - |
 | docker | langfuse | gha | base | github-arm | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 2 | 0 | - | 0 | 598.876 | 500.707 | 697.045 | - |
 | docker | langfuse | gha | base | github-arm | rolling | 20 | b7a4e7bfc1cd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 476.304 | 476.304 | 476.304 | - |
@@ -39189,6 +39263,7 @@
 | docker | langfuse | gha-plus | plus | github | rolling | 181 | fc83fc2a9931 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1462.823 | 1462.823 | 1462.823 | - |
 | docker | langfuse | gha-plus | plus | github | rolling | 182 | 3fec64a4fa93 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1165.22 | 1165.22 | 1165.22 | - |
 | docker | langfuse | gha-plus | plus | github | rolling | 183 | 87328dd40ca1 | - | 1 | false | post-job, timed | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1449.342 | 1449.342 | 1449.342 | - |
+| docker | langfuse | gha-plus | plus | github | rolling | 184 | 6bf955033d0c | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1553.724 | 1553.724 | 1553.724 | - |
 | docker | langfuse | gha-plus | plus | github | rolling | 19 | 85a0e241c05c | - | 1 | false | post-job, timed | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1211.748 | 1211.748 | 1211.748 | - |
 | docker | langfuse | gha-plus | plus | github | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 604.282 | 604.282 | 604.282 | - |
 | docker | langfuse | gha-plus | plus | github | rolling | 20 | b7a4e7bfc1cd | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1044.479 | 1044.479 | 1044.479 | - |
@@ -39373,6 +39448,7 @@
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 181 | fc83fc2a9931 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1480.07 | 1480.07 | 1480.07 | - |
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 182 | 3fec64a4fa93 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1322.853 | 1322.853 | 1322.853 | - |
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 183 | 87328dd40ca1 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1397.903 | 1397.903 | 1397.903 | - |
+| docker | langfuse | gha-plus | plus | github-arm | rolling | 184 | 6bf955033d0c | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1521.436 | 1521.436 | 1521.436 | - |
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 19 | 85a0e241c05c | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1157.398 | 1157.398 | 1157.398 | - |
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 802.99 | 802.99 | 802.99 | - |
 | docker | langfuse | gha-plus | plus | github-arm | rolling | 20 | b7a4e7bfc1cd | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1069.36 | 1069.36 | 1069.36 | - |
@@ -39558,6 +39634,7 @@
 | docker | langfuse | ghcr | base | github | rolling | 181 | fc83fc2a9931 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 523.146 | 523.146 | 523.146 | - |
 | docker | langfuse | ghcr | base | github | rolling | 182 | 3fec64a4fa93 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 40.593 | 40.593 | 40.593 | - |
 | docker | langfuse | ghcr | base | github | rolling | 183 | 87328dd40ca1 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 397.211 | 397.211 | 397.211 | - |
+| docker | langfuse | ghcr | base | github | rolling | 184 | 6bf955033d0c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 497.619 | 497.619 | 497.619 | - |
 | docker | langfuse | ghcr | base | github | rolling | 19 | 85a0e241c05c | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 432.734 | 432.734 | 432.734 | - |
 | docker | langfuse | ghcr | base | github | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 368.835 | 368.835 | 368.835 | - |
 | docker | langfuse | ghcr | base | github | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 485.555 | 485.555 | 485.555 | - |
@@ -39748,6 +39825,7 @@
 | docker | langfuse | ghcr | base | github-arm | rolling | 181 | fc83fc2a9931 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 397.634 | 397.634 | 397.634 | - |
 | docker | langfuse | ghcr | base | github-arm | rolling | 182 | 3fec64a4fa93 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 34.526 | 34.526 | 34.526 | - |
 | docker | langfuse | ghcr | base | github-arm | rolling | 183 | 87328dd40ca1 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 411.206 | 411.206 | 411.206 | - |
+| docker | langfuse | ghcr | base | github-arm | rolling | 184 | 6bf955033d0c | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 405.653 | 405.653 | 405.653 | - |
 | docker | langfuse | ghcr | base | github-arm | rolling | 19 | 85a0e241c05c | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 382.048 | 382.048 | 382.048 | - |
 | docker | langfuse | ghcr | base | github-arm | rolling | 2 | 40ea4e3abaa5 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 2 | 0 | - | 0 | 391.789 | 373.29 | 410.287 | - |
 | docker | langfuse | ghcr | base | github-arm | rolling | 20 | b7a4e7bfc1cd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 368.603 | 368.603 | 368.603 | - |
@@ -53971,7 +54049,9 @@
 | docker | n8n | boringcache-docker | base | github | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 157.1 | 157.1 | 157.1 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 142.989 | 142.989 | 142.989 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 143.765 | 143.765 | 143.765 | 0 |
+| docker | n8n | boringcache-docker | base | github | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 135.825 | 135.825 | 135.825 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 159.65 | 159.65 | 159.65 | 0 |
+| docker | n8n | boringcache-docker | base | github | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 163.579 | 163.579 | 163.579 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 108.688 | 108.688 | 108.688 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 145.246 | 145.246 | 145.246 | 0 |
 | docker | n8n | boringcache-docker | base | github | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 130.56 | 130.56 | 130.56 | 0 |
@@ -57539,7 +57619,9 @@
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 121.291 | 121.291 | 121.291 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 142.613 | 142.613 | 142.613 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 116.3 | 116.3 | 116.3 | 0 |
+| docker | n8n | boringcache-docker | base | github-arm | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 146.132 | 146.132 | 146.132 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 166.522 | 166.522 | 166.522 | 0 |
+| docker | n8n | boringcache-docker | base | github-arm | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 120.217 | 120.217 | 120.217 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 108.138 | 108.138 | 108.138 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 107.146 | 107.146 | 107.146 | 0 |
 | docker | n8n | boringcache-docker | base | github-arm | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 110.991 | 110.991 | 110.991 | 0 |
@@ -61111,7 +61193,9 @@
 | docker | n8n | gha | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 192.553 | 192.553 | 192.553 | - |
 | docker | n8n | gha | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 183.597 | 183.597 | 183.597 | - |
 | docker | n8n | gha | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 166.78 | 166.78 | 166.78 | - |
+| docker | n8n | gha | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 150.744 | 150.744 | 150.744 | - |
 | docker | n8n | gha | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 177.855 | 177.855 | 177.855 | - |
+| docker | n8n | gha | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 180.028 | 180.028 | 180.028 | - |
 | docker | n8n | gha | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 165.689 | 165.689 | 165.689 | - |
 | docker | n8n | gha | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 186.898 | 186.898 | 186.898 | - |
 | docker | n8n | gha | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 163.654 | 163.654 | 163.654 | - |
@@ -64682,7 +64766,9 @@
 | docker | n8n | gha | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 149.811 | 149.811 | 149.811 | - |
 | docker | n8n | gha | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 277.206 | 277.206 | 277.206 | - |
 | docker | n8n | gha | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 148.614 | 148.614 | 148.614 | - |
+| docker | n8n | gha | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 156.156 | 156.156 | 156.156 | - |
 | docker | n8n | gha | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 127.133 | 127.133 | 127.133 | - |
+| docker | n8n | gha | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 146.908 | 146.908 | 146.908 | - |
 | docker | n8n | gha | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 149.728 | 149.728 | 149.728 | - |
 | docker | n8n | gha | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 128.79 | 128.79 | 128.79 | - |
 | docker | n8n | gha | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 141.075 | 141.075 | 141.075 | - |
@@ -68252,7 +68338,9 @@
 | docker | n8n | ghcr | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 188.506 | 188.506 | 188.506 | - |
 | docker | n8n | ghcr | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 135.47 | 135.47 | 135.47 | - |
 | docker | n8n | ghcr | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 156.242 | 156.242 | 156.242 | - |
+| docker | n8n | ghcr | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 149.891 | 149.891 | 149.891 | - |
 | docker | n8n | ghcr | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 165.358 | 165.358 | 165.358 | - |
+| docker | n8n | ghcr | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 153.329 | 153.329 | 153.329 | - |
 | docker | n8n | ghcr | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 167.785 | 167.785 | 167.785 | - |
 | docker | n8n | ghcr | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 159.377 | 159.377 | 159.377 | - |
 | docker | n8n | ghcr | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 161.27 | 161.27 | 161.27 | - |
@@ -71820,7 +71908,9 @@
 | docker | n8n | ghcr | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 139.583 | 139.583 | 139.583 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 105.852 | 105.852 | 105.852 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 105.466 | 105.466 | 105.466 | - |
+| docker | n8n | ghcr | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 144.567 | 144.567 | 144.567 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 131.462 | 131.462 | 131.462 | - |
+| docker | n8n | ghcr | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 140.687 | 140.687 | 140.687 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 133.281 | 133.281 | 133.281 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 129.078 | 129.078 | 129.078 | - |
 | docker | n8n | ghcr | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 122.866 | 122.866 | 122.866 | - |
@@ -75388,7 +75478,9 @@
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 65.058 | 65.058 | 65.058 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 60.57 | 60.57 | 60.57 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 62.581 | 62.581 | 62.581 | 0 |
+| docker | n8n-runners | boringcache-docker | base | github | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 61.083 | 61.083 | 61.083 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 57.924 | 57.924 | 57.924 | 0 |
+| docker | n8n-runners | boringcache-docker | base | github | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 67.33 | 67.33 | 67.33 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | - | - | 1 | 0 | - | 0 | 59.29 | 59.29 | 59.29 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 71.938 | 71.938 | 71.938 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 55.178 | 55.178 | 55.178 | 0 |
@@ -78957,7 +79049,9 @@
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 80.573 | 80.573 | 80.573 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 51.93 | 51.93 | 51.93 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 45.839 | 45.839 | 45.839 | 0 |
+| docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 42.64 | 42.64 | 42.64 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 50.283 | 50.283 | 50.283 | 0 |
+| docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 44.732 | 44.732 | 44.732 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 55.365 | 55.365 | 55.365 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 47.61 | 47.61 | 47.61 | 0 |
 | docker | n8n-runners | boringcache-docker | base | github-arm | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 51.501 | 51.501 | 51.501 | 0 |
@@ -82526,7 +82620,9 @@
 | docker | n8n-runners | gha | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 78.858 | 78.858 | 78.858 | - |
 | docker | n8n-runners | gha | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 80.297 | 80.297 | 80.297 | - |
 | docker | n8n-runners | gha | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 85.22 | 85.22 | 85.22 | - |
+| docker | n8n-runners | gha | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 80.071 | 80.071 | 80.071 | - |
 | docker | n8n-runners | gha | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 82.353 | 82.353 | 82.353 | - |
+| docker | n8n-runners | gha | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 86.501 | 86.501 | 86.501 | - |
 | docker | n8n-runners | gha | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 101.575 | 101.575 | 101.575 | - |
 | docker | n8n-runners | gha | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 90.762 | 90.762 | 90.762 | - |
 | docker | n8n-runners | gha | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 98.193 | 98.193 | 98.193 | - |
@@ -86093,7 +86189,9 @@
 | docker | n8n-runners | gha | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 75.595 | 75.595 | 75.595 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 125.799 | 125.799 | 125.799 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 74.614 | 74.614 | 74.614 | - |
+| docker | n8n-runners | gha | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 93.175 | 93.175 | 93.175 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 74.933 | 74.933 | 74.933 | - |
+| docker | n8n-runners | gha | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 77.984 | 77.984 | 77.984 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 76.179 | 76.179 | 76.179 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 67.777 | 67.777 | 67.777 | - |
 | docker | n8n-runners | gha | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 65.981 | 65.981 | 65.981 | - |
@@ -89665,7 +89763,9 @@
 | docker | n8n-runners | ghcr | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 81.013 | 81.013 | 81.013 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 75.771 | 75.771 | 75.771 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 75.955 | 75.955 | 75.955 | - |
+| docker | n8n-runners | ghcr | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 77.712 | 77.712 | 77.712 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 75.275 | 75.275 | 75.275 | - |
+| docker | n8n-runners | ghcr | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 70.771 | 70.771 | 70.771 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 68.644 | 68.644 | 68.644 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 67.079 | 67.079 | 67.079 | - |
 | docker | n8n-runners | ghcr | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 69.927 | 69.927 | 69.927 | - |
@@ -93232,7 +93332,9 @@
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 69.573 | 69.573 | 69.573 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 69.2 | 69.2 | 69.2 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 67.251 | 67.251 | 67.251 | - |
+| docker | n8n-runners | ghcr | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 66.515 | 66.515 | 66.515 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 62.243 | 62.243 | 62.243 | - |
+| docker | n8n-runners | ghcr | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 57.217 | 57.217 | 57.217 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 64.598 | 64.598 | 64.598 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 63.527 | 63.527 | 63.527 | - |
 | docker | n8n-runners | ghcr | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 60.904 | 60.904 | 60.904 | - |
@@ -96801,7 +96903,9 @@
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 113.23 | 113.23 | 113.23 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 80.932 | 80.932 | 80.932 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 99.074 | 99.074 | 99.074 | 0 |
+| docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 79.283 | 79.283 | 79.283 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 83.396 | 83.396 | 83.396 | 0 |
+| docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 103.925 | 103.925 | 103.925 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 83.531 | 83.531 | 83.531 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 86.219 | 86.219 | 86.219 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 86.044 | 86.044 | 86.044 | 0 |
@@ -100370,7 +100474,9 @@
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 3566 | c2684207def4 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 104.275 | 104.275 | 104.275 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 3567 | 3441d02e2bff | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 87.104 | 87.104 | 87.104 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 3568 | 2229860b575e | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 65.61 | 65.61 | 65.61 | 0 |
+| docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 3569 | f1a12a7cb919 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 70.626 | 70.626 | 70.626 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 357 | d904e7a24767 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 87.7 | 87.7 | 87.7 | 0 |
+| docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 3570 | 4233092c8cbe | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 78.264 | 78.264 | 78.264 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 358 | 4e217aeac6b0 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 75.098 | 75.098 | 75.098 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 359 | 983f5ecea86b | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 80.438 | 80.438 | 80.438 | 0 |
 | docker | n8n-runners-distroless | boringcache-docker | base | github-arm | rolling | 36 | f2050832cf7a | 1.40.1 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 83.808 | 83.808 | 83.808 | 0 |
@@ -103943,7 +104049,9 @@
 | docker | n8n-runners-distroless | gha | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 147.64 | 147.64 | 147.64 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 148.299 | 148.299 | 148.299 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 119.533 | 119.533 | 119.533 | - |
+| docker | n8n-runners-distroless | gha | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 154.137 | 154.137 | 154.137 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 146.035 | 146.035 | 146.035 | - |
+| docker | n8n-runners-distroless | gha | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 158.082 | 158.082 | 158.082 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 128.586 | 128.586 | 128.586 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 164.314 | 164.314 | 164.314 | - |
 | docker | n8n-runners-distroless | gha | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 124.664 | 124.664 | 124.664 | - |
@@ -107512,7 +107620,9 @@
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 126.945 | 126.945 | 126.945 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 117.972 | 117.972 | 117.972 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 127.435 | 127.435 | 127.435 | - |
+| docker | n8n-runners-distroless | gha | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 198.154 | 198.154 | 198.154 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 121.846 | 121.846 | 121.846 | - |
+| docker | n8n-runners-distroless | gha | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 135.33 | 135.33 | 135.33 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 123.069 | 123.069 | 123.069 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 144.09 | 144.09 | 144.09 | - |
 | docker | n8n-runners-distroless | gha | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 131.625 | 131.625 | 131.625 | - |
@@ -111080,7 +111190,9 @@
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 130.188 | 130.188 | 130.188 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 122.018 | 122.018 | 122.018 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 102.905 | 102.905 | 102.905 | - |
+| docker | n8n-runners-distroless | ghcr | base | github | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 109.765 | 109.765 | 109.765 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | - | - | 1 | 0 | - | 0 | 122.476 | 122.476 | 122.476 | - |
+| docker | n8n-runners-distroless | ghcr | base | github | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 134.895 | 134.895 | 134.895 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 121.343 | 121.343 | 121.343 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 108.106 | 108.106 | 108.106 | - |
 | docker | n8n-runners-distroless | ghcr | base | github | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 120.816 | 120.816 | 120.816 | - |
@@ -114648,7 +114760,9 @@
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 3566 | c2684207def4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 129.215 | 129.215 | 129.215 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 3567 | 3441d02e2bff | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 112.62 | 112.62 | 112.62 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 3568 | 2229860b575e | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 106.666 | 106.666 | 106.666 | - |
+| docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 3569 | f1a12a7cb919 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 119.465 | 119.465 | 119.465 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 357 | d904e7a24767 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 100.824 | 100.824 | 100.824 | - |
+| docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 3570 | 4233092c8cbe | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 109.553 | 109.553 | 109.553 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 358 | 4e217aeac6b0 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 97.688 | 97.688 | 97.688 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 359 | 983f5ecea86b | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 103.935 | 103.935 | 103.935 | - |
 | docker | n8n-runners-distroless | ghcr | base | github-arm | rolling | 36 | f2050832cf7a | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 97.111 | 97.111 | 97.111 | - |
@@ -115515,6 +115629,8 @@
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 251 | 961c2751d66c | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 15.967 | 15.967 | 15.967 | 0 |
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 252 | ae6a1ffc5dca | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 14.302 | 14.302 | 14.302 | 0 |
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 253 | 53d59125f8d0 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 12.228 | 12.228 | 12.228 | 0 |
+| docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 254 | 02839a7360fb | 1.50.2 | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 20.343 | 20.343 | 20.343 | 0 |
+| docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 255 | 7c1dbfc35a84 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 18.175 | 18.175 | 18.175 | 0 |
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 42 | ebee8114542e | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 199.109 | 199.109 | 199.109 | 0 |
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 43 | 2c6062c97b74 | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 11.192 | 11.192 | 11.192 | 0 |
 | docker | onyx-devcontainer | boringcache-docker | base | github | rolling | 44 | 4f8b13791550 | 1.50.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 16.816 | 16.816 | 16.816 | 0 |
@@ -115727,6 +115843,8 @@
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 251 | 961c2751d66c | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 4.445 | 4.445 | 4.445 | - |
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 252 | ae6a1ffc5dca | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 5.026 | 5.026 | 5.026 | - |
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 253 | 53d59125f8d0 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3.551 | 3.551 | 3.551 | - |
+| docker | onyx-devcontainer | ghcr-min | base | github | rolling | 254 | 02839a7360fb | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 4.75 | 4.75 | 4.75 | - |
+| docker | onyx-devcontainer | ghcr-min | base | github | rolling | 255 | 7c1dbfc35a84 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 5.179 | 5.179 | 5.179 | - |
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 42 | ebee8114542e | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 213.14 | 213.14 | 213.14 | - |
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 43 | 2c6062c97b74 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 4.357 | 4.357 | 4.357 | - |
 | docker | onyx-devcontainer | ghcr-min | base | github | rolling | 44 | 4f8b13791550 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 4.089 | 4.089 | 4.089 | - |
@@ -117777,6 +117895,7 @@
 | docker | posthog | boringcache-docker | base | github | rolling | 903 | 9b0bd442c8fd | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1167.009 | 1167.009 | 1167.009 | 0 |
 | docker | posthog | boringcache-docker | base | github | rolling | 904 | bbdb0f52f9f4 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1034.289 | 1034.289 | 1034.289 | 0 |
 | docker | posthog | boringcache-docker | base | github | rolling | 905 | febb14948d6d | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1186.803 | 1186.803 | 1186.803 | 0 |
+| docker | posthog | boringcache-docker | base | github | rolling | 906 | 3af3f507d93d | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1130.121 | 1130.121 | 1130.121 | 0 |
 | docker | posthog | boringcache-docker | base | github | rolling | 91 | b901a5ee0aa8 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 941.94 | 941.94 | 941.94 | 0 |
 | docker | posthog | boringcache-docker | base | github | rolling | 92 | cf5d0950cbab | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 852.513 | 852.513 | 852.513 | 0 |
 | docker | posthog | boringcache-docker | base | github | rolling | 93 | 3d9e434729ba | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 984.703 | 984.703 | 984.703 | 0 |
@@ -118685,6 +118804,7 @@
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 903 | 9b0bd442c8fd | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 784.631 | 784.631 | 784.631 | 0 |
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 904 | bbdb0f52f9f4 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 995.435 | 995.435 | 995.435 | 0 |
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 905 | febb14948d6d | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 766.586 | 766.586 | 766.586 | 0 |
+| docker | posthog | boringcache-docker | base | github-arm | rolling | 906 | 3af3f507d93d | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 826.179 | 826.179 | 826.179 | 0 |
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 91 | b901a5ee0aa8 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 643.874 | 643.874 | 643.874 | 0 |
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 92 | cf5d0950cbab | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 618.973 | 618.973 | 618.973 | 0 |
 | docker | posthog | boringcache-docker | base | github-arm | rolling | 93 | 3d9e434729ba | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 722.988 | 722.988 | 722.988 | 0 |
@@ -119595,6 +119715,7 @@
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 903 | 9b0bd442c8fd | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1322.316 | 1322.316 | 1322.316 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 904 | bbdb0f52f9f4 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1043.799 | 1043.799 | 1043.799 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 905 | febb14948d6d | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1153.341 | 1153.341 | 1153.341 | 0 |
+| docker | posthog | boringcache-docker-plus | plus | github | rolling | 906 | 3af3f507d93d | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1185.407 | 1185.407 | 1185.407 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 91 | b901a5ee0aa8 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 988.68 | 988.68 | 988.68 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 92 | cf5d0950cbab | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 981.571 | 981.571 | 981.571 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github | rolling | 93 | 3d9e434729ba | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1083.63 | 1083.63 | 1083.63 | 0 |
@@ -120504,6 +120625,7 @@
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 903 | 9b0bd442c8fd | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 943.372 | 943.372 | 943.372 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 904 | bbdb0f52f9f4 | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 771.992 | 771.992 | 771.992 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 905 | febb14948d6d | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 906.144 | 906.144 | 906.144 | 0 |
+| docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 906 | 3af3f507d93d | 1.50.2 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 788.968 | 788.968 | 788.968 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 91 | b901a5ee0aa8 | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 885.324 | 885.324 | 885.324 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 92 | cf5d0950cbab | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 948.632 | 948.632 | 948.632 | 0 |
 | docker | posthog | boringcache-docker-plus | plus | github-arm | rolling | 93 | 3d9e434729ba | 1.41.0 | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 1008.792 | 1008.792 | 1008.792 | 0 |
@@ -121416,6 +121538,7 @@
 | docker | posthog | gha | base | github | rolling | 903 | 9b0bd442c8fd | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1731.464 | 1731.464 | 1731.464 | - |
 | docker | posthog | gha | base | github | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2027.938 | 2027.938 | 2027.938 | - |
 | docker | posthog | gha | base | github | rolling | 905 | febb14948d6d | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1353.054 | 1353.054 | 1353.054 | - |
+| docker | posthog | gha | base | github | rolling | 906 | 3af3f507d93d | - | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1740.991 | 1740.991 | 1740.991 | - |
 | docker | posthog | gha | base | github | rolling | 91 | b901a5ee0aa8 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1288.647 | 1288.647 | 1288.647 | - |
 | docker | posthog | gha | base | github | rolling | 92 | cf5d0950cbab | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1542.422 | 1542.422 | 1542.422 | - |
 | docker | posthog | gha | base | github | rolling | 93 | 3d9e434729ba | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 2036.714 | 2036.714 | 2036.714 | - |
@@ -122324,6 +122447,7 @@
 | docker | posthog | gha | base | github-arm | rolling | 903 | 9b0bd442c8fd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2040.653 | 2040.653 | 2040.653 | - |
 | docker | posthog | gha | base | github-arm | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2169.953 | 2169.953 | 2169.953 | - |
 | docker | posthog | gha | base | github-arm | rolling | 905 | febb14948d6d | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 3049.911 | 3049.911 | 3049.911 | - |
+| docker | posthog | gha | base | github-arm | rolling | 906 | 3af3f507d93d | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1304.208 | 1304.208 | 1304.208 | - |
 | docker | posthog | gha | base | github-arm | rolling | 91 | b901a5ee0aa8 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 1120.885 | 1120.885 | 1120.885 | - |
 | docker | posthog | gha | base | github-arm | rolling | 92 | cf5d0950cbab | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 1363.782 | 1363.782 | 1363.782 | - |
 | docker | posthog | gha | base | github-arm | rolling | 93 | 3d9e434729ba | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 1413.37 | 1413.37 | 1413.37 | - |
@@ -123203,6 +123327,7 @@
 | docker | posthog | gha-plus | plus | github | rolling | 903 | 9b0bd442c8fd | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3475.869 | 3475.869 | 3475.869 | - |
 | docker | posthog | gha-plus | plus | github | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3409.911 | 3409.911 | 3409.911 | - |
 | docker | posthog | gha-plus | plus | github | rolling | 905 | febb14948d6d | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2443.721 | 2443.721 | 2443.721 | - |
+| docker | posthog | gha-plus | plus | github | rolling | 906 | 3af3f507d93d | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3197.011 | 3197.011 | 3197.011 | - |
 | docker | posthog | gha-plus | plus | github | rolling | 91 | b901a5ee0aa8 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | docker | posthog | gha-plus | plus | github | rolling | 92 | cf5d0950cbab | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | docker | posthog | gha-plus | plus | github | rolling | 93 | 3d9e434729ba | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
@@ -124081,6 +124206,7 @@
 | docker | posthog | gha-plus | plus | github-arm | rolling | 903 | 9b0bd442c8fd | - | 1 | false | post-job, timed | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2666.811 | 2666.811 | 2666.811 | - |
 | docker | posthog | gha-plus | plus | github-arm | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2291.01 | 2291.01 | 2291.01 | - |
 | docker | posthog | gha-plus | plus | github-arm | rolling | 905 | febb14948d6d | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2316.575 | 2316.575 | 2316.575 | - |
+| docker | posthog | gha-plus | plus | github-arm | rolling | 906 | 3af3f507d93d | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 2216.701 | 2216.701 | 2216.701 | - |
 | docker | posthog | gha-plus | plus | github-arm | rolling | 91 | b901a5ee0aa8 | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | docker | posthog | gha-plus | plus | github-arm | rolling | 92 | cf5d0950cbab | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
 | docker | posthog | gha-plus | plus | github-arm | rolling | 93 | 3d9e434729ba | - | 1 | false | post-job, timed | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 1 | unmeasured | unmeasured | unmeasured | - |
@@ -124989,6 +125115,7 @@
 | docker | posthog | ghcr | base | github | rolling | 903 | 9b0bd442c8fd | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1642.6 | 1642.6 | 1642.6 | - |
 | docker | posthog | ghcr | base | github | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1364.851 | 1364.851 | 1364.851 | - |
 | docker | posthog | ghcr | base | github | rolling | 905 | febb14948d6d | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1570.977 | 1570.977 | 1570.977 | - |
+| docker | posthog | ghcr | base | github | rolling | 906 | 3af3f507d93d | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1387.473 | 1387.473 | 1387.473 | - |
 | docker | posthog | ghcr | base | github | rolling | 91 | b901a5ee0aa8 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1277.485 | 1277.485 | 1277.485 | - |
 | docker | posthog | ghcr | base | github | rolling | 92 | cf5d0950cbab | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1152.112 | 1152.112 | 1152.112 | - |
 | docker | posthog | ghcr | base | github | rolling | 93 | 3d9e434729ba | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 1753.384 | 1753.384 | 1753.384 | - |
@@ -125896,6 +126023,7 @@
 | docker | posthog | ghcr | base | github-arm | rolling | 903 | 9b0bd442c8fd | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1347.047 | 1347.047 | 1347.047 | - |
 | docker | posthog | ghcr | base | github-arm | rolling | 904 | bbdb0f52f9f4 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1470.322 | 1470.322 | 1470.322 | - |
 | docker | posthog | ghcr | base | github-arm | rolling | 905 | febb14948d6d | - | 1 | false | in-phase | github arm 4c | Neoverse-V3 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 980.27 | 980.27 | 980.27 | - |
+| docker | posthog | ghcr | base | github-arm | rolling | 906 | 3af3f507d93d | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | 15941 | 144 | 1 | 0 | - | 0 | 1220.076 | 1220.076 | 1220.076 | - |
 | docker | posthog | ghcr | base | github-arm | rolling | 91 | b901a5ee0aa8 | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 951.927 | 951.927 | 951.927 | - |
 | docker | posthog | ghcr | base | github-arm | rolling | 92 | cf5d0950cbab | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 920.142 | 920.142 | 920.142 | - |
 | docker | posthog | ghcr | base | github-arm | rolling | 93 | 3d9e434729ba | - | 1 | false | in-phase | github arm 4c | Neoverse-N2 | 4 | - | - | 1 | 0 | - | 0 | 987.813 | 987.813 | 987.813 | - |
@@ -128082,6 +128210,7 @@
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 153 | 32da42fad42f | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 154 | 6da4e2ed7ed0 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 155 | b3881e530f02 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
+| docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 156 | 4d81a3f9f88a | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | 0 |
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 21 | 060241add445 | 1.50.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 410.097 | 410.097 | 410.097 | 0 |
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 22 | 7fc142b1d206 | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 426.599 | 426.599 | 426.599 | 0 |
 | docker | trigger-dev | boringcache-docker-plus | plus | github | rolling | 23 | b4e25991cd2d | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 518.756 | 518.756 | 518.756 | 0 |
@@ -128218,6 +128347,7 @@
 | docker | trigger-dev | gha-plus | plus | github | rolling | 153 | 32da42fad42f | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1032.692 | 1032.692 | 1032.692 | - |
 | docker | trigger-dev | gha-plus | plus | github | rolling | 154 | 6da4e2ed7ed0 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1201.481 | 1201.481 | 1201.481 | - |
 | docker | trigger-dev | gha-plus | plus | github | rolling | 155 | b3881e530f02 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1072.275 | 1072.275 | 1072.275 | - |
+| docker | trigger-dev | gha-plus | plus | github | rolling | 156 | 4d81a3f9f88a | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1312.712 | 1312.712 | 1312.712 | - |
 | docker | trigger-dev | gha-plus | plus | github | rolling | 21 | 060241add445 | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 1003.009 | 1003.009 | 1003.009 | - |
 | docker | trigger-dev | gha-plus | plus | github | rolling | 22 | 7fc142b1d206 | - | 1 | false | post-job, timed | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 1134.765 | 1134.765 | 1134.765 | - |
 | docker | trigger-dev | gha-plus | plus | github | rolling | 23 | b4e25991cd2d | - | 1 | false | post-job, timed | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 951.878 | 951.878 | 951.878 | - |
@@ -135487,6 +135617,8 @@
 | nx | twenty | boringcache-nx | base | github | rolling | 318 | 78862c3ef2c5 | 1.50.2 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 270.338 | 270.338 | 270.338 | 0 |
 | nx | twenty | boringcache-nx | base | github | rolling | 319 | 9c1914390d7b | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 47.793 | 47.793 | 47.793 | 0 |
 | nx | twenty | boringcache-nx | base | github | rolling | 320 | 5f614a3b774a | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 323.786 | 323.786 | 323.786 | 0 |
+| nx | twenty | boringcache-nx | base | github | rolling | 321 | b5cfa368ea0b | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 284.643 | 284.643 | 284.643 | 0 |
+| nx | twenty | boringcache-nx | base | github | rolling | 322 | 7246809f835e | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 58.889 | 58.889 | 58.889 | 0 |
 | nx | twenty | boringcache-nx | base | github | rolling | 95 | 2000c36b9cee | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 381.109 | 381.109 | 381.109 | 0 |
 | nx | twenty | boringcache-nx | base | github | rolling | 96 | 23c590cdeae9 | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 61.936 | 61.936 | 61.936 | 0 |
 | nx | twenty | boringcache-nx | base | github | rolling | 97 | deb59102f009 | 1.50.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 230.287 | 230.287 | 230.287 | 0 |
@@ -135713,6 +135845,8 @@
 | nx | twenty | gha | base | github | rolling | 318 | 78862c3ef2c5 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 352.392 | 352.392 | 352.392 | - |
 | nx | twenty | gha | base | github | rolling | 319 | 9c1914390d7b | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 425.605 | 425.605 | 425.605 | - |
 | nx | twenty | gha | base | github | rolling | 320 | 5f614a3b774a | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 428.177 | 428.177 | 428.177 | - |
+| nx | twenty | gha | base | github | rolling | 321 | b5cfa368ea0b | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 335.899 | 335.899 | 335.899 | - |
+| nx | twenty | gha | base | github | rolling | 322 | 7246809f835e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 283.783 | 283.783 | 283.783 | - |
 | nx | twenty | gha | base | github | rolling | 95 | 2000c36b9cee | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 385.056 | 385.056 | 385.056 | - |
 | nx | twenty | gha | base | github | rolling | 96 | 23c590cdeae9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 293.033 | 293.033 | 293.033 | - |
 | nx | twenty | gha | base | github | rolling | 97 | deb59102f009 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 325.406 | 325.406 | 325.406 | - |
@@ -138101,6 +138235,7 @@
 | run | greptimedb | boringcache-run | base | github | rolling | 125 | c2e72620689d | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3094.098 | 3094.098 | 3094.098 | - |
 | run | greptimedb | boringcache-run | base | github | rolling | 126 | 9a8df3b73a3a | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3115.695 | 3115.695 | 3115.695 | - |
 | run | greptimedb | boringcache-run | base | github | rolling | 127 | 39c6d4fd896a | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3288.69 | 3288.69 | 3288.69 | - |
+| run | greptimedb | boringcache-run | base | github | rolling | 128 | 4b205bc0f023 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2150.393 | 2150.393 | 2150.393 | - |
 | run | greptimedb | boringcache-run | base | github | rolling | 47 | 768834c4659c | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3841.299 | 3841.299 | 3841.299 | - |
 | run | greptimedb | boringcache-run | base | github | rolling | 48 | 7f367720f66e | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2851.147 | 2851.147 | 2851.147 | - |
 | run | greptimedb | boringcache-run | base | github | rolling | 49 | dca65604a9f3 | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2926.816 | 2926.816 | 2926.816 | - |
@@ -138182,6 +138317,7 @@
 | run | greptimedb | gha | base | github | rolling | 125 | c2e72620689d | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2650.522 | 2650.522 | 2650.522 | - |
 | run | greptimedb | gha | base | github | rolling | 126 | 9a8df3b73a3a | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 2486.378 | 2486.378 | 2486.378 | - |
 | run | greptimedb | gha | base | github | rolling | 127 | 39c6d4fd896a | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2623.293 | 2623.293 | 2623.293 | - |
+| run | greptimedb | gha | base | github | rolling | 128 | 4b205bc0f023 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3192.668 | 3192.668 | 3192.668 | - |
 | run | greptimedb | gha | base | github | rolling | 47 | 768834c4659c | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3909.104 | 3909.104 | 3909.104 | - |
 | run | greptimedb | gha | base | github | rolling | 48 | 7f367720f66e | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | run | greptimedb | gha | base | github | rolling | 49 | dca65604a9f3 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2863.612 | 2863.612 | 2863.612 | - |
@@ -138264,6 +138400,7 @@
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 126 | 9a8df3b73a3a | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3182.525 | 3182.525 | 3182.525 | - |
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 127 | 39c6d4fd896a | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3008.234 | 3008.234 | 3008.234 | - |
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 128 | 4b205bc0f023 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3012.111 | 3012.111 | 3012.111 | - |
+| run | greptimedb-runner | boringcache-run | base | github | rolling | 129 | 3a1d0d110f44 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 3129.388 | 3129.388 | 3129.388 | - |
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 47 | 768834c4659c | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | INTEL(R) XEON(R) PLATINUM 8573C | 4 | 15982 | 144 | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 48 | 7f367720f66e | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 4028.43 | 4028.43 | 4028.43 | - |
 | run | greptimedb-runner | boringcache-run | base | github | rolling | 49 | dca65604a9f3 | 1.50.0 --profile=build --no-git --fail-on-cache-error | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2274.238 | 2274.238 | 2274.238 | - |
@@ -138346,6 +138483,7 @@
 | run | greptimedb-runner | gha | base | github | rolling | 126 | 9a8df3b73a3a | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3267.69 | 3267.69 | 3267.69 | - |
 | run | greptimedb-runner | gha | base | github | rolling | 127 | 39c6d4fd896a | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2441.464 | 2441.464 | 2441.464 | - |
 | run | greptimedb-runner | gha | base | github | rolling | 128 | 4b205bc0f023 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2505.221 | 2505.221 | 2505.221 | - |
+| run | greptimedb-runner | gha | base | github | rolling | 129 | 3a1d0d110f44 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3000.318 | 3000.318 | 3000.318 | - |
 | run | greptimedb-runner | gha | base | github | rolling | 47 | 768834c4659c | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 3210.7 | 3210.7 | 3210.7 | - |
 | run | greptimedb-runner | gha | base | github | rolling | 48 | 7f367720f66e | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 2070.715 | 2070.715 | 2070.715 | - |
 | run | greptimedb-runner | gha | base | github | rolling | 49 | dca65604a9f3 | - | 1 | false | in-phase | github 4c | - | - | - | - | 1 | 1 | setup_failure (1) | 0 | unmeasured | unmeasured | unmeasured | - |
@@ -143657,6 +143795,8 @@
 | turbo | n8n | boringcache-turbo | base | github | rolling | 3619 | badd1ba488c8 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 93.543 | 93.543 | 93.543 | 0 |
 | turbo | n8n | boringcache-turbo | base | github | rolling | 362 | 209adf9a7ee9 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 101.194 | 101.194 | 101.194 | 0 |
 | turbo | n8n | boringcache-turbo | base | github | rolling | 3620 | c85e075d6fd9 | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 78.171 | 78.171 | 78.171 | 0 |
+| turbo | n8n | boringcache-turbo | base | github | rolling | 3621 | 2f05a12c67ef | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 103.614 | 103.614 | 103.614 | 0 |
+| turbo | n8n | boringcache-turbo | base | github | rolling | 3622 | d9bcfe6cffbf | 1.50.2 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 194.848 | 194.848 | 194.848 | 0 |
 | turbo | n8n | boringcache-turbo | base | github | rolling | 363 | 5d208c85ed27 | 1.41.0 | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | - | - | 1 | 0 | - | 0 | 118.903 | 118.903 | 118.903 | 0 |
 | turbo | n8n | boringcache-turbo | base | github | rolling | 364 | 1ad3c5480356 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 100.225 | 100.225 | 100.225 | 0 |
 | turbo | n8n | boringcache-turbo | base | github | rolling | 365 | 5a4632740125 | 1.41.0 | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 122.396 | 122.396 | 122.396 | 0 |
@@ -147274,6 +147414,8 @@
 | turbo | n8n | depot-cache | base | github | rolling | 3619 | badd1ba488c8 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 224.476 | 224.476 | 224.476 | - |
 | turbo | n8n | depot-cache | base | github | rolling | 362 | 209adf9a7ee9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 137.938 | 137.938 | 137.938 | - |
 | turbo | n8n | depot-cache | base | github | rolling | 3620 | c85e075d6fd9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 188.061 | 188.061 | 188.061 | - |
+| turbo | n8n | depot-cache | base | github | rolling | 3621 | 2f05a12c67ef | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 153.895 | 153.895 | 153.895 | - |
+| turbo | n8n | depot-cache | base | github | rolling | 3622 | d9bcfe6cffbf | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 182.039 | 182.039 | 182.039 | - |
 | turbo | n8n | depot-cache | base | github | rolling | 363 | 5d208c85ed27 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 159.461 | 159.461 | 159.461 | - |
 | turbo | n8n | depot-cache | base | github | rolling | 364 | 1ad3c5480356 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | - | - | 1 | 0 | - | 0 | 89.429 | 89.429 | 89.429 | - |
 | turbo | n8n | depot-cache | base | github | rolling | 365 | 5a4632740125 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 168.361 | 168.361 | 168.361 | - |
@@ -150896,6 +151038,8 @@
 | turbo | n8n | gha | base | github | rolling | 3619 | badd1ba488c8 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 126.975 | 126.975 | 126.975 | - |
 | turbo | n8n | gha | base | github | rolling | 362 | 209adf9a7ee9 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 209.039 | 209.039 | 209.039 | - |
 | turbo | n8n | gha | base | github | rolling | 3620 | c85e075d6fd9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 246.58 | 246.58 | 246.58 | - |
+| turbo | n8n | gha | base | github | rolling | 3621 | 2f05a12c67ef | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 144.364 | 144.364 | 144.364 | - |
+| turbo | n8n | gha | base | github | rolling | 3622 | d9bcfe6cffbf | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz | 4 | 15982 | 144 | 1 | 0 | - | 0 | 205.905 | 205.905 | 205.905 | - |
 | turbo | n8n | gha | base | github | rolling | 363 | 5d208c85ed27 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 304.933 | 304.933 | 304.933 | - |
 | turbo | n8n | gha | base | github | rolling | 364 | 1ad3c5480356 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 269.023 | 269.023 | 269.023 | - |
 | turbo | n8n | gha | base | github | rolling | 365 | 5a4632740125 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 271.805 | 271.805 | 271.805 | - |
@@ -154517,6 +154661,8 @@
 | turbo | n8n | vercel | base | github | rolling | 3619 | badd1ba488c8 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 110.856 | 110.856 | 110.856 | - |
 | turbo | n8n | vercel | base | github | rolling | 362 | 209adf9a7ee9 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 90.703 | 90.703 | 90.703 | - |
 | turbo | n8n | vercel | base | github | rolling | 3620 | c85e075d6fd9 | - | 1 | false | in-phase | github 4c | Intel(R) Xeon(R) 6973P-C | 4 | 15982 | 144 | 1 | 0 | - | 0 | 81.654 | 81.654 | 81.654 | - |
+| turbo | n8n | vercel | base | github | rolling | 3621 | 2f05a12c67ef | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 166.361 | 166.361 | 166.361 | - |
+| turbo | n8n | vercel | base | github | rolling | 3622 | d9bcfe6cffbf | - | 1 | false | in-phase | github 4c | AMD EPYC 9V45 96-Core Processor | 4 | 15983 | 144 | 1 | 0 | - | 0 | 151.764 | 151.764 | 151.764 | - |
 | turbo | n8n | vercel | base | github | rolling | 363 | 5d208c85ed27 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 163.209 | 163.209 | 163.209 | - |
 | turbo | n8n | vercel | base | github | rolling | 364 | 1ad3c5480356 | - | 1 | false | in-phase | github 4c | AMD EPYC 7763 64-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 99.08 | 99.08 | 99.08 | - |
 | turbo | n8n | vercel | base | github | rolling | 365 | 5a4632740125 | - | 1 | false | in-phase | github 4c | AMD EPYC 9V74 80-Core Processor | 4 | - | - | 1 | 0 | - | 0 | 154.635 | 154.635 | 154.635 | - |
@@ -155657,8 +155803,8 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | buck2 | executorch | github | rolling | 1.50.0 | 79 | 1417 | 1495 | nativelink | base | github 4c | 8.781 | 6.385 | 111.268 | 0 |
 | buck2 | executorch | github | rolling | 1.50.1 | 2 | 1496 | 1497 | boringcache-buck2 | base | github 4c | 8.141 | 6.419 | 9.862 | 0 |
 | buck2 | executorch | github | rolling | 1.50.1 | 2 | 1496 | 1497 | nativelink | base | github 4c | 8.087 | 7.282 | 8.892 | 0 |
-| buck2 | executorch | github | rolling | 1.50.2 | 102 | 1498 | 1599 | boringcache-buck2 | base | github 4c | 10.607 | 6.724 | 67.818 | 0 |
-| buck2 | executorch | github | rolling | 1.50.2 | 102 | 1498 | 1599 | nativelink | base | github 4c | 9.22 | 6.407 | 56.726 | 0 |
+| buck2 | executorch | github | rolling | 1.50.2 | 103 | 1498 | 1600 | boringcache-buck2 | base | github 4c | 10.601 | 6.724 | 67.818 | 0 |
+| buck2 | executorch | github | rolling | 1.50.2 | 103 | 1498 | 1600 | nativelink | base | github 4c | 9.214 | 6.407 | 56.726 | 0 |
 | cargo | bevy-explorer | github | rolling-2 | 1.45.0, 1.45.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 8 | 1 | 8 | boringcache-cargo | base | github 4c | 503.571 | 242.38 | 959.824 | 0 |
 | cargo | bevy-explorer | github | rolling-2 | 1.45.0, 1.45.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 8 | 1 | 8 | boringcache-cargo-plus | plus | github 4c | 374.016 | 134.658 | 819.999 | 0 |
 | cargo | bevy-explorer | github | rolling-2 | 1.45.0, 1.45.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=25GiB | 8 | 1 | 8 | gha | base | github 4c | 622.696 | 283.857 | 973.568 | 0 |
@@ -155671,10 +155817,10 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | cargo | codex | github-26 | rolling-5 | 1.50.0, 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 28 | 216 | 253 | boringcache-cargo-plus | plus | github 4c | 1067.487 | 331.318 | 1692.162 | 0 |
 | cargo | codex | github-26 | rolling-5 | 1.50.0, 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 28 | 216 | 253 | gha | base | github 4c | 1542.901 | 1231.194 | 2024.399 | 0 |
 | cargo | codex | github-26 | rolling-5 | 1.50.0, 1.50.0 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 28 | 216 | 253 | gha-plus | plus | github 4c | 1765.61 | 1258.734 | 2518.45 | 0 |
-| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 46 | 281 | 351 | boringcache-cargo | base | github 4c | 1459.783 | 1177.022 | 1779.722 | 0 |
-| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 46 | 281 | 351 | boringcache-cargo-plus | plus | github 4c | 1128.354 | 208.12 | 1779.606 | 0 |
-| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 46 | 281 | 351 | gha | base | github 4c | 1582.305 | 1234.57 | 2237.354 | 0 |
-| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 46 | 281 | 351 | gha-plus | plus | github 4c | 1637.999 | 1301.077 | 2292.94 | 0 |
+| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 47 | 281 | 352 | boringcache-cargo | base | github 4c | 1481.421 | 1177.022 | 1779.722 | 0 |
+| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 47 | 281 | 352 | boringcache-cargo-plus | plus | github 4c | 1125.987 | 208.12 | 1779.606 | 0 |
+| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 47 | 281 | 352 | gha | base | github 4c | 1584.835 | 1234.57 | 2237.354 | 0 |
+| cargo | codex | github-26 | rolling-5 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=55GiB | 47 | 281 | 352 | gha-plus | plus | github 4c | 1655.82 | 1301.077 | 2292.94 | 0 |
 | cargo | codex-release | avrea-macos-8 | rolling | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | 1 | 1 | boringcache-cargo | base | avrea macos 8c | 1235.105 | 1235.105 | 1235.105 | 0 |
 | cargo | codex-release | avrea-macos-8 | rolling | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | 1 | 1 | boringcache-cargo-plus | plus | avrea macos 8c | 1049.554 | 1049.554 | 1049.554 | 0 |
 | cargo | codex-release | avrea-macos-8 | rolling | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 1 | 1 | 1 | gha | base | avrea macos 8c | 1224.4 | 1224.4 | 1224.4 | 0 |
@@ -155884,10 +156030,10 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | cargo | posthog-mcp | github | rolling-2 | 1.50.1, 1.50.1 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 18 | 346 | 363 | boringcache-cargo-plus | plus | github 4c | 45.802 | 42.065 | 56.589 | 0 |
 | cargo | posthog-mcp | github | rolling-2 | 1.50.1, 1.50.1 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 18 | 346 | 363 | gha | base | github 4c | 188.553 | 147.246 | 268.161 | 0 |
 | cargo | posthog-mcp | github | rolling-2 | 1.50.1, 1.50.1 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 18 | 346 | 363 | gha-plus | plus | github 4c | 37.186 | 30.925 | 92.643 | 0 |
-| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 176 | 364 | 544 | boringcache-cargo | base | github 4c | 118.795 | 90.708 | 219.394 | 0 |
-| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 176 | 364 | 544 | boringcache-cargo-plus | plus | github 4c | 46.508 | 39.97 | 76.469 | 0 |
-| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 176 | 364 | 544 | gha | base | github 4c | 184.721 | 128.805 | 286.057 | 0 |
-| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 176 | 364 | 544 | gha-plus | plus | github 4c | 38.851 | 28.122 | 185.373 | 0 |
+| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 178 | 364 | 546 | boringcache-cargo | base | github 4c | 118.795 | 90.708 | 219.394 | 0 |
+| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 178 | 364 | 546 | boringcache-cargo-plus | plus | github 4c | 46.557 | 39.97 | 76.469 | 0 |
+| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 178 | 364 | 546 | gha | base | github 4c | 184.594 | 128.805 | 286.057 | 0 |
+| cargo | posthog-mcp | github | rolling-2 | 1.50.2, 1.50.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 178 | 364 | 546 | gha-plus | plus | github 4c | 38.814 | 28.122 | 185.373 | 0 |
 | cargo | qdrant | github | rolling-2 | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 10 | 1 | 10 | boringcache-cargo | base | github 4c | 208.212 | 172.695 | 264.066 | 0 |
 | cargo | qdrant | github | rolling-2 | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 10 | 1 | 10 | boringcache-cargo-plus | plus | github 4c | 140.914 | 34.791 | 274.454 | 0 |
 | cargo | qdrant | github | rolling-2 | 1.48.2, 1.48.2 BORINGCACHE_ARCHIVE_SELECTIVE_READS=1 target-budget=20GiB | 10 | 1 | 10 | gha | base | github 4c | 266.039 | 159.683 | 356.009 | 0 |
@@ -156149,8 +156295,8 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | dify | github | rolling | 1.50.0 | 105 | 14 | 120 | gha-plus | plus | github 4c | 549.664 | 290.857 | 965.454 | 0 |
 | docker | dify | github | rolling | 1.50.1 | 14 | 121 | 134 | boringcache-docker-plus | plus | github 4c | 148.473 | 20.335 | 237.992 | 0 |
 | docker | dify | github | rolling | 1.50.1 | 14 | 121 | 134 | gha-plus | plus | github 4c | 588.884 | 390.897 | 716.732 | 0 |
-| docker | dify | github | rolling | 1.50.2 | 122 | 135 | 261 | boringcache-docker-plus | plus | github 4c | 149.377 | 12.101 | 700.418 | 0 |
-| docker | dify | github | rolling | 1.50.2 | 122 | 135 | 261 | gha-plus | plus | github 4c | 674.782 | 394.576 | 1369.316 | 0 |
+| docker | dify | github | rolling | 1.50.2 | 124 | 135 | 263 | boringcache-docker-plus | plus | github 4c | 149.377 | 12.101 | 700.418 | 0 |
+| docker | dify | github | rolling | 1.50.2 | 124 | 135 | 263 | gha-plus | plus | github 4c | 674.782 | 394.576 | 1369.316 | 0 |
 | docker | discourse | github | rolling | 1.41.0 | 1 | 3 | 3 | boringcache-docker | base | github 4c | 695.641 | 695.641 | 695.641 | 0 |
 | docker | discourse | github | rolling | 1.41.0 | 1 | 3 | 3 | gha-bake | base | github 4c | 947.655 | 947.655 | 947.655 | 0 |
 | docker | discourse | github | rolling | 1.41.0 | 1 | 3 | 3 | ghcr-bake | base | github 4c | 919.891 | 919.891 | 919.891 | 0 |
@@ -156331,11 +156477,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | euro-office-core | github | rolling | 1.50.0 | 1 | 91 | 91 | gha | base | github 4c | 2266.24 | 2266.24 | 2266.24 | 0 |
 | docker | euro-office-core | github | rolling | 1.50.0 | 1 | 91 | 91 | gha-plus | plus | github 4c | 317.732 | 317.732 | 317.732 | 0 |
 | docker | euro-office-core | github | rolling | 1.50.0 | 1 | 91 | 91 | ghcr | base | github 4c | 66.855 | 66.855 | 66.855 | 0 |
-| docker | euro-office-core | github | rolling | 1.50.2 | 9 | 93 | 101 | boringcache-docker | base | github 4c | 66.966 | 56.576 | 2893.995 | 0 |
-| docker | euro-office-core | github | rolling | 1.50.2 | 9 | 93 | 101 | boringcache-docker-plus | plus | github 4c | 82.02 | 68.688 | 3012.793 | 0 |
-| docker | euro-office-core | github | rolling | 1.50.2 | 9 | 93 | 101 | gha | base | github 4c | 60.406 | 52.663 | 2921.684 | 0 |
-| docker | euro-office-core | github | rolling | 1.50.2 | 9 | 93 | 101 | gha-plus | plus | github 4c | 299.339 | 275.173 | 2401.892 | 0 |
-| docker | euro-office-core | github | rolling | 1.50.2 | 9 | 93 | 101 | ghcr | base | github 4c | 53.847 | 47.896 | 2834.99 | 0 |
+| docker | euro-office-core | github | rolling | 1.50.2 | 10 | 93 | 102 | boringcache-docker | base | github 4c | 68.107 | 56.576 | 2893.995 | 0 |
+| docker | euro-office-core | github | rolling | 1.50.2 | 10 | 93 | 102 | boringcache-docker-plus | plus | github 4c | 82.772 | 68.688 | 3012.793 | 0 |
+| docker | euro-office-core | github | rolling | 1.50.2 | 10 | 93 | 102 | gha | base | github 4c | 62.299 | 52.663 | 2921.684 | 0 |
+| docker | euro-office-core | github | rolling | 1.50.2 | 10 | 93 | 102 | gha-plus | plus | github 4c | 297.687 | 274.354 | 2401.892 | 0 |
+| docker | euro-office-core | github | rolling | 1.50.2 | 10 | 93 | 102 | ghcr | base | github 4c | 55.301 | 47.896 | 2834.99 | 0 |
 | docker | firecrawl | github | rolling | 1.48.2 | 12 | 1 | 12 | boringcache-docker | base | github 4c | 84.284 | 37.045 | 312.974 | 0 |
 | docker | firecrawl | github | rolling | 1.48.2 | 12 | 1 | 12 | boringcache-docker-plus | plus | github 4c | 85.61 | 30.908 | 279.673 | 0 |
 | docker | firecrawl | github | rolling | 1.48.2 | 12 | 1 | 12 | gha | base | github 4c | 124.194 | 24.533 | 441.258 | 0 |
@@ -156415,11 +156561,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | hermes | github | rolling-2 | 1.50.1 | 16 | 329 | 344 | gha | base | github 4c | 147.272 | 101.423 | 362.078 | 0 |
 | docker | hermes | github | rolling-2 | 1.50.1 | 16 | 329 | 344 | gha-plus | plus | github 4c | 254.76 | 215.097 | 614.196 | 0 |
 | docker | hermes | github | rolling-2 | 1.50.1 | 16 | 329 | 344 | ghcr | base | github 4c | 114.601 | 70.259 | 288.808 | 0 |
-| docker | hermes | github | rolling-2 | 1.50.2 | 177 | 346 | 527 | boringcache-docker | base | github 4c | 99.542 | 69.955 | 271.66 | 0 |
-| docker | hermes | github | rolling-2 | 1.50.2 | 177 | 346 | 527 | boringcache-docker-plus | plus | github 4c | 101.169 | 67.04 | 644.798 | 0 |
-| docker | hermes | github | rolling-2 | 1.50.2 | 177 | 346 | 527 | gha | base | github 4c | 116.556 | 58.839 | 533.679 | 0 |
-| docker | hermes | github | rolling-2 | 1.50.2 | 177 | 346 | 527 | gha-plus | plus | github 4c | 246.057 | 179.124 | 2273.473 | 0 |
-| docker | hermes | github | rolling-2 | 1.50.2 | 177 | 346 | 527 | ghcr | base | github 4c | 113.183 | 64.535 | 374.336 | 0 |
+| docker | hermes | github | rolling-2 | 1.50.2 | 179 | 346 | 529 | boringcache-docker | base | github 4c | 99.542 | 69.955 | 271.66 | 0 |
+| docker | hermes | github | rolling-2 | 1.50.2 | 179 | 346 | 529 | boringcache-docker-plus | plus | github 4c | 101.169 | 67.04 | 644.798 | 0 |
+| docker | hermes | github | rolling-2 | 1.50.2 | 179 | 346 | 529 | gha | base | github 4c | 116.674 | 58.839 | 533.679 | 0 |
+| docker | hermes | github | rolling-2 | 1.50.2 | 179 | 346 | 529 | gha-plus | plus | github 4c | 246.057 | 179.124 | 2273.473 | 0 |
+| docker | hermes | github | rolling-2 | 1.50.2 | 179 | 346 | 529 | ghcr | base | github 4c | 113.183 | 64.535 | 374.336 | 0 |
 | docker | hermes | github-arm | rolling | 1.48.2 | 38 | 1 | 38 | boringcache-docker | base | github arm 4c | 85.621 | 65.772 | 224.953 | 0 |
 | docker | hermes | github-arm | rolling | 1.48.2 | 38 | 1 | 38 | gha | base | github arm 4c | 101.455 | 67.215 | 373.251 | 0 |
 | docker | hermes | github-arm | rolling | 1.48.2 | 38 | 1 | 38 | ghcr | base | github arm 4c | 95.22 | 66.2 | 316.644 | 0 |
@@ -156438,11 +156584,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | hermes | github-arm | rolling-2 | 1.50.1 | 17 | 329 | 345 | gha | base | github arm 4c | 104.381 | 86.926 | 476.939 | 0 |
 | docker | hermes | github-arm | rolling-2 | 1.50.1 | 17 | 329 | 345 | gha-plus | plus | github arm 4c | 213.051 | 177.732 | 519.304 | 0 |
 | docker | hermes | github-arm | rolling-2 | 1.50.1 | 17 | 329 | 345 | ghcr | base | github arm 4c | 103.356 | 94.742 | 296.941 | 0 |
-| docker | hermes | github-arm | rolling-2 | 1.50.2 | 180 | 346 | 527 | boringcache-docker | base | github arm 4c | 86.583 | 57.708 | 246.041 | 0 |
-| docker | hermes | github-arm | rolling-2 | 1.50.2 | 180 | 346 | 527 | boringcache-docker-plus | plus | github arm 4c | 86.227 | 59.914 | 494.278 | 0 |
-| docker | hermes | github-arm | rolling-2 | 1.50.2 | 180 | 346 | 527 | gha | base | github arm 4c | 110.308 | 54.616 | 541.587 | 0 |
-| docker | hermes | github-arm | rolling-2 | 1.50.2 | 180 | 346 | 527 | gha-plus | plus | github arm 4c | 198.186 | 62.991 | 583.243 | 0 |
-| docker | hermes | github-arm | rolling-2 | 1.50.2 | 180 | 346 | 527 | ghcr | base | github arm 4c | 97.721 | 54.194 | 318.012 | 0 |
+| docker | hermes | github-arm | rolling-2 | 1.50.2 | 182 | 346 | 529 | boringcache-docker | base | github arm 4c | 86.583 | 57.708 | 246.041 | 0 |
+| docker | hermes | github-arm | rolling-2 | 1.50.2 | 182 | 346 | 529 | boringcache-docker-plus | plus | github arm 4c | 86.227 | 59.914 | 494.278 | 0 |
+| docker | hermes | github-arm | rolling-2 | 1.50.2 | 182 | 346 | 529 | gha | base | github arm 4c | 110.308 | 54.616 | 541.587 | 0 |
+| docker | hermes | github-arm | rolling-2 | 1.50.2 | 182 | 346 | 529 | gha-plus | plus | github arm 4c | 198.414 | 62.991 | 583.243 | 0 |
+| docker | hermes | github-arm | rolling-2 | 1.50.2 | 182 | 346 | 529 | ghcr | base | github arm 4c | 97.721 | 54.194 | 318.012 | 0 |
 | docker | honeybeepf-llm | github | rolling | 1.48.0 | 2 | 19 | 20 | boringcache-docker | base | github 4c | 282.733 | 218.816 | 346.65 | 0 |
 | docker | honeybeepf-llm | github | rolling | 1.48.0 | 2 | 19 | 20 | boringcache-docker-plus | plus | github 4c | 105.018 | 101.398 | 108.639 | 0 |
 | docker | honeybeepf-llm | github | rolling | 1.48.0 | 2 | 19 | 20 | gha | base | github 4c | 191.726 | 167.559 | 215.892 | 0 |
@@ -156831,11 +156977,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | infisical | github | rolling-3 | 1.50.1 | 5 | 49 | 53 | gha | base | github 4c | 81.637 | 69.511 | 351.038 | 0 |
 | docker | infisical | github | rolling-3 | 1.50.1 | 5 | 49 | 53 | gha-plus | plus | github 4c | 113.004 | 98.613 | 367.86 | 0 |
 | docker | infisical | github | rolling-3 | 1.50.1 | 5 | 49 | 53 | ghcr | base | github 4c | 56.957 | 51.842 | 301.728 | 0 |
-| docker | infisical | github | rolling-3 | 1.50.2 | 59 | 54 | 113 | boringcache-docker | base | github 4c | 186.961 | 56.761 | 256.779 | 0 |
-| docker | infisical | github | rolling-3 | 1.50.2 | 59 | 54 | 113 | boringcache-docker-plus | plus | github 4c | 182.123 | 55.236 | 283.586 | 0 |
-| docker | infisical | github | rolling-3 | 1.50.2 | 59 | 54 | 113 | gha | base | github 4c | 306.696 | 53.276 | 674.128 | 0 |
-| docker | infisical | github | rolling-3 | 1.50.2 | 59 | 54 | 113 | gha-plus | plus | github 4c | 347.893 | 100.101 | 614.217 | 0 |
-| docker | infisical | github | rolling-3 | 1.50.2 | 59 | 54 | 113 | ghcr | base | github 4c | 251.588 | 49.806 | 459.725 | 0 |
+| docker | infisical | github | rolling-3 | 1.50.2 | 60 | 54 | 114 | boringcache-docker | base | github 4c | 182.872 | 56.761 | 256.779 | 0 |
+| docker | infisical | github | rolling-3 | 1.50.2 | 60 | 54 | 114 | boringcache-docker-plus | plus | github 4c | 182.013 | 55.236 | 283.586 | 0 |
+| docker | infisical | github | rolling-3 | 1.50.2 | 60 | 54 | 114 | gha | base | github 4c | 304.51 | 53.276 | 674.128 | 0 |
+| docker | infisical | github | rolling-3 | 1.50.2 | 60 | 54 | 114 | gha-plus | plus | github 4c | 346.451 | 100.101 | 614.217 | 0 |
+| docker | infisical | github | rolling-3 | 1.50.2 | 60 | 54 | 114 | ghcr | base | github 4c | 248.831 | 49.806 | 459.725 | 0 |
 | docker | infisical | github-arm | rolling-2 | 1.48.2 | 11 | 1 | 11 | boringcache-docker | base | github arm 4c | 141.097 | 52.744 | 171.676 | 0 |
 | docker | infisical | github-arm | rolling-2 | 1.48.2 | 11 | 1 | 11 | gha | base | github arm 4c | 262.165 | 54.953 | 342.125 | 0 |
 | docker | infisical | github-arm | rolling-2 | 1.48.2 | 11 | 1 | 11 | ghcr | base | github arm 4c | 213.291 | 49.03 | 259.03 | 0 |
@@ -156854,11 +157000,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | infisical | github-arm | rolling-3 | 1.50.1 | 5 | 49 | 53 | gha | base | github arm 4c | 54.685 | 52.501 | 347.342 | 0 |
 | docker | infisical | github-arm | rolling-3 | 1.50.1 | 5 | 49 | 53 | gha-plus | plus | github arm 4c | 108.314 | 96.626 | 320.144 | 0 |
 | docker | infisical | github-arm | rolling-3 | 1.50.1 | 5 | 49 | 53 | ghcr | base | github arm 4c | 55.391 | 51.344 | 251.245 | 0 |
-| docker | infisical | github-arm | rolling-3 | 1.50.2 | 59 | 54 | 113 | boringcache-docker | base | github arm 4c | 145.934 | 49.861 | 230.593 | 0 |
-| docker | infisical | github-arm | rolling-3 | 1.50.2 | 59 | 54 | 113 | boringcache-docker-plus | plus | github arm 4c | 141.091 | 45.542 | 252.381 | 0 |
-| docker | infisical | github-arm | rolling-3 | 1.50.2 | 59 | 54 | 113 | gha | base | github arm 4c | 270.836 | 50.95 | 495.134 | 0 |
-| docker | infisical | github-arm | rolling-3 | 1.50.2 | 59 | 54 | 113 | gha-plus | plus | github arm 4c | 302.967 | 67.5 | 538.774 | 0 |
-| docker | infisical | github-arm | rolling-3 | 1.50.2 | 59 | 54 | 113 | ghcr | base | github arm 4c | 217.357 | 45.482 | 379.634 | 0 |
+| docker | infisical | github-arm | rolling-3 | 1.50.2 | 60 | 54 | 114 | boringcache-docker | base | github arm 4c | 145.853 | 49.861 | 230.593 | 0 |
+| docker | infisical | github-arm | rolling-3 | 1.50.2 | 60 | 54 | 114 | boringcache-docker-plus | plus | github arm 4c | 140.923 | 45.542 | 252.381 | 0 |
+| docker | infisical | github-arm | rolling-3 | 1.50.2 | 60 | 54 | 114 | gha | base | github arm 4c | 267.007 | 48.095 | 495.134 | 0 |
+| docker | infisical | github-arm | rolling-3 | 1.50.2 | 60 | 54 | 114 | gha-plus | plus | github arm 4c | 301.778 | 55.759 | 538.774 | 0 |
+| docker | infisical | github-arm | rolling-3 | 1.50.2 | 60 | 54 | 114 | ghcr | base | github arm 4c | 216.366 | 43.233 | 379.634 | 0 |
 | docker | langfuse | github | rolling | 1.48.2 | 10 | 1 | 10 | boringcache-docker | base | github 4c | 365.224 | 43.098 | 390.284 | 0 |
 | docker | langfuse | github | rolling | 1.48.2 | 10 | 1 | 10 | gha | base | github 4c | 676.935 | 42.95 | 973.725 | 0 |
 | docker | langfuse | github | rolling | 1.48.2 | 10 | 1 | 10 | ghcr | base | github 4c | 448.933 | 42.816 | 515.653 | 0 |
@@ -156877,11 +157023,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | langfuse | github | rolling-2 | 1.50.1 | 7 | 93 | 99 | gha | base | github 4c | 706.281 | 64.932 | 783.508 | 0 |
 | docker | langfuse | github | rolling-2 | 1.50.1 | 7 | 93 | 99 | gha-plus | plus | github 4c | 1114.156 | 816.874 | 1328.777 | 0 |
 | docker | langfuse | github | rolling-2 | 1.50.1 | 7 | 93 | 99 | ghcr | base | github 4c | 433.778 | 36.906 | 509.149 | 0 |
-| docker | langfuse | github | rolling-2 | 1.50.2 | 80 | 100 | 183 | boringcache-docker | base | github 4c | 358.604 | 32.127 | 492.636 | 0 |
-| docker | langfuse | github | rolling-2 | 1.50.2 | 80 | 100 | 183 | boringcache-docker-plus | plus | github 4c | 208.343 | 38.17 | 511.11 | 0 |
-| docker | langfuse | github | rolling-2 | 1.50.2 | 80 | 100 | 183 | gha | base | github 4c | 587.429 | 30.271 | 1123.303 | 0 |
-| docker | langfuse | github | rolling-2 | 1.50.2 | 80 | 100 | 183 | gha-plus | plus | github 4c | 1370.263 | 409.352 | 2414.682 | 0 |
-| docker | langfuse | github | rolling-2 | 1.50.2 | 80 | 100 | 183 | ghcr | base | github 4c | 463.857 | 25.107 | 723.588 | 0 |
+| docker | langfuse | github | rolling-2 | 1.50.2 | 81 | 100 | 184 | boringcache-docker | base | github 4c | 359.049 | 32.127 | 492.636 | 0 |
+| docker | langfuse | github | rolling-2 | 1.50.2 | 81 | 100 | 184 | boringcache-docker-plus | plus | github 4c | 209.905 | 38.17 | 511.11 | 0 |
+| docker | langfuse | github | rolling-2 | 1.50.2 | 81 | 100 | 184 | gha | base | github 4c | 589.017 | 30.271 | 1375.545 | 0 |
+| docker | langfuse | github | rolling-2 | 1.50.2 | 81 | 100 | 184 | gha-plus | plus | github 4c | 1374.982 | 409.352 | 2414.682 | 0 |
+| docker | langfuse | github | rolling-2 | 1.50.2 | 81 | 100 | 184 | ghcr | base | github 4c | 467.891 | 25.107 | 723.588 | 0 |
 | docker | langfuse | github-arm | rolling | 1.48.2 | 10 | 1 | 10 | boringcache-docker | base | github arm 4c | 288.556 | 34.656 | 318.15 | 0 |
 | docker | langfuse | github-arm | rolling | 1.48.2 | 10 | 1 | 10 | gha | base | github arm 4c | 564.994 | 41.776 | 807.38 | 0 |
 | docker | langfuse | github-arm | rolling | 1.48.2 | 10 | 1 | 10 | ghcr | base | github arm 4c | 385.881 | 37.465 | 417.599 | 0 |
@@ -156900,11 +157046,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | langfuse | github-arm | rolling-2 | 1.50.1 | 6 | 94 | 99 | gha | base | github arm 4c | 495.881 | 38.706 | 623.88 | 0 |
 | docker | langfuse | github-arm | rolling-2 | 1.50.1 | 6 | 94 | 99 | gha-plus | plus | github arm 4c | 1384.491 | 1120.486 | 1484.572 | 0 |
 | docker | langfuse | github-arm | rolling-2 | 1.50.1 | 6 | 94 | 99 | ghcr | base | github arm 4c | 397.976 | 38.097 | 559.794 | 0 |
-| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 82 | 100 | 183 | boringcache-docker | base | github arm 4c | 278.279 | 31.421 | 662.347 | 0 |
-| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 82 | 100 | 183 | boringcache-docker-plus | plus | github arm 4c | 176.721 | 38.181 | 756.051 | 0 |
-| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 82 | 100 | 183 | gha | base | github arm 4c | 532.022 | 22.825 | 887.858 | 0 |
-| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 82 | 100 | 183 | gha-plus | plus | github arm 4c | 1483.592 | 1016.63 | 2148.928 | 0 |
-| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 82 | 100 | 183 | ghcr | base | github arm 4c | 394.673 | 23.074 | 576.054 | 0 |
+| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 83 | 100 | 184 | boringcache-docker | base | github arm 4c | 279.514 | 31.421 | 662.347 | 0 |
+| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 83 | 100 | 184 | boringcache-docker-plus | plus | github arm 4c | 173.991 | 38.181 | 756.051 | 0 |
+| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 83 | 100 | 184 | gha | base | github arm 4c | 532.809 | 22.825 | 887.858 | 0 |
+| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 83 | 100 | 184 | gha-plus | plus | github arm 4c | 1484.049 | 1016.63 | 2148.928 | 0 |
+| docker | langfuse | github-arm | rolling-2 | 1.50.2 | 83 | 100 | 184 | ghcr | base | github arm 4c | 396.15 | 23.074 | 576.054 | 0 |
 | docker | linkerd2 | github | rolling | 1.42.0 | 3 | 8 | 10 | boringcache-docker | base | github 4c | 22.345 | 16.914 | 147.911 | 0 |
 | docker | linkerd2 | github | rolling | 1.42.0 | 3 | 8 | 10 | gha | base | github 4c | 6.883 | 6.849 | 294.374 | 0 |
 | docker | linkerd2 | github | rolling | 1.42.0 | 3 | 8 | 10 | ghcr | base | github 4c | 5.302 | 3.862 | 5.737 | 0 |
@@ -157281,9 +157427,9 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n | github | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github 4c | 143.547 | 116.113 | 241.204 | 0 |
 | docker | n8n | github | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github 4c | 183.153 | 147.905 | 315.105 | 0 |
 | docker | n8n | github | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github 4c | 165.771 | 130.305 | 183.532 | 0 |
-| docker | n8n | github | rolling | 1.50.2 | 147 | 3421 | 3568 | boringcache-docker | base | github 4c | 142.415 | 108.239 | 314.209 | 0 |
-| docker | n8n | github | rolling | 1.50.2 | 147 | 3421 | 3568 | gha | base | github 4c | 177.998 | 134.268 | 340.972 | 0 |
-| docker | n8n | github | rolling | 1.50.2 | 147 | 3421 | 3568 | ghcr | base | github 4c | 164.235 | 127.253 | 333.399 | 0 |
+| docker | n8n | github | rolling | 1.50.2 | 149 | 3421 | 3570 | boringcache-docker | base | github 4c | 142.415 | 108.239 | 314.209 | 0 |
+| docker | n8n | github | rolling | 1.50.2 | 149 | 3421 | 3570 | gha | base | github 4c | 177.998 | 134.268 | 340.972 | 0 |
+| docker | n8n | github | rolling | 1.50.2 | 149 | 3421 | 3570 | ghcr | base | github 4c | 163.005 | 127.253 | 333.399 | 0 |
 | docker | n8n | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | boringcache-docker | base | github arm 4c | 109.134 | 100.937 | 134.868 | 12 |
 | docker | n8n | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | gha | base | github arm 4c | 139.082 | 129.577 | 155.297 | 0 |
 | docker | n8n | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | ghcr | base | github arm 4c | 125.171 | 120.708 | 140.983 | 0 |
@@ -157341,9 +157487,9 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github arm 4c | 132.24 | 115.549 | 153.928 | 0 |
 | docker | n8n | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github arm 4c | 158.956 | 141.116 | 276.518 | 0 |
 | docker | n8n | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github arm 4c | 142.345 | 138.16 | 150.685 | 0 |
-| docker | n8n | github-arm | rolling | 1.50.2 | 144 | 3421 | 3568 | boringcache-docker | base | github arm 4c | 123.872 | 86.622 | 271.872 | 0 |
-| docker | n8n | github-arm | rolling | 1.50.2 | 144 | 3421 | 3568 | gha | base | github arm 4c | 154.771 | 111.235 | 351.095 | 0 |
-| docker | n8n | github-arm | rolling | 1.50.2 | 144 | 3421 | 3568 | ghcr | base | github arm 4c | 140.953 | 105.299 | 318.648 | 0 |
+| docker | n8n | github-arm | rolling | 1.50.2 | 146 | 3421 | 3570 | boringcache-docker | base | github arm 4c | 123.872 | 86.622 | 271.872 | 0 |
+| docker | n8n | github-arm | rolling | 1.50.2 | 146 | 3421 | 3570 | gha | base | github arm 4c | 154.771 | 111.235 | 351.095 | 0 |
+| docker | n8n | github-arm | rolling | 1.50.2 | 146 | 3421 | 3570 | ghcr | base | github arm 4c | 140.953 | 105.299 | 318.648 | 0 |
 | docker | n8n-runners | github | rolling | 1.40.1 | 23 | 32 | 55 | boringcache-docker | base | github 4c | 56.414 | 45.479 | 72.303 | 12 |
 | docker | n8n-runners | github | rolling | 1.40.1 | 23 | 32 | 55 | gha | base | github 4c | 82.861 | 75.5 | 101.6 | 0 |
 | docker | n8n-runners | github | rolling | 1.40.1 | 23 | 32 | 55 | ghcr | base | github 4c | 74.686 | 62.243 | 82.155 | 0 |
@@ -157401,9 +157547,9 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n-runners | github | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github 4c | 59.507 | 56.151 | 70.689 | 0 |
 | docker | n8n-runners | github | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github 4c | 89.929 | 79.097 | 107.702 | 0 |
 | docker | n8n-runners | github | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github 4c | 79.892 | 65.648 | 142.53 | 0 |
-| docker | n8n-runners | github | rolling | 1.50.2 | 146 | 3421 | 3568 | boringcache-docker | base | github 4c | 60.728 | 47.984 | 133.09 | 0 |
-| docker | n8n-runners | github | rolling | 1.50.2 | 146 | 3421 | 3568 | gha | base | github 4c | 86.31 | 71.294 | 162.66 | 0 |
-| docker | n8n-runners | github | rolling | 1.50.2 | 146 | 3421 | 3568 | ghcr | base | github 4c | 77.907 | 65.923 | 138.657 | 0 |
+| docker | n8n-runners | github | rolling | 1.50.2 | 148 | 3421 | 3570 | boringcache-docker | base | github 4c | 60.739 | 47.984 | 133.09 | 0 |
+| docker | n8n-runners | github | rolling | 1.50.2 | 148 | 3421 | 3570 | gha | base | github 4c | 86.31 | 71.294 | 162.66 | 0 |
+| docker | n8n-runners | github | rolling | 1.50.2 | 148 | 3421 | 3570 | ghcr | base | github 4c | 77.868 | 65.923 | 138.657 | 0 |
 | docker | n8n-runners | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | boringcache-docker | base | github arm 4c | 49.883 | 44.987 | 52.785 | 12 |
 | docker | n8n-runners | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | gha | base | github arm 4c | 69.585 | 62.69 | 79.074 | 0 |
 | docker | n8n-runners | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | ghcr | base | github arm 4c | 62.722 | 57.553 | 67.551 | 0 |
@@ -157461,9 +157607,9 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n-runners | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github arm 4c | 54.179 | 50.338 | 112.664 | 0 |
 | docker | n8n-runners | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github arm 4c | 83.839 | 71.316 | 113.342 | 0 |
 | docker | n8n-runners | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github arm 4c | 71.061 | 66.036 | 277.994 | 0 |
-| docker | n8n-runners | github-arm | rolling | 1.50.2 | 148 | 3421 | 3568 | boringcache-docker | base | github arm 4c | 52.501 | 41.834 | 164.93 | 0 |
-| docker | n8n-runners | github-arm | rolling | 1.50.2 | 148 | 3421 | 3568 | gha | base | github arm 4c | 78.412 | 57.847 | 158.218 | 0 |
-| docker | n8n-runners | github-arm | rolling | 1.50.2 | 148 | 3421 | 3568 | ghcr | base | github arm 4c | 69.202 | 54.271 | 153.943 | 0 |
+| docker | n8n-runners | github-arm | rolling | 1.50.2 | 150 | 3421 | 3570 | boringcache-docker | base | github arm 4c | 52.425 | 41.834 | 164.93 | 0 |
+| docker | n8n-runners | github-arm | rolling | 1.50.2 | 150 | 3421 | 3570 | gha | base | github arm 4c | 78.412 | 57.847 | 158.218 | 0 |
+| docker | n8n-runners | github-arm | rolling | 1.50.2 | 150 | 3421 | 3570 | ghcr | base | github arm 4c | 69.138 | 54.271 | 153.943 | 0 |
 | docker | n8n-runners-distroless | github | rolling | 1.40.1 | 24 | 32 | 55 | boringcache-docker | base | github 4c | 88.082 | 70.557 | 103.666 | 12 |
 | docker | n8n-runners-distroless | github | rolling | 1.40.1 | 24 | 32 | 55 | gha | base | github 4c | 138.852 | 118.244 | 167.516 | 0 |
 | docker | n8n-runners-distroless | github | rolling | 1.40.1 | 24 | 32 | 55 | ghcr | base | github 4c | 117.255 | 101.628 | 129.217 | 0 |
@@ -157521,9 +157667,9 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n-runners-distroless | github | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github 4c | 91.963 | 77.372 | 128.113 | 0 |
 | docker | n8n-runners-distroless | github | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github 4c | 152.09 | 127.664 | 200.492 | 0 |
 | docker | n8n-runners-distroless | github | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github 4c | 132.336 | 112.443 | 149.364 | 0 |
-| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 147 | 3421 | 3568 | boringcache-docker | base | github 4c | 90.219 | 75.055 | 194.601 | 0 |
-| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 147 | 3421 | 3568 | gha | base | github 4c | 146.554 | 114.32 | 337.752 | 0 |
-| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 147 | 3421 | 3568 | ghcr | base | github 4c | 124.798 | 98.961 | 204.231 | 0 |
+| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 149 | 3421 | 3570 | boringcache-docker | base | github 4c | 90.219 | 75.055 | 194.601 | 0 |
+| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 149 | 3421 | 3570 | gha | base | github 4c | 146.796 | 114.32 | 337.752 | 0 |
+| docker | n8n-runners-distroless | github | rolling | 1.50.2 | 149 | 3421 | 3570 | ghcr | base | github 4c | 124.798 | 98.961 | 204.231 | 0 |
 | docker | n8n-runners-distroless | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | boringcache-docker | base | github arm 4c | 76.644 | 69.187 | 109.535 | 12 |
 | docker | n8n-runners-distroless | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | gha | base | github arm 4c | 115.898 | 103.33 | 139.243 | 0 |
 | docker | n8n-runners-distroless | github-arm | rolling | 1.40.1 | 24 | 32 | 55 | ghcr | base | github arm 4c | 101.244 | 93.897 | 113.175 | 0 |
@@ -157581,13 +157727,13 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | n8n-runners-distroless | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | boringcache-docker | base | github arm 4c | 80.76 | 66.414 | 86.796 | 0 |
 | docker | n8n-runners-distroless | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | gha | base | github arm 4c | 127.985 | 119.249 | 157.452 | 0 |
 | docker | n8n-runners-distroless | github-arm | rolling | 1.50.1 | 15 | 3406 | 3420 | ghcr | base | github arm 4c | 117.987 | 107.926 | 134.173 | 0 |
-| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 146 | 3421 | 3568 | boringcache-docker | base | github arm 4c | 80.599 | 63.447 | 124.555 | 0 |
-| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 146 | 3421 | 3568 | gha | base | github arm 4c | 129.323 | 98.976 | 265.187 | 0 |
-| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 146 | 3421 | 3568 | ghcr | base | github arm 4c | 109.665 | 88.379 | 244.308 | 0 |
+| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 148 | 3421 | 3570 | boringcache-docker | base | github arm 4c | 80.457 | 63.447 | 124.555 | 0 |
+| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 148 | 3421 | 3570 | gha | base | github arm 4c | 129.779 | 98.976 | 265.187 | 0 |
+| docker | n8n-runners-distroless | github-arm | rolling | 1.50.2 | 148 | 3421 | 3570 | ghcr | base | github arm 4c | 109.665 | 88.379 | 244.308 | 0 |
 | docker | onyx-devcontainer | github | rolling | 1.50.0 | 38 | 43 | 80 | boringcache-docker | base | github 4c | 16.708 | 11.192 | 29.767 | 0 |
 | docker | onyx-devcontainer | github | rolling | 1.50.0 | 38 | 43 | 80 | ghcr-min | base | github 4c | 4.567 | 2.908 | 16.02 | 0 |
-| docker | onyx-devcontainer | github | rolling | 1.50.2 | 173 | 81 | 253 | boringcache-docker | base | github 4c | 16.386 | 9.586 | 114.426 | 0 |
-| docker | onyx-devcontainer | github | rolling | 1.50.2 | 173 | 81 | 253 | ghcr-min | base | github 4c | 4.727 | 3.03 | 57.683 | 0 |
+| docker | onyx-devcontainer | github | rolling | 1.50.2 | 175 | 81 | 255 | boringcache-docker | base | github 4c | 16.387 | 9.586 | 114.426 | 0 |
+| docker | onyx-devcontainer | github | rolling | 1.50.2 | 175 | 81 | 255 | ghcr-min | base | github 4c | 4.75 | 3.03 | 57.683 | 0 |
 | docker | opensovd | github | rolling | 1.45.0 | 10 | 1 | 10 | boringcache-docker | base | github 4c | 183.269 | 136.959 | 188.021 | 0 |
 | docker | opensovd | github | rolling | 1.45.0 | 10 | 1 | 10 | boringcache-docker-plus | plus | github 4c | 133.327 | 103.422 | 188.534 | 0 |
 | docker | opensovd | github | rolling | 1.45.0 | 10 | 1 | 10 | gha | base | github 4c | 215.421 | 172.805 | 238.246 | 0 |
@@ -157726,11 +157872,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | posthog | github | rolling | 1.50.1 | 4 | 857 | 860 | gha | base | github 4c | 2665.575 | 2352.446 | 3004.301 | 0 |
 | docker | posthog | github | rolling | 1.50.1 | 4 | 857 | 860 | gha-plus | plus | github 4c | 3139.016 | 2801.692 | 3990.453 | 0 |
 | docker | posthog | github | rolling | 1.50.1 | 4 | 857 | 860 | ghcr | base | github 4c | 1931.989 | 1872.75 | 2223.669 | 0 |
-| docker | posthog | github | rolling | 1.50.2 | 41 | 861 | 905 | boringcache-docker | base | github 4c | 1343.23 | 170.369 | 1899.561 | 0 |
-| docker | posthog | github | rolling | 1.50.2 | 41 | 861 | 905 | boringcache-docker-plus | plus | github 4c | 1313.04 | 161.63 | 1717.031 | 0 |
-| docker | posthog | github | rolling | 1.50.2 | 41 | 861 | 905 | gha | base | github 4c | 2112.636 | 225.546 | 4007.91 | 0 |
-| docker | posthog | github | rolling | 1.50.2 | 41 | 861 | 905 | gha-plus | plus | github 4c | 3003.039 | 536.929 | 4389.601 | 0 |
-| docker | posthog | github | rolling | 1.50.2 | 41 | 861 | 905 | ghcr | base | github 4c | 1766.938 | 172.768 | 2480.299 | 0 |
+| docker | posthog | github | rolling | 1.50.2 | 42 | 861 | 906 | boringcache-docker | base | github 4c | 1342.139 | 170.369 | 1899.561 | 0 |
+| docker | posthog | github | rolling | 1.50.2 | 42 | 861 | 906 | boringcache-docker-plus | plus | github 4c | 1308.387 | 161.63 | 1717.031 | 0 |
+| docker | posthog | github | rolling | 1.50.2 | 42 | 861 | 906 | gha | base | github 4c | 2101.277 | 225.546 | 4007.91 | 0 |
+| docker | posthog | github | rolling | 1.50.2 | 42 | 861 | 906 | gha-plus | plus | github 4c | 3062.769 | 536.929 | 4389.601 | 0 |
+| docker | posthog | github | rolling | 1.50.2 | 42 | 861 | 906 | ghcr | base | github 4c | 1765.908 | 172.768 | 2480.299 | 0 |
 | docker | posthog | github-arm | rolling | 1.40.1 | 7 | 18 | 25 | boringcache-docker | base | github arm 4c | 671.82 | 517.932 | 758.188 | 2 |
 | docker | posthog | github-arm | rolling | 1.40.1 | 7 | 18 | 25 | boringcache-docker-plus | plus | github arm 4c | 643.658 | 518.881 | 749.204 | 1 |
 | docker | posthog | github-arm | rolling | 1.40.1 | 7 | 18 | 25 | gha | base | github arm 4c | 1054.688 | 615.98 | 1254.638 | 0 |
@@ -157814,11 +157960,11 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | docker | posthog | github-arm | rolling | 1.50.1 | 3 | 857 | 860 | gha | base | github arm 4c | 1958.34 | 1621.274 | 2223.613 | 0 |
 | docker | posthog | github-arm | rolling | 1.50.1 | 3 | 857 | 860 | gha-plus | plus | github arm 4c | 2925.578 | 2829.309 | 3109.636 | 0 |
 | docker | posthog | github-arm | rolling | 1.50.1 | 3 | 857 | 860 | ghcr | base | github arm 4c | 1693.88 | 1405.543 | 1859.102 | 0 |
-| docker | posthog | github-arm | rolling | 1.50.2 | 43 | 861 | 905 | boringcache-docker | base | github arm 4c | 1179.175 | 150.974 | 1578.906 | 0 |
-| docker | posthog | github-arm | rolling | 1.50.2 | 43 | 861 | 905 | boringcache-docker-plus | plus | github arm 4c | 1196.034 | 149.209 | 1540.817 | 0 |
-| docker | posthog | github-arm | rolling | 1.50.2 | 43 | 861 | 905 | gha | base | github arm 4c | 1998.874 | 179.594 | 3175.534 | 0 |
-| docker | posthog | github-arm | rolling | 1.50.2 | 43 | 861 | 905 | gha-plus | plus | github arm 4c | 2766.832 | 873.738 | 3918.535 | 0 |
-| docker | posthog | github-arm | rolling | 1.50.2 | 43 | 861 | 905 | ghcr | base | github arm 4c | 1528.15 | 163.393 | 2045.912 | 0 |
+| docker | posthog | github-arm | rolling | 1.50.2 | 44 | 861 | 906 | boringcache-docker | base | github arm 4c | 1153.22 | 150.974 | 1578.906 | 0 |
+| docker | posthog | github-arm | rolling | 1.50.2 | 44 | 861 | 906 | boringcache-docker-plus | plus | github arm 4c | 1183.262 | 149.209 | 1540.817 | 0 |
+| docker | posthog | github-arm | rolling | 1.50.2 | 44 | 861 | 906 | gha | base | github arm 4c | 1992.295 | 179.594 | 3175.534 | 0 |
+| docker | posthog | github-arm | rolling | 1.50.2 | 44 | 861 | 906 | gha-plus | plus | github arm 4c | 2764.708 | 873.738 | 3918.535 | 0 |
+| docker | posthog | github-arm | rolling | 1.50.2 | 44 | 861 | 906 | ghcr | base | github arm 4c | 1525.731 | 163.393 | 2045.912 | 0 |
 | docker | posthog-runners | blacksmith-8 | rolling-4 | 1.48.2 | 3 | 1 | 3 | blacksmith-builder-plus | plus | blacksmith 8c | 403.745 | 292.387 | 425.907 | 0 |
 | docker | posthog-runners | blacksmith-8 | rolling-4 | 1.48.2 | 3 | 1 | 3 | boringcache-docker-plus | plus | blacksmith 8c | 404.0 | 278.973 | 586.474 | 0 |
 | docker | posthog-runners | depot-8 | rolling-4 | 1.48.2 | 3 | 1 | 3 | boringcache-docker-plus | plus | depot 8c | 670.759 | 308.206 | 703.134 | 0 |
@@ -158183,8 +158329,8 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | nx | twenty | github | rolling | 1.50.0 | 62 | 96 | 162 | gha | base | github 4c | 403.972 | 280.414 | 476.306 | 0 |
 | nx | twenty | github | rolling | 1.50.1 | 15 | 163 | 177 | boringcache-nx | base | github 4c | 286.209 | 37.816 | 470.28 | 0 |
 | nx | twenty | github | rolling | 1.50.1 | 15 | 163 | 177 | gha | base | github 4c | 348.277 | 267.799 | 463.157 | 0 |
-| nx | twenty | github | rolling | 1.50.2 | 137 | 178 | 320 | boringcache-nx | base | github 4c | 60.107 | 36.611 | 430.832 | 0 |
-| nx | twenty | github | rolling | 1.50.2 | 137 | 178 | 320 | gha | base | github 4c | 366.526 | 255.778 | 570.3 | 0 |
+| nx | twenty | github | rolling | 1.50.2 | 139 | 178 | 322 | boringcache-nx | base | github 4c | 60.107 | 36.611 | 430.832 | 0 |
+| nx | twenty | github | rolling | 1.50.2 | 139 | 178 | 322 | gha | base | github 4c | 365.676 | 255.778 | 570.3 | 0 |
 | pants | backend-ai | github | rolling | 1.40.2 | 14 | 1 | 14 | boringcache-pants | base | github 4c | 129.813 | 94.046 | 151.591 | 0 |
 | pants | backend-ai | github | rolling | 1.40.2 | 14 | 1 | 14 | depot-cache | base | github 4c | 129.007 | 94.009 | 150.437 | 0 |
 | pants | backend-ai | github | rolling | 1.40.2 | 14 | 1 | 14 | nativelink | base | github 4c | 125.823 | 92.893 | 137.707 | 0 |
@@ -158239,14 +158385,14 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | run | greptimedb | github | rolling-2 | 1.50.0 --profile=build --no-git --fail-on-cache-error | 20 | 49 | 68 | gha | base | github 4c | 2945.808 | 2064.861 | 3234.077 | 0 |
 | run | greptimedb | github | rolling-2 | 1.50.1 --profile=build --no-git --fail-on-cache-error | 6 | 69 | 74 | boringcache-run | base | github 4c | 2734.992 | 2105.239 | 3110.481 | 0 |
 | run | greptimedb | github | rolling-2 | 1.50.1 --profile=build --no-git --fail-on-cache-error | 6 | 69 | 74 | gha | base | github 4c | 2744.534 | 2250.383 | 3082.686 | 0 |
-| run | greptimedb | github | rolling-2 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 52 | 75 | 127 | boringcache-run | base | github 4c | 2654.183 | 2056.369 | 3288.69 | 0 |
-| run | greptimedb | github | rolling-2 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 52 | 75 | 127 | gha | base | github 4c | 3015.982 | 2068.185 | 3523.122 | 0 |
+| run | greptimedb | github | rolling-2 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 53 | 75 | 128 | boringcache-run | base | github 4c | 2631.783 | 2056.369 | 3288.69 | 0 |
+| run | greptimedb | github | rolling-2 | 1.50.2 --profile=build --no-git --fail-on-cache-error | 53 | 75 | 128 | gha | base | github 4c | 3019.248 | 2068.185 | 3523.122 | 0 |
 | run | greptimedb-runner | github | rolling | 1.50.0 --profile=build --no-git --fail-on-cache-error | 18 | 48 | 68 | boringcache-run | base | github 4c | 2885.002 | 1917.193 | 4028.43 | 0 |
 | run | greptimedb-runner | github | rolling | 1.50.0 --profile=build --no-git --fail-on-cache-error | 18 | 48 | 68 | gha | base | github 4c | 2679.737 | 1902.446 | 3217.734 | 0 |
 | run | greptimedb-runner | github | rolling | 1.50.1 --profile=build --no-git --fail-on-cache-error | 6 | 69 | 74 | boringcache-run | base | github 4c | 2728.649 | 2086.21 | 3166.454 | 0 |
 | run | greptimedb-runner | github | rolling | 1.50.1 --profile=build --no-git --fail-on-cache-error | 6 | 69 | 74 | gha | base | github 4c | 2686.953 | 2097.605 | 3138.149 | 0 |
-| run | greptimedb-runner | github | rolling | 1.50.2 --profile=build --no-git --fail-on-cache-error | 54 | 75 | 128 | boringcache-run | base | github 4c | 2871.94 | 1859.317 | 3191.758 | 0 |
-| run | greptimedb-runner | github | rolling | 1.50.2 --profile=build --no-git --fail-on-cache-error | 54 | 75 | 128 | gha | base | github 4c | 2628.237 | 1885.429 | 3753.529 | 0 |
+| run | greptimedb-runner | github | rolling | 1.50.2 --profile=build --no-git --fail-on-cache-error | 55 | 75 | 129 | boringcache-run | base | github 4c | 2876.086 | 1859.317 | 3191.758 | 0 |
+| run | greptimedb-runner | github | rolling | 1.50.2 --profile=build --no-git --fail-on-cache-error | 55 | 75 | 129 | gha | base | github 4c | 2641.397 | 1885.429 | 3753.529 | 0 |
 | sbt | lila | github | rolling-2 | 1.41.0 | 193 | 1 | 210 | boringcache-sbt | base | github 4c | 141.974 | 71.44 | 364.519 | 0 |
 | sbt | lila | github | rolling-2 | 1.41.0 | 193 | 1 | 210 | gha | base | github 4c | 179.78 | 60.171 | 471.011 | 0 |
 | sbt | lila | github | rolling-2 | 1.42.0 | 24 | 214 | 241 | boringcache-sbt | base | github 4c | 130.151 | 87.066 | 336.922 | 0 |
@@ -158381,10 +158527,10 @@ Rolling steps at which every lane on the runner passed, each on its own rolling 
 | turbo | n8n | github | rolling | 1.50.1 | 15 | 3423 | 3437 | depot-cache | base | github 4c | 197.777 | 155.82 | 476.385 | 0 |
 | turbo | n8n | github | rolling | 1.50.1 | 15 | 3423 | 3437 | gha | base | github 4c | 390.993 | 302.434 | 701.799 | 0 |
 | turbo | n8n | github | rolling | 1.50.1 | 15 | 3423 | 3437 | vercel | base | github 4c | 116.1 | 64.92 | 200.976 | 0 |
-| turbo | n8n | github | rolling | 1.50.2 | 180 | 3438 | 3620 | boringcache-turbo | base | github 4c | 109.965 | 59.751 | 414.722 | 0 |
-| turbo | n8n | github | rolling | 1.50.2 | 180 | 3438 | 3620 | depot-cache | base | github 4c | 207.378 | 147.841 | 633.137 | 0 |
-| turbo | n8n | github | rolling | 1.50.2 | 180 | 3438 | 3620 | gha | base | github 4c | 151.729 | 60.147 | 1033.592 | 0 |
-| turbo | n8n | github | rolling | 1.50.2 | 180 | 3438 | 3620 | vercel | base | github 4c | 106.537 | 53.127 | 314.712 | 0 |
+| turbo | n8n | github | rolling | 1.50.2 | 182 | 3438 | 3622 | boringcache-turbo | base | github 4c | 109.965 | 59.751 | 414.722 | 0 |
+| turbo | n8n | github | rolling | 1.50.2 | 182 | 3438 | 3622 | depot-cache | base | github 4c | 207.14 | 147.841 | 633.137 | 0 |
+| turbo | n8n | github | rolling | 1.50.2 | 182 | 3438 | 3622 | gha | base | github 4c | 151.729 | 60.147 | 1033.592 | 0 |
+| turbo | n8n | github | rolling | 1.50.2 | 182 | 3438 | 3622 | vercel | base | github 4c | 107.039 | 53.127 | 314.712 | 0 |
 | xcode | obs-studio | macos | rolling-2 | 1.41.0 | 29 | 1 | 30 | boringcache-xcode | base | github macos 3c | 292.666 | 203.776 | 720.49 | 0 |
 | xcode | obs-studio | macos | rolling-2 | 1.41.0 | 29 | 1 | 30 | gha | base | github macos 3c | 266.526 | 174.199 | 733.044 | 0 |
 
