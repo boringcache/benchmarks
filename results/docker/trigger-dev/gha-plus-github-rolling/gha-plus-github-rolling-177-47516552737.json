@@ -1,0 +1,68 @@
+{
+  "adapter_command": "docker",
+  "case": "trigger-dev",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 177,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "triggerdotdev/trigger.dev",
+  "sha": "cb60133e6b584ddc7f3ea4c31ea04661e1f40175",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47516552737",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-trigger-dev-gha-plus-github-rolling-176",
+  "cache_restore_tracked": true,
+  "seconds": 948.998,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 64
+    },
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-trigger-dev/docker-trigger-dev-gha-plus-github-rolling:cb60133e6b584ddc7f3ea4c31ea04661e1f40175",
+      "digest": "sha256:11dffd467f425d03d8c706a310a70cfe579178c60d2fd8f350645593a54eeca8"
+    },
+    "buildx_builder": {
+      "name": "builder-61adab19-4d4d-4a9a-9f0f-99a97931dc97",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-61adab19-4d4d-4a9a-9f0f-99a97931dc970",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "dd57ea4b91b57aabbd032e15027cebc7809488b2",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-05T11:52:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47516552737/job/145663508625",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-05T11:51:55Z",
+  "job_completed_at": "2026-12-05T12:14:42Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 1367.0,
+  "post_job_save_seconds": 202.158
+}
