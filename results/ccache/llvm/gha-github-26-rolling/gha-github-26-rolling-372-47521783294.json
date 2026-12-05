@@ -1,0 +1,51 @@
+{
+  "adapter_command": "ccache",
+  "case": "llvm",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github-26",
+  "runner_label": "ubuntu-26.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 372,
+  "scope": "gha-github-26-rolling",
+  "cache_scope": "gha-github-26-rolling",
+  "cache_seeded": false,
+  "repo": "llvm/llvm-project",
+  "sha": "38b3a03b6f8de257cb8785ebafb71a48240d217e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47521783294",
+  "attempt": 1,
+  "capabilities": [
+    "remote-storage"
+  ],
+  "cache_restored_key": "ccache-llvm-gha-github-26-rolling-371",
+  "cache_restore_tracked": true,
+  "seconds": 2003.153,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 76
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "2bf29ee37b652a24411b8c28add8e2a539acdd2f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-05T12:54:02Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47521783294/job/145680067301",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-05T12:52:32Z",
+  "job_completed_at": "2026-12-05T13:27:29Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 2097.0
+}
