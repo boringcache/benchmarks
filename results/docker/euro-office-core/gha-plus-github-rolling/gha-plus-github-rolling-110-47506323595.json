@@ -1,0 +1,65 @@
+{
+  "adapter_command": "docker",
+  "case": "euro-office-core",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 110,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "Euro-Office/DocumentServer",
+  "sha": "4da18ec76d372c59ac1a4f0a06f66d039b2f4055",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47506323595",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-euro-office-core-gha-plus-github-rolling-109",
+  "cache_restore_tracked": true,
+  "seconds": 148.107,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 73
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-3703863d-7294-430b-b5bc-53f759c2ef78",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-3703863d-7294-430b-b5bc-53f759c2ef780",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a0ea8b70f92330329eedc99f57695e4dde56efed",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-05T09:52:36Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47506323595/job/145631627503",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-05T09:52:00Z",
+  "job_completed_at": "2026-12-05T09:58:56Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 416.0,
+  "post_job_save_seconds": 197.493
+}
