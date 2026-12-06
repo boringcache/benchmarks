@@ -1,0 +1,51 @@
+{
+  "adapter_command": "nx",
+  "case": "twenty",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 387,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "twentyhq/twenty",
+  "sha": "f83e0c59856759efb692dfb59da39eec6aa2ede0",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47587777422",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-twenty-gha-github-rolling-386",
+  "cache_restore_tracked": true,
+  "seconds": 390.031,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 73
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d06214170f5f14af114911ba1d04dc61388299f4",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-06T00:31:01Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47587777422/job/145887089118",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-06T00:27:52Z",
+  "job_completed_at": "2026-12-06T00:37:35Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 583.0
+}
