@@ -1,0 +1,53 @@
+{
+  "adapter_command": "cargo",
+  "case": "nushell",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "macos",
+  "runner_label": "macos-26",
+  "machine": "github macos 3c",
+  "phase": "rolling",
+  "step": 181,
+  "scope": "gha-plus-macos-rolling-4",
+  "cache_scope": "gha-plus-macos-rolling-4",
+  "cache_seeded": false,
+  "repo": "nushell/nushell",
+  "sha": "a0867b359e03a5f2454d43c48d3313012acdb136",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47708326793",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": "cargo-nushell-gha-plus-macos-rolling-4-180",
+  "cache_restore_tracked": true,
+  "seconds": 529.962,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Apple M1 (Virtual)",
+      "cores": 3,
+      "memory_mb": 7168,
+      "disk_gb": 319,
+      "disk_free_gb": 84
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "8ca637fe09f036cc26dd19b423f0824e3f07eeab",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-06T22:11:33Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47708326793/job/146268407692",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-06T22:10:59Z",
+  "job_completed_at": "2026-12-06T22:20:31Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 572.0
+}
