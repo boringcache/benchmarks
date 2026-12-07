@@ -1,0 +1,61 @@
+{
+  "adapter_command": "docker",
+  "case": "hermes",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 705,
+  "scope": "ghcr-github-arm-rolling-2",
+  "cache_scope": "ghcr-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "NousResearch/hermes-agent",
+  "sha": "e11ec55b0d75178eca91366ab81c7d8f67f10e5c",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47728684369",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 168.707,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 94
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-ba6ef377-d082-4eba-b28c-e10cc4c18f7a",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-ba6ef377-d082-4eba-b28c-e10cc4c18f7a0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c2917244a271beb36bef9c00f0cd9679eed5a1ab",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-07T01:25:04Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47728684369/job/146333241503",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-07T01:24:34Z",
+  "job_completed_at": "2026-12-07T01:28:07Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 213.0
+}
