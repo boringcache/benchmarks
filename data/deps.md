@@ -11,7 +11,7 @@
 | actions-cache | depot | depot 4c | depot-4 | bab418487a46 | bbb722e4322e | AMD EPYC 9R45 96-Core Processor | AMD EPYC 9R45 96-Core Processor | 6.1.0 | 9 | 0 | 2.55 | 2.894 | 7.457 | 564 | 2.514 | 569 | 1177 | 37004 |
 | actions-cache | depot | depot 4c | depot-4 | bab418487a46 | bbb722e4322e | AMD EPYC 9R45 96-Core Processor | Intel(R) Xeon(R) 6975P-C | 6.1.0 | 1 | 0 | 2.403 | 2.696 | 7.404 | 569 | 3.344 | 560 | 1177 | 37004 |
 | actions-cache | depot | depot 4c | depot-4 | bab418487a46 | bbb722e4322e | Intel(R) Xeon(R) 6975P-C | AMD EPYC 9R45 96-Core Processor | 6.1.0 | 1 | 0 | 3.356 | 2.985 | 9.412 | 561 | 2.538 | 571 | 1177 | 37004 |
-| actions-cache | github | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 6.1.0 | 1 | 0 | 8.705 | 4.992 | 6.916 | 565 | 7.961 | 565 | 1177 | 37004 |
+| actions-cache | github | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 6.1.0 | 2 | 0 | 7.476 | 5.105 | 6.221 | 565 | 8.795 | 565 | 1177 | 37004.0 |
 | actions-cache | github | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 9V45 96-Core Processor | 6.1.0 | 1 | 0 | 7.557 | 6.298 | 6.001 | 567 | 5.826 | 565 | 1177 | 37004 |
 | actions-cache | github | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 9V74 80-Core Processor | 6.1.0 | 2 | 0 | 7.242 | 5.855 | 6.005 | 565 | 7.78 | 565 | 1177 | 37004.0 |
 | actions-cache | github | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 9V45 96-Core Processor | AMD EPYC 7763 64-Core Processor | 6.1.0 | 4 | 0 | 5.975 | 5.271 | 5.041 | 565 | 7.762 | 565 | 1177 | 37004.0 |
@@ -67,6 +67,7 @@
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.44.0 | 1 | 0 | 6.536 | 5.489 | 3.657 | 16 | 9.059 | 536 | 1177 | 37004 |
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.45.0 | 1 | 0 | 9.39 | 6.199 | 6.266 | 16 | 8.033 | 536 | 1177 | 37004 |
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.47.0 | 2 | 0 | 11.104 | 6.57 | 7.145 | 16 | 9.514 | 536 | 1177 | 37004.0 |
+| boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 7763 64-Core Processor | 1.50.2 | 1 | 0 | 8.926 | 5.286 | 3.823 | 16 | 10.236 | 536 | 1177 | 37004 |
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | AMD EPYC 9V74 80-Core Processor | 1.48.2 | 1 | 0 | 16.344 | 5.059 | 3.489 | 19 | 13.848 | 536 | 1177 | 37004 |
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | INTEL(R) XEON(R) PLATINUM 8573C | 1.48.2 | 1 | 0 | 9.204 | 4.753 | 9.267 | 16 | 6.792 | 536 | 1177 | 37004 |
 | boringcache | boringcache | github 4c | github | bab418487a46 | bbb722e4322e | AMD EPYC 7763 64-Core Processor | Intel(R) Xeon(R) 6973P-C | 1.46.0 | 1 | 0 | 15.033 | 4.737 | 4.928 | 16 | 7.586 | 536 | 1177 | 37004 |
