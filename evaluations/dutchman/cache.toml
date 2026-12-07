@@ -1,0 +1,37 @@
+workspace = "boringcache/benchmarks"
+
+[entries.cargo-registry]
+tag = "dutchman-20261207-registry"
+
+[entries.cargo-git]
+tag = "dutchman-20261207-git"
+
+[entries.test-target]
+kind = "cargo-target"
+tag = "dutchman-20261207-test-target"
+path = "target"
+
+[entries.plugin-target]
+kind = "cargo-target"
+tag = "dutchman-20261207-plugin-target"
+path = "target"
+
+[profiles.test-x64]
+entries = ["cargo-registry", "cargo-git", "test-target"]
+
+[profiles.test-arm64]
+entries = ["cargo-registry", "cargo-git", "test-target"]
+
+[profiles.plugin-host]
+entries = ["cargo-registry", "cargo-git", "plugin-target"]
+
+[adapters.cargo]
+compiler-cache = "sccache"
+tag = "dutchman-20261207-compiler"
+no-git = true
+fail-on-cache-error = true
+
+[adapters.sccache]
+tag = "dutchman-20261207-compiler"
+no-git = true
+fail-on-cache-error = true

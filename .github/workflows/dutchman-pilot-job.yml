@@ -1,0 +1,105 @@
+name: Dutchman Linux workload
+
+on:
+  workflow_call:
+    inputs:
+      workload:
+        required: true
+        type: string
+      source:
+        required: true
+        type: string
+      phase:
+        required: true
+        type: string
+      trust:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    name: ${{ inputs.workload }}
+    runs-on: ${{ inputs.workload == 'test-arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: ${{ inputs.workload == 'test-arm64' && 180 || 90 }}
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+      RUSTFLAGS: -D warnings
+      WORKLOAD: ${{ inputs.workload }}
+      PILOT_PHASE: ${{ inputs.phase }}
+      SOURCE_SHA: ${{ inputs.source }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: evaluations/dutchman
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: dutchman-cad/dutchman
+          ref: ${{ inputs.source }}
+          path: source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: 1.100.1
+          targets: ${{ inputs.workload == 'plugin-host' && 'wasm32-unknown-unknown' || '' }}
+      - name: Prepare build and record runner
+        shell: bash
+        run: |
+          bash evaluations/dutchman/prepare.sh
+          mkdir -p "$RUNNER_TEMP/dutchman-evidence"
+          cd source
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          cp ../evaluations/dutchman/cache.toml .boringcache.toml
+          echo /.boringcache.toml >> .git/info/exclude
+          test -z "$(git status --porcelain)"
+          {
+            printf 'source=%s\nphase=%s\nrunner_image=%s\nrunner_image_version=%s\narchitecture=%s\ncpus=%s\n' \
+              "$SOURCE_SHA" "$PILOT_PHASE" "${ImageOS:-}" "${ImageVersion:-}" "$(uname -m)" "$(nproc)"
+            head -1 /proc/meminfo
+            df -B1 .
+            rustc -vV
+          } > "$RUNNER_TEMP/dutchman-evidence/runner.txt"
+      - uses: boringcache/one@e5bb34e0f6019a91d3d62264892585cb7fd4b211
+        id: cache
+        with:
+          mode: cargo
+          cli-version: v1.52.0
+          working-directory: source
+          cache-profiles: ${{ inputs.workload }}
+          trust-policy: ${{ inputs.trust }}
+          fail-on-cache-error: 'true'
+          diagnostics: summary
+      - name: Run the upstream workload
+        shell: bash
+        working-directory: source
+        run: bash ../evaluations/dutchman/workload.sh
+      - name: Record cache and workload evidence
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          CACHE_EVIDENCE: ${{ steps.cache.outputs.evidence-path }}
+          TARGET_RESTORE: ${{ steps.cache.outputs.target-restore }}
+        run: |
+          evidence="$RUNNER_TEMP/dutchman-evidence"
+          mkdir -p "$evidence"
+          printf '%s\n' "$TARGET_RESTORE" > "$evidence/target-restore.txt"
+          if [[ -f "$CACHE_EVIDENCE" ]]; then
+            cp "$CACHE_EVIDENCE" "$evidence/cache-setup.json"
+          fi
+          if command -v sccache >/dev/null && [[ -n "${SCCACHE_SERVER_UDS:-}${SCCACHE_SERVER_PORT:-}" ]]; then
+            sccache --show-stats --stats-format json > "$evidence/sccache.json"
+          fi
+          if [[ "$WORKLOAD" == test-arm64 && -d source/link-times ]]; then
+            python3 source/scripts/ci-linker.py --summary source/link-times > "$evidence/link-times.md"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: dutchman-${{ inputs.phase }}-${{ inputs.workload }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dutchman-evidence
+          retention-days: 14

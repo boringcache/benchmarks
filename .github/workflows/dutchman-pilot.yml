@@ -1,0 +1,44 @@
+name: Dutchman Linux cache pilot
+
+on:
+  push:
+    branches:
+      - dutchman-linux-pilot
+    paths:
+      - .github/workflows/dutchman-pilot.yml
+      - .github/workflows/dutchman-pilot-job.yml
+      - evaluations/dutchman/**
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: dutchman-linux-pilot
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [test-x64, plugin-host, test-arm64]
+    uses: ./.github/workflows/dutchman-pilot-job.yml
+    with:
+      workload: ${{ matrix.workload }}
+      source: 1d9f4d460ba81d4efdaed63e35ee564d0a066472
+      phase: seed
+      trust: publish
+  rolling:
+    needs: seed
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [test-x64, plugin-host, test-arm64]
+    uses: ./.github/workflows/dutchman-pilot-job.yml
+    with:
+      workload: ${{ matrix.workload }}
+      source: ef441f10e18352df2af5941048d0769366db749c
+      phase: rolling
+      trust: publish
