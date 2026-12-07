@@ -22,7 +22,12 @@ case "$WORKLOAD" in
     bash source/scripts/ci-disk-space.sh
     ;;
   test-x64)
-    bash source/scripts/ci-disk-space.sh
+    if [[ "${CLEAR_RUNNER_TOOLS:-false}" == true ]]; then
+      sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      df -h /
+    else
+      bash source/scripts/ci-disk-space.sh
+    fi
     ;;
   plugin-host)
     sudo fallocate -l 12G /plugin-swap

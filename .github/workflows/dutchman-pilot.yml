@@ -47,5 +47,48 @@ jobs:
       phase: rolling
       trust: publish
   fork-proof:
-    if: ${{ github.event_name == 'pull_request' }}
-    uses: ./.github/workflows/dutchman-pilot-pr.yml
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/install-boringcache.sh
+            scripts/verify-checksums.rb
+            versions.toml
+          sparse-checkout-cone-mode: false
+      - name: Install the released CLI
+        run: bash scripts/install-boringcache.sh v1.52.0
+      - name: Verify the event and try a restore and a save
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.repo.full_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          test "$GITHUB_EVENT_NAME" = pull_request
+          test "$BASE" != "$HEAD_REPO"
+          printf 'Base: %s\nHead: %s\n' "$BASE" "$HEAD_REPO"
+          if [[ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" && -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]]; then
+            echo 'GitHub supplied the OIDC request environment.'
+          else
+            echo 'GitHub withheld the OIDC request environment.'
+          fi
+          proof="$RUNNER_TEMP/dutchman-proof"
+          mkdir -p "$proof"
+          printf 'fork pull request cache write check\n' > "$proof/probe.txt"
+          if boringcache ci run --oidc-provider github-actions --fail-on-cache-error -- \
+            boringcache restore boringcache/benchmarks --entry "dutchman-20261207-test-target:$RUNNER_TEMP/dutchman-target" \
+            --no-git --fail-on-cache-miss --fail-on-cache-error; then
+            echo 'The fork pull request restored the main test target.'
+          else
+            echo 'The fork pull request could not restore the main test target.'
+          fi
+          if boringcache ci run --oidc-provider github-actions --fail-on-cache-error -- \
+            boringcache save boringcache/benchmarks --entry "dutchman-20261207-fork-write-probe:$proof" \
+            --no-git --no-platform --fail-on-cache-error; then
+            echo 'The fork pull request save command returned success.'
+            exit 1
+          fi
+          echo 'The fork pull request could not publish the probe.'
