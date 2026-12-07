@@ -1,4 +1,4 @@
-name: Dutchman x64 rolling retry
+name: Dutchman x64 rolling disk retry
 
 on:
   push:

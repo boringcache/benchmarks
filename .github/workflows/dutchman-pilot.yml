@@ -17,7 +17,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: dutchman-linux-pilot
+  group: dutchman-linux-pilot-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
