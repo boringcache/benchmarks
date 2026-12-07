@@ -1,0 +1,38 @@
+name: Dutchman plugin and ARM64 target cache
+
+on:
+  push:
+    branches:
+      - dutchman-linux-pilot
+    paths:
+      - evaluations/dutchman/run-target-pilot
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  seed:
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [plugin-host, test-arm64]
+    uses: ./.github/workflows/dutchman-pilot-job.yml
+    with:
+      workload: ${{ matrix.workload }}
+      source: 1d9f4d460ba81d4efdaed63e35ee564d0a066472
+      phase: seed-targets
+      trust: publish
+  rolling:
+    needs: seed
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [plugin-host, test-arm64]
+    uses: ./.github/workflows/dutchman-pilot-job.yml
+    with:
+      workload: ${{ matrix.workload }}
+      source: ef441f10e18352df2af5941048d0769366db749c
+      phase: rolling-targets
+      trust: publish
