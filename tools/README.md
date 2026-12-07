@@ -24,7 +24,8 @@ which include the October 2026 certificate security updates. See the
 [Node security release](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)
 and [Go release history](https://go.dev/doc/devel/release).
 Java cases run `tools/shared/JavaCaTrust.java --apply` with every selected JDK
-after installation and before workload downloads. It removes only the two
+after installation and before workload downloads. The helper edits the launching
+JDK's trust store. It removes only the two
 reviewed eMudhra root fingerprints, preserves unrelated entries and permissions,
 and saves the original store without replacing an existing backup. A repair
 failure stops preparation. The same preparation applies to every provider lane.
@@ -48,7 +49,7 @@ or interpreter change starts a new archive.
 The `Upstream benchmark compatibility` workflow checks the Euro-Office,
 llama.cpp and PostHog overlays, Backend.AI's packaging command, and Nushell's
 Cargo commands against their current upstream branches every day.
-It also runs when a pull request changes their setup.
+Maintainers can also dispatch it on demand.
 The check prints the exact upstream commit and runs without
 benchmark provider credentials or recorded timings. To check a specific
 revision, run `bundle exec ruby scripts/check-upstream.rb <case> <sha>`.
@@ -160,7 +161,7 @@ gha = ["github"]
 | `env` | environment for every lane; `${BENCH_DIR}` is the run directory; `${BENCH_SCOPE}` is the run-scoped cache identity (tool, case, lane, runner, run) |
 | `runs` | lane name to the runner keys it runs on; keys marked `qualification = true` require a single explicit runner in fresh or preflight mode |
 | `script` | optional command every lane runs instead of the plan command, for a build of several tool commands, such as `["bash", "../overlay/fuzz-smoke.sh"]`; BoringCache lanes get `BENCH_BORINGCACHE`, the `boringcache <tool>` prefix with the lane's `cli_args` and `--read-only` on warm, and the script runs each tool command through it with `--skip-restore` and `--skip-save` so only the first restores and the last saves; other lanes run the tool directly |
-| `samples` | lane name to runner keys from `runs` reserved for `mode=sample`; excluded from fresh and rolling matrices. Weekly samples select the latest completed GitHub source commit, including when upstream has no newer commit. |
+| `samples` | lane name to runner keys from `runs` reserved for `mode=sample`; excluded from fresh and rolling matrices. Samples select the latest completed GitHub source commit, including when upstream has no newer commit. |
 | `nightly` | lane name to runner keys from `runs` that roll only at the first rolling step of each UTC day, on their usual fixed scope; their records carry `"cadence": "nightly"` and the report matches them with each other under the runner `nightly`, without holding back the lanes that run every step |
 
 A `mise.toml` beside `case.toml` pins the case toolchain; it is copied into the run directory.
@@ -492,9 +493,9 @@ Sources: [Gram code runner workflow](https://github.com/speakeasy-api/gram/blob/
 [BoringCache Docker tool caches](https://boringcache.com/docs/adapters/docker),
 [Maven build cache extension parameters](https://maven.apache.org/extensions/maven-build-cache-extension/parameters.html).
 
-## Weekly runner samples
+## Runner samples
 
-`samples.yml` dispatches PostHog, Zed and Chroma every Monday at 02:31 UTC. Each sample rebuilds the latest completed rolling commit on a GitHub-hosted runner and restores the BoringCache scope from that rolling build. Sample and rolling workflows share a project concurrency group, and the scheduler treats both as active work. A sample refuses an excluded or failed latest source, or a source older than the latest recorded project step.
+`samples.yml` dispatches PostHog, Zed and Chroma on demand. Each sample rebuilds the latest completed rolling commit on a GitHub-hosted runner and restores the BoringCache scope from that rolling build. Sample and rolling workflows share a project concurrency group, and the scheduler treats both as active work. A sample refuses an excluded or failed latest source, or a source older than the latest recorded project step.
 
 The cache tag is mutable; selecting a source record is not an immutable cache-version pin. Serialization prevents this repository's normal rolling workflow from publishing during the sample. External writes and a cancelled run that published cache without recording its result remain limits of source provenance. Sample records retain the selected source run, commit, scope and CLI version. Repeated samples have separate run scopes and do not advance rolling.
 
@@ -508,9 +509,9 @@ For a changed-source sample, pass `-f sha=<full upstream commit SHA>`. The commi
 - Luxor sticky disk generations expire after seven days without a mount. The dashboard can clear an exact key after a replay. Preserve it between replay steps. [Luxor sticky disks](https://luxor.ai/docs/runners/sticky-disks)
 - Avrea bills for provisioned persistent disks even when idle. Disable the default disk in repository settings when an experiment finishes and review any named disks there. A reset provisions a replacement and resumes storage charges. [Avrea persistent disks](https://docs.avrea.com/persistent-disks/)
 
-## Daily dependency benchmarks
+## Dependency benchmarks
 
-`deps.yml` runs at 03:17 UTC daily, rotating one of the four dependency cases per day on GitHub-hosted runners. Each case installs the before-lockfile snapshot, restores it for the after-lockfile install, saves the updated cache, then restores and verifies that cache in a new job. Manual runs can select a case and runner keys. An empty case runs all cases.
+`deps.yml` runs on demand. Each case installs the before-lockfile snapshot, restores it for the after-lockfile install, saves the updated cache, then restores and verifies that cache in a new job. Select a case and runner keys when dispatching the workflow. An empty case runs all cases.
 
 When a manual run selects GitHub and other runners, additional jobs verify the GitHub-produced BoringCache on those runners. The actions/cache comparison runs across providers only where they share the same backend. Depot and Blacksmith provide separate Actions-compatible cache stores. Records identify which backend served the cache.
 

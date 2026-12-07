@@ -23,8 +23,22 @@ module Bench
       end
 
       def rolling_problems
-        @catalog.rolling.filter_map do |tool, project|
-          "rolling.toml: no #{tool.name} cases for project #{project.inspect}" unless tool.cases.any? { it.project.casecmp?(project) }
+        @catalog.rolling.group_by(&:first).flat_map do |tool, entries|
+          if entries.size > 1
+            next ["rolling.toml: #{tool.name} can schedule only one project"]
+          end
+
+          project = entries.first.last
+          cases = tool.cases.select { it.project.casecmp?(project) }
+          if cases.empty?
+            next ["rolling.toml: no #{tool.name} cases for project #{project.inspect}"]
+          end
+          if cases.size > 1
+            next ["rolling.toml: #{tool.name} project #{project.inspect} must resolve to one case"]
+          end
+
+          kase = cases.first
+          kase.rolling_stride.nil? ? [] : ["rolling.toml: #{kase.id} must use the default stride of one commit"]
         end
       rescue Error => error
         ["rolling.toml: #{error.message}"]

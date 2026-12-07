@@ -1,13 +1,6 @@
 name: Upstream benchmark compatibility
 
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/upstream.yml"
-      - "scripts/check-upstream.rb"
-      - "tools/docker/**"
-      - "tools/pants/backend-ai/**"
-      - "tools/cargo/nushell/**"
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:

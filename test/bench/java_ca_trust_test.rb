@@ -16,6 +16,7 @@ class JavaCaTrustTest < Minitest::Test
     @java_home = properties[/^\s*java.home = (.+)$/, 1]&.strip
     skip "Could not locate the JDK trust store" unless @java_home
     @java = File.join(@java_home, "bin/java")
+    @javac = File.join(@java_home, "bin/javac")
     @keytool = File.join(@java_home, "bin/keytool")
   rescue Errno::ENOENT
     skip "A JDK is required for Java trust-store tests"
@@ -40,6 +41,30 @@ class JavaCaTrustTest < Minitest::Test
     end
   end
 
+  def run_helper(store, apply: false)
+    directory = File.dirname(store)
+    driver = File.join(directory, "TestJavaCaTrust.java")
+    unless File.exist?(driver)
+      File.write(driver, <<~JAVA)
+        class TestJavaCaTrust {
+          public static void main(String[] args) throws Exception {
+            JavaCaTrust.updateStore(java.nio.file.Path.of("cacerts"), args.length == 1);
+          }
+        }
+      JAVA
+      _output, error, status = Open3.capture3(@javac, "-d", directory, HELPER, driver)
+      assert status.success?, error
+    end
+    args = apply ? ["--apply"] : []
+    Open3.capture3(@java, "-cp", directory, "TestJavaCaTrust", *args, chdir: directory)
+  end
+
+  def test_command_rejects_a_store_path
+    _output, error, status = Open3.capture3(@java, HELPER, "--store", "cacerts", "--apply")
+    refute status.success?
+    assert_includes error, "Usage: JavaCaTrust.java [--apply]"
+  end
+
   def test_repair_preserves_other_roots_permissions_and_original_backup_and_is_idempotent
     with_store do |store|
       baseline = fingerprints(store)
@@ -49,12 +74,12 @@ class JavaCaTrustTest < Minitest::Test
         assert status.success?, error
       end
       original = File.binread(store)
-      _output, error, status = Open3.capture3(@java, HELPER, "--store", store)
+      _output, error, status = run_helper(store)
       refute status.success?
       assert_includes error, "affected root certificates"
       assert_equal original, File.binread(store)
 
-      output, error, status = Open3.capture3(@java, HELPER, "--store", store, "--apply")
+      output, error, status = run_helper(store, apply: true)
       assert status.success?, error
       assert_includes output, "Removed"
       expected = baseline.reject { |_alias_name, fingerprint| %w[86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4].include?(fingerprint) }
@@ -63,7 +88,7 @@ class JavaCaTrustTest < Minitest::Test
       assert_equal 0o644, File.stat(store).mode & 0o777
 
       repaired = File.binread(store)
-      _output, error, status = Open3.capture3(@java, HELPER, "--store", store, "--apply")
+      _output, error, status = run_helper(store, apply: true)
       assert status.success?, error
       assert_equal repaired, File.binread(store)
     end
@@ -72,7 +97,7 @@ class JavaCaTrustTest < Minitest::Test
   def test_invalid_store_is_not_modified
     with_store do |store|
       File.binwrite(store, "invalid keystore")
-      _output, _error, status = Open3.capture3(@java, HELPER, "--store", store, "--apply")
+      _output, _error, status = run_helper(store, apply: true)
       refute status.success?
       assert_equal "invalid keystore", File.binread(store)
       refute File.exist?("#{store}.before-emudhra-20261021")
@@ -87,7 +112,7 @@ class JavaCaTrustTest < Minitest::Test
       original = File.binread(store)
       backup = "#{store}.before-emudhra-20261021"
       File.binwrite(backup, "earlier backup")
-      _output, _error, status = Open3.capture3(@java, HELPER, "--store", store, "--apply")
+      _output, _error, status = run_helper(store, apply: true)
       refute status.success?
       assert_equal original, File.binread(store)
       assert_equal "earlier backup", File.binread(backup)

@@ -1,8 +1,6 @@
 name: Dependency cache update
 
 on:
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -74,9 +72,8 @@ jobs:
           STEP: ${{ inputs.step || '0' }}
           PREFLIGHT: ${{ inputs.mode == 'preflight' && 'true' || '' }}
           CASE: ${{ inputs.case }}
-          DAILY: ${{ github.event_name == 'schedule' && 'true' || '' }}
           RUNNERS: ${{ inputs.runner }}
-        run: bundle exec ruby scripts/deps.rb matrix --run-id "$RUN_ID" --step "$STEP" ${PREFLIGHT:+--preflight} ${CASE:+--case "$CASE"} ${RUNNERS:+--runner "$RUNNERS"} ${DAILY:+--daily} >> "$GITHUB_OUTPUT"
+        run: bundle exec ruby scripts/deps.rb matrix --run-id "$RUN_ID" --step "$STEP" ${PREFLIGHT:+--preflight} ${CASE:+--case "$CASE"} ${RUNNERS:+--runner "$RUNNERS"} >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/throughput-cleanup
         with:
           prefix: deps-

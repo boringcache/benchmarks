@@ -6,13 +6,13 @@ Build real projects with BoringCache and other cache providers. Each result iden
 
 ## Schedule
 
-The rolling schedule checks the projects in `rolling.toml` every 15 minutes. It dispatches an idle project when its upstream branch has advanced by the case's `rolling_stride` (one commit by default). Running or queued projects wait for a later tick. Each tick's Actions summary lists dispatched, active, current, and failed checks.
+The rolling schedule checks one case per tool at 06:47 UTC daily. The cases in `rolling.toml` advance one upstream first-parent commit per run. Running or queued projects wait for a later tick. Each tick's Actions summary lists dispatched, active, current, and failed checks.
 
 Every regular lane of a case builds the same first-parent commit. Step 0 builds `start_sha` with empty rolling caches. Later steps restore and save each lane's fixed cache scope. Recorded build failures advance the series; setup failures without records do not. Fresh runs use separate caches.
 
-Scheduled rolling builds, weekly samples and daily dependency benchmarks use standard GitHub-hosted runners. Weekly samples rebuild PostHog, Zed and Chroma with read-only BoringCache lanes. Dependency benchmarks rotate one case per day. See [sample configuration and measurement limits](tools/README.md#weekly-runner-samples).
+Scheduled rolling builds use standard GitHub-hosted runners. Runner samples and dependency benchmarks run on demand. See [sample configuration and measurement limits](tools/README.md#runner-samples).
 
-The report updates hourly. Stale BuildKit cache cleanup runs every two hours; ordinary Actions caches are pruned after rolling results are published. GitHub may delay scheduled runs.
+The report updates at 18:23 UTC daily. Stale BuildKit cache cleanup runs every two hours. The publish job prunes ordinary Actions caches after a rolling run. GitHub may delay scheduled runs.
 
 ## Run
 

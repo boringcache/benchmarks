@@ -1,8 +1,6 @@
-name: Weekly runner samples
+name: Runner samples
 
 on:
-  schedule:
-    - cron: "31 2 * * 1"
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,7 @@ name: Benchmark report
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "23 18 * * *"
   workflow_dispatch:
 
 concurrency:

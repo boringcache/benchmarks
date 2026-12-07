@@ -2,7 +2,7 @@ name: Rolling schedule
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "47 6 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

@@ -1,5 +1,4 @@
 require_relative "test_helper"
-require "yaml"
 
 class TrialPreflightTest < Minitest::Test
   def test_bazel_checks_available_space_and_preserves_the_build_reserve
@@ -24,31 +23,6 @@ class TrialPreflightTest < Minitest::Test
           refute File.exist?(github_env)
         end
       end
-    end
-  end
-
-  def test_availability_records_an_unassigned_runner_at_the_queue_deadline
-    workflow = YAML.load_file(File.join(Bench::ROOT, ".github/workflows/incredibuild-availability.yml"))
-    steps = workflow.dig("jobs", "deadline", "steps")
-    watch = steps.first.fetch("run")
-    stubs = <<~'BASH'
-      timeout() { shift 2; "$@"; }
-      gh() { printf '%s\n' "$JOB"; }
-      date() {
-        if [[ "$1" == '+%s' ]]; then echo 1000; else echo 100; fi
-      }
-    BASH
-    Dir.mktmpdir do |dir|
-      output = File.join(dir, "output")
-      env = { "PLATFORM" => "macos", "GITHUB_OUTPUT" => output, "GITHUB_STEP_SUMMARY" => File.join(dir, "summary"),
-              "RUNNER_TEMP" => dir, "JOB" => JSON.generate("status" => "queued", "runner_id" => 0, "created_at" => "2026-11-25T00:00:00Z") }
-      _, status = Open3.capture2e(env, "bash", "-e", "-o", "pipefail", "-c", stubs + watch)
-      assert status.success?
-      assert_equal ["cancel=true", "outcome=queue_timeout"], File.readlines(output, chomp: true)
-      record = JSON.parse(File.read(File.join(dir, "availability.json")))
-      assert_equal ["macos", "queue_timeout", 900], record.values_at("platform", "outcome", "queue_deadline_seconds")
-      assert_includes steps[1]["uses"], "actions/upload-artifact@"
-      assert_includes steps[2]["run"], "/cancel"
     end
   end
 

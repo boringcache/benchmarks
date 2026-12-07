@@ -14,10 +14,23 @@ class CheckTest < Minitest::Test
   end
 
   def test_rolling_list_must_name_existing_projects
-    write "rolling.toml", %(demo = ["app", "missing"]\n)
+    write "rolling.toml", %(demo = ["missing"]\n)
 
     assert_equal ["rolling.toml: no demo cases for project \"missing\""], Bench::Check.new(catalog).problems
-    assert_equal [["demo", "app"], ["demo", "missing"]], catalog.rolling.map { |tool, project| [tool.name, project] }
+    assert_equal [["demo", "missing"]], catalog.rolling.map { |tool, project| [tool.name, project] }
+  end
+
+  def test_schedule_allows_only_one_project_per_tool
+    write "rolling.toml", %(demo = ["app", "other"]\n)
+
+    assert_equal ["rolling.toml: demo can schedule only one project"], Bench::Check.new(catalog).problems
+  end
+
+  def test_scheduled_cases_must_build_the_next_commit
+    write "rolling.toml", %(demo = ["app"]\n)
+    write "tools/demo/app/case.toml", File.read(File.join(@root, "tools/demo/app/case.toml")).sub("[runs]", "rolling_stride = 2\n\n[runs]")
+
+    assert_equal ["rolling.toml: demo/app must use the default stride of one commit"], Bench::Check.new(catalog).problems
   end
 
   def test_nightly_lanes_must_be_runs_of_the_case

@@ -16,17 +16,14 @@ public class JavaCaTrust {
     private static final char[] STORE_PASSWORD = "changeit".toCharArray();
 
     public static void main(String[] args) throws Exception {
-        boolean apply = false;
-        Path store = Path.of(System.getProperty("java.home"), "lib", "security", "cacerts");
-        for (int index = 0; index < args.length; index++) {
-            if (args[index].equals("--apply")) {
-                apply = true;
-            } else if (args[index].equals("--store") && index + 1 < args.length) {
-                store = Path.of(args[++index]);
-            } else {
-                throw new IllegalArgumentException("Usage: JavaCaTrust.java [--apply] [--store PATH]");
-            }
+        boolean apply = args.length == 1 && args[0].equals("--apply");
+        if (args.length != 0 && !apply) {
+            throw new IllegalArgumentException("Usage: JavaCaTrust.java [--apply]");
         }
+        updateStore(Path.of(System.getProperty("java.home"), "lib", "security", "cacerts"), apply);
+    }
+
+    static void updateStore(Path store, boolean apply) throws Exception {
         store = store.toRealPath();
         byte[] original = Files.readAllBytes(store);
         KeyStore certificates = KeyStore.getInstance(store.toFile(), STORE_PASSWORD);
