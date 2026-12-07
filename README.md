@@ -6,7 +6,7 @@ Build real projects with BoringCache and other cache providers. Each result iden
 
 ## Schedule
 
-The rolling schedule checks one case per tool at 06:47 UTC daily. The cases in `rolling.toml` advance one upstream first-parent commit per run. Running or queued projects wait for a later tick. Each tick's Actions summary lists dispatched, active, current, and failed checks.
+The rolling schedule checks one case per tool at 47 minutes past each hour. It dispatches an idle case in `rolling.toml` when another upstream first-parent commit is available. Each run advances one commit. Running or queued projects wait for a later tick. Each tick's Actions summary lists dispatched, active, current, and failed checks.
 
 Every regular lane of a case builds the same first-parent commit. Step 0 builds `start_sha` with empty rolling caches. Later steps restore and save each lane's fixed cache scope. Recorded build failures advance the series; setup failures without records do not. Fresh runs use separate caches.
 
