@@ -6,6 +6,11 @@ on:
       - dutchman-linux-pilot
     paths:
       - evaluations/dutchman/run-primary-pilot
+  pull_request:
+    branches:
+      - dutchman-linux-pilot
+    paths:
+      - evaluations/dutchman/fork-proof.txt
 
 permissions:
   contents: read
@@ -17,6 +22,7 @@ concurrency:
 
 jobs:
   seed:
+    if: ${{ github.event_name == 'push' }}
     strategy:
       fail-fast: false
       matrix:
@@ -29,7 +35,7 @@ jobs:
       trust: publish
   rolling:
     needs: seed
-    if: ${{ !cancelled() }}
+    if: ${{ github.event_name == 'push' && !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -40,3 +46,6 @@ jobs:
       source: ef441f10e18352df2af5941048d0769366db749c
       phase: rolling
       trust: publish
+  fork-proof:
+    if: ${{ github.event_name == 'pull_request' }}
+    uses: ./.github/workflows/dutchman-pilot-pr.yml

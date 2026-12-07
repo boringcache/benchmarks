@@ -1,26 +1,13 @@
 name: Dutchman fork pull request cache proof
 
 on:
-  push:
-    branches:
-      - dutchman-linux-pilot
-    paths:
-      - .github/workflows/dutchman-pilot-pr.yml
-  pull_request:
-    branches:
-      - dutchman-linux-pilot
+  workflow_call:
 
 permissions:
   contents: read
   id-token: write
 
 jobs:
-  register:
-    if: ${{ github.event_name == 'push' }}
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - run: test "$GITHUB_REF_NAME" = dutchman-linux-pilot
   cache-proof:
     if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ubuntu-latest
