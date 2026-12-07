@@ -1,0 +1,64 @@
+{
+  "adapter_command": "docker",
+  "case": "hermes",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 706,
+  "scope": "gha-plus-github-rolling-2",
+  "cache_scope": "gha-plus-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "NousResearch/hermes-agent",
+  "sha": "c5ae1f6fa7145deaccc17dc6f89df3f253f14b2d",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47730495226",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-hermes-gha-plus-github-rolling-2-705",
+  "cache_restore_tracked": true,
+  "seconds": 159.024,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 73
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-d660ccd9-1272-4a82-ba69-06fc4dc51dcb",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-d660ccd9-1272-4a82-ba69-06fc4dc51dcb0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "cc50211b2ca8f824fd369f32107120627e3bfbdd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-07T01:41:43Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47730495226/job/146338860439",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-07T01:41:06Z",
+  "job_completed_at": "2026-12-07T01:46:05Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 299.0,
+  "post_job_save_seconds": 79.747
+}
