@@ -1,0 +1,1030 @@
+{
+  "adapter_command": "docker",
+  "case": "risingwave",
+  "lane": "boringcache-docker-plus",
+  "provider": "boringcache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 40,
+  "scope": "boringcache-docker-plus-github-rolling-2",
+  "cache_scope": "boringcache-docker-plus-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "risingwavelabs/risingwave",
+  "sha": "7a16392b4936b05b075218cefd247a4775c0b3e1",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47756074321",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 187.399,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796621353412,
+      "run_id": "47756074321",
+      "session_id": "proxy-summary-580c9001-ac10-4a6c-9e9f-b6d505370bd1",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 180612,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "docker-registry",
+      "adapter": "oci",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 67.2,
+          "cpu_iowait_percent": 4.6,
+          "cpu_pressure_percent": 40.3,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 18.4,
+          "disk_read_mb": 290.9,
+          "disk_written_mb": 19174.8,
+          "interval_ms": 186131,
+          "io_pressure_percent": 7.0,
+          "memory_pressure_percent": 0.2,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "oci",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 180612,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "docker-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 0,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 0,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 45,
+          "cache_blobs_upload_urls": 62,
+          "cache_kv_entries_current_version": 63,
+          "cache_kv_entries_download_urls": 478,
+          "cache_kv_entries_upsert": 50,
+          "cache_rollups_ingest": 65,
+          "cache_session_evidence_confirm": 119,
+          "cache_session_evidence_prepare": 51
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 69,
+          "cache_blobs_upload_urls": 127,
+          "cache_kv_entries_current_version": 63,
+          "cache_kv_entries_download_urls": 896,
+          "cache_kv_entries_upsert": 85,
+          "cache_rollups_ingest": 121,
+          "cache_session_evidence_confirm": 137,
+          "cache_session_evidence_prepare": 63
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_check": 1,
+          "cache_blobs_commit": 113,
+          "cache_blobs_upload_urls": 121,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 2,
+          "cache_kv_entries_upsert": 7,
+          "cache_rollups_ingest": 9,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 258,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 45,
+          "cache_blobs_upload_urls": 62,
+          "cache_kv_entries_current_version": 63,
+          "cache_kv_entries_download_urls": 478,
+          "cache_kv_entries_upsert": 50,
+          "cache_rollups_ingest": 65,
+          "cache_session_evidence_confirm": 119,
+          "cache_session_evidence_prepare": 51
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 69,
+          "cache_blobs_upload_urls": 127,
+          "cache_kv_entries_current_version": 63,
+          "cache_kv_entries_download_urls": 896,
+          "cache_kv_entries_upsert": 85,
+          "cache_rollups_ingest": 121,
+          "cache_session_evidence_confirm": 137,
+          "cache_session_evidence_prepare": 63
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_check": 1,
+          "cache_blobs_commit": 113,
+          "cache_blobs_upload_urls": 121,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 2,
+          "cache_kv_entries_upsert": 7,
+          "cache_rollups_ingest": 9,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 258,
+        "total_retry_count": 0
+      },
+      "storage": {
+        "writethrough": {
+          "already_present_count": 1,
+          "blob_count": 28,
+          "bytes": 1092019663,
+          "direction": "upload",
+          "object_kind": "oci_blob_writethrough",
+          "request_count": 42
+        }
+      },
+      "lifecycle": {
+        "miss_reason_counts": {
+          "entry_missing": 4
+        },
+        "publication_drain_duration_ms": 0
+      },
+      "oci": {
+        "buildkit_enrichment": "export_uploaded_blobs",
+        "oci_engine_blob_head_duration_ms": 95,
+        "oci_engine_blob_head_hits": 1,
+        "oci_engine_blob_head_requests": 1,
+        "oci_engine_blob_writethrough_upload_already_present_count": 1,
+        "oci_engine_blob_writethrough_upload_blob_count": 28,
+        "oci_engine_blob_writethrough_upload_bytes": 1092019663,
+        "oci_engine_blob_writethrough_upload_request_count": 42,
+        "oci_engine_miss_manifest": 4,
+        "oci_engine_negative_cache_insert_manifest_ref": 4,
+        "oci_engine_upload_post_bytes": 1092019679,
+        "oci_engine_upload_post_duration_ms": 1921,
+        "oci_engine_upload_post_first_byte_latency_ms": 3,
+        "oci_engine_upload_post_first_byte_observations": 29,
+        "oci_engine_upload_post_requests": 29,
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 0,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 0,
+        "startup_prefetch_concurrency_adjustment_count": 0,
+        "startup_prefetch_duration_ms": 0,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 0,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 0,
+        "startup_prefetch_initial_concurrency": 0,
+        "startup_prefetch_inserted": 0,
+        "startup_prefetch_max_concurrency": 0,
+        "startup_prefetch_max_observed_concurrency": 0,
+        "startup_prefetch_oci_cold_blobs": 0,
+        "startup_prefetch_oci_duration_ms": 156,
+        "startup_prefetch_oci_failures": 2,
+        "startup_prefetch_oci_refs": 2,
+        "startup_prefetch_oci_total_unique_blobs": 0,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 0,
+        "startup_prefetch_target_bytes": 0,
+        "startup_prefetch_total_unique_blobs": 0,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 0
+      },
+      "kv_upload": {},
+      "singleflight": {
+        "singleflight_oci_manifest_leaders": 4
+      },
+      "kv_lookup": {},
+      "local_cache": {
+        "blob_read": {},
+        "blob_read_cache_bytes": 0,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "blob_head_duration_ms": 95,
+        "blob_head_errors": 0,
+        "blob_head_hits": 1,
+        "blob_head_misses": 0,
+        "blob_head_requests": 1,
+        "buildkit_cache_backend": "boringcache",
+        "cache_graph": "buildkit-boringcache",
+        "cache_read_hits": 1,
+        "cache_read_misses": 2,
+        "cache_write_bytes": 1092019679,
+        "cache_write_count": 29,
+        "cache_write_degraded_count": 0,
+        "canonical_rewrite_count": 0,
+        "canonical_rewrite_layers": 0,
+        "local_body_bytes": 0,
+        "local_body_hits": 0,
+        "mount_accepted": 0,
+        "mount_attempts": 0,
+        "mount_created": 0,
+        "mount_remote_error": 0,
+        "mount_remote_locator": 0,
+        "mount_remote_miss": 0,
+        "mountcache": {
+          "archive_tags": [
+            "risingwave-docker-boringcache-docker-plus-github-rolling-2-linux-amd64-buildkit-cachemount-_slash_risingwave-cargo-git",
+            "risingwave-docker-boringcache-docker-plus-github-rolling-2-linux-amd64-buildkit-cachemount-_slash_risingwave-cargo-registry",
+            "risingwave-docker-boringcache-docker-plus-github-rolling-2-ubuntu-24-x86_64-buildkit-cachemount-_slash_risingwave-cargo-git",
+            "risingwave-docker-boringcache-docker-plus-github-rolling-2-ubuntu-24-x86_64-buildkit-cachemount-_slash_risingwave-cargo-registry"
+          ],
+          "byte_cap": 8192,
+          "cache_ids": [
+            "/risingwave-cargo-git",
+            "/risingwave-cargo-registry"
+          ],
+          "configure_events": 5,
+          "configured": true,
+          "emitted_archive_tags": 4,
+          "emitted_cache_ids": 2,
+          "emitted_samples": 12,
+          "hydrate_compressed_bytes": 0,
+          "hydrate_download_ms": 0,
+          "hydrate_errors": 0,
+          "hydrate_extract_ms": 0,
+          "hydrate_hits": 0,
+          "hydrate_miss_all": 2,
+          "hydrate_misses": 4,
+          "hydrate_requests": 4,
+          "hydrate_skips": 0,
+          "hydrate_spool_ms": 0,
+          "hydrate_total_ms": 0,
+          "plans": 2,
+          "prewarm_compressed_bytes": 0,
+          "prewarm_errors": 0,
+          "prewarm_misses": 0,
+          "prewarm_reason_counts": {},
+          "prewarm_staged": 0,
+          "prewarm_started": 0,
+          "publish_archive_built": 0,
+          "publish_archive_ms": 0,
+          "publish_compressed_bytes": 0,
+          "publish_done": 0,
+          "publish_encoded_bytes": 0,
+          "publish_errors": 0,
+          "publish_marks": 0,
+          "publish_skip_reason_counts": {
+            "not_publishable": 4
+          },
+          "publish_skips": 4,
+          "publish_total_ms": 0,
+          "publish_transferred_bytes": 0,
+          "publish_upload_ms": 0,
+          "samples": [
+            {
+              "archive_tag": "risingwave-docker-boringcache-docker-plus-github-rolling-2-linux-amd64-buildkit-cachemount-_slash_risingwave-cargo-git",
+              "cache_id": "/risingwave-cargo-git",
+              "event": "mountcache_hydrate_miss",
+              "total_ms": 332
+            },
+            {
+              "archive_tag": "risingwave-docker-boringcache-docker-plus-github-rolling-2-ubuntu-24-x86_64-buildkit-cachemount-_slash_risingwave-cargo-git",
+              "cache_id": "/risingwave-cargo-git",
+              "event": "mountcache_hydrate_miss",
+              "total_ms": 219
+            },
+            {
+              "cache_id": "/risingwave-cargo-git",
+              "event": "mountcache_hydrate_miss_all",
+              "restore_count": 2
+            },
+            {
+              "archive_tag": "risingwave-docker-boringcache-docker-plus-github-rolling-2-linux-amd64-buildkit-cachemount-_slash_risingwave-cargo-registry",
+              "cache_id": "/risingwave-cargo-registry",
+              "event": "mountcache_hydrate_miss",
+              "total_ms": 253
+            },
+            {
+              "archive_tag": "risingwave-docker-boringcache-docker-plus-github-rolling-2-ubuntu-24-x86_64-buildkit-cachemount-_slash_risingwave-cargo-registry",
+              "cache_id": "/risingwave-cargo-registry",
+              "event": "mountcache_hydrate_miss",
+              "total_ms": 253
+            },
+            {
+              "cache_id": "/risingwave-cargo-registry",
+              "event": "mountcache_hydrate_miss_all",
+              "restore_count": 2
+            },
+            {
+              "cache_id": "/risingwave-cargo-git",
+              "changed": true,
+              "event": "mountcache_write_tracking",
+              "path_count": 3,
+              "reliable": true,
+              "status": "complete"
+            },
+            {
+              "cache_id": "/risingwave-cargo-registry",
+              "changed": true,
+              "event": "mountcache_write_tracking",
+              "path_count": 4,
+              "reliable": true,
+              "status": "complete"
+            },
+            {
+              "cache_id": "/risingwave-cargo-git",
+              "event": "mountcache_publish_skip",
+              "reason": "not_publishable"
+            },
+            {
+              "cache_id": "/risingwave-cargo-git",
+              "event": "mountcache_publish_skip",
+              "reason": "not_publishable"
+            },
+            {
+              "cache_id": "/risingwave-cargo-registry",
+              "event": "mountcache_publish_skip",
+              "reason": "not_publishable"
+            },
+            {
+              "cache_id": "/risingwave-cargo-registry",
+              "event": "mountcache_publish_skip",
+              "reason": "not_publishable"
+            }
+          ],
+          "schema_version": "buildkit_mountcache.v1",
+          "skipped_unsafe_symlinks": 0,
+          "source": "managed_buildkit_trace",
+          "total_archive_tags": 4,
+          "total_cache_ids": 2,
+          "total_samples": 12,
+          "transfer_counts": {},
+          "truncated": false,
+          "worker_exits": 4,
+          "worker_outcome_counts": {
+            "completed": 4
+          },
+          "worker_result_counts": {},
+          "worker_timeouts": 0,
+          "write_tracking_changed": 2,
+          "write_tracking_complete": 2,
+          "write_tracking_unreliable": 0
+        },
+        "prewarm": {
+          "body_active": 0,
+          "body_active_max": 1,
+          "body_backlog_reliefs": 0,
+          "body_downshifts": 0,
+          "body_max_seconds": 13.8,
+          "body_phase": "solve",
+          "body_prepared": 23,
+          "body_scaleups": 0,
+          "body_slots_current": 1,
+          "body_slots_max": 8,
+          "body_spool": {
+            "bytes": 0,
+            "files": 0,
+            "free_disk_bytes": 74366074880,
+            "free_disk_floor_bytes": 268435456,
+            "limit_bytes": 2147483648,
+            "limit_files": 64,
+            "observed_at": "2026-12-07T05:29:12.610179702Z",
+            "peak_bytes": 1141505322,
+            "peak_files": 4,
+            "scope": "daemon",
+            "skipped_bodies": 0
+          },
+          "body_time_seconds": 34.5,
+          "body_wait_max_seconds": 15.1,
+          "body_wait_seconds": 83.2,
+          "cache_only_transitions": 0,
+          "canceled": 5,
+          "committed_bodies": 31,
+          "cpu_pressure_seconds": 34.0,
+          "daemon_rss_peak_bytes": 154349568,
+          "deferred": 31,
+          "dropped": 0,
+          "failed": 0,
+          "image_output_overlap_seconds": 0.0,
+          "io_pressure_seconds": 33.0,
+          "max_queue_depth": 17,
+          "memory_headroom_min_bytes": 12921589760,
+          "memory_limited_seconds": 0.0,
+          "memory_pressure_seconds": 0.0,
+          "memory_samples": 168,
+          "owned_bodies": 60,
+          "owned_body_bytes": 2184039390,
+          "owned_body_max": 570752661,
+          "owned_body_skipped": 0,
+          "prepared": 0,
+          "queue_depth": 0,
+          "queued": 63,
+          "remote_probe_failed": 0,
+          "remote_probe_misses": 0,
+          "remote_reuse_bytes": 29793821,
+          "remote_reuse_hits": 1,
+          "resolve_max_seconds": 0.0,
+          "resolve_time_seconds": 0.0,
+          "resolved": 23,
+          "resource_admission": {
+            "cache_upload": {
+              "active": 0,
+              "active_peak": 2,
+              "cpu_pressure": "unknown",
+              "cpu_pressure_seconds": 0,
+              "daemon_rss_peak_bytes": 153890816,
+              "io_pressure": "unknown",
+              "io_pressure_seconds": 0,
+              "limit": 8,
+              "max": 8,
+              "memory_headroom_min_bytes": 14322343936,
+              "memory_limited_seconds": 0,
+              "memory_pressure": "low",
+              "memory_pressure_seconds": 0,
+              "observed_at": "2026-12-07T05:28:03.408138872Z",
+              "queued": 0,
+              "scope": "daemon",
+              "wait_ms": 0
+            },
+            "cache_work": {
+              "active": 0,
+              "active_peak": 2,
+              "cpu_pressure": "very_high",
+              "cpu_pressure_seconds": 34.998401412,
+              "daemon_rss_peak_bytes": 150630400,
+              "io_pressure": "low",
+              "io_pressure_seconds": 32.998290723,
+              "limit": 1,
+              "max": 8,
+              "memory_headroom_min_bytes": 14291152896,
+              "memory_limited_seconds": 0,
+              "memory_pressure": "low",
+              "memory_pressure_seconds": 0,
+              "observed_at": "2026-12-07T05:29:12.624284266Z",
+              "queued": 0,
+              "scope": "daemon",
+              "wait_ms": 0
+            }
+          },
+          "reused": 0,
+          "schema_version": "buildkit_prewarm_counters.v1",
+          "shared_upload_reused": 41,
+          "shared_upload_reused_bytes": 2701397865,
+          "shared_upload_waits": 41,
+          "slot_limit_max": 1,
+          "slot_limit_min": 1,
+          "source": "managed_buildkit_trace",
+          "upload_max_seconds": 1.1,
+          "upload_time_seconds": 2.0,
+          "uploaded": 29,
+          "workers_current": 24,
+          "workers_max": 24
+        },
+        "remote_body_bytes": 0,
+        "remote_body_duration_ms": 0,
+        "remote_body_fetches": 0,
+        "run_classification": "export_uploaded_blobs",
+        "schema_version": "buildkit_proxy_evidence.v1",
+        "storage_body_duration_ms": 0,
+        "storage_body_idle_timeouts": 0,
+        "storage_client_send_count": 0,
+        "storage_client_send_duration_ms": 0,
+        "storage_client_send_timeouts": 0,
+        "storage_download_bytes": 0,
+        "storage_task_duration_ms": 0,
+        "storage_upload_already_present_count": 0,
+        "storage_upload_blob_count": 0,
+        "storage_upload_bytes": 0,
+        "storage_upload_duration_ms": 0,
+        "storage_upload_error_count": 0,
+        "storage_upload_header_regions": null,
+        "storage_upload_location_policy": null,
+        "storage_upload_requested_regions": null,
+        "storage_upload_requests": 0,
+        "storage_upload_retry_count": 0,
+        "storage_upload_synced_regions": null,
+        "storage_writethrough_upload_bytes": 1092019663,
+        "tool_caches": {
+          "sccache": {
+            "adapter": "sccache",
+            "classification": {
+              "bottleneck": {
+                "adapter": "sccache",
+                "candidates": [
+                  {
+                    "confidence": "high",
+                    "evidence": {
+                      "bytes_read": 0,
+                      "hit_rate": 0.0,
+                      "hits": 0,
+                      "misses": 94
+                    },
+                    "kind": "cache_miss_quality",
+                    "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+                  }
+                ],
+                "evidence": {
+                  "duration_ms": 179717,
+                  "errors": 0,
+                  "hit_rate": 0.0,
+                  "hits": 0,
+                  "misses": 94,
+                  "write_degraded": 0,
+                  "write_errors": 0,
+                  "writes": 94
+                },
+                "primary_bottleneck": "cache_miss_quality",
+                "state": "bottleneck_detected"
+              },
+              "cache_key_lookup": {
+                "state": "not_applicable"
+              },
+              "cache_temperature": {
+                "errors": 0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "likely_reason": "no_hits_for_requested_keys",
+                "misses": 94,
+                "state": "cold",
+                "writes": 94
+              },
+              "issue_candidates": [],
+              "primary_bottleneck": "cache_miss_quality"
+            },
+            "lifecycle": {
+              "publication_drain_duration_ms": 0
+            },
+            "local_cache": "remote-only",
+            "native_tool": {
+              "cache_errors": 0,
+              "cache_hits": 0,
+              "cache_misses": 94,
+              "cache_read_errors": 0,
+              "cache_requests": 94,
+              "cache_write_errors": 0,
+              "cache_writes": 94,
+              "hit_rate": 0.0,
+              "schema_version": "native_tool_evidence.v1",
+              "stats_source": "cache_registry_proxy",
+              "tool": "sccache"
+            },
+            "schema_version": "buildkit_tool_cache_evidence.v1",
+            "tool": "sccache",
+            "unit_evidence": {
+              "capabilities": {
+                "cache_source": false,
+                "critical_path": false,
+                "dependencies": false,
+                "execution_reasons": false,
+                "scheduling": false,
+                "unit_identity": false,
+                "unit_outcome": false,
+                "unit_timing": false
+              },
+              "collection_state": "not_reported",
+              "counts": {
+                "observed": 0
+              },
+              "ranking_scope": "all_observed_units",
+              "reason": "native_tool_inside_build",
+              "schema_version": "unit_evidence.v1",
+              "source": "cache_registry_proxy",
+              "tool": "sccache",
+              "truncated": false,
+              "unit_kind": "compilation",
+              "units": []
+            }
+          }
+        },
+        "upload_body_aborts": 0,
+        "upload_body_bytes": 1092019679,
+        "upload_duration_ms": 1921,
+        "upload_first_byte_latency_ms": 3,
+        "upload_first_byte_observations": 29,
+        "upload_patch_bytes": 0,
+        "upload_post_bytes": 1092019679,
+        "upload_put_bytes": 0,
+        "upload_requests": 29,
+        "vertex_spans": {
+          "byte_cap": 32768,
+          "cached_count": 0,
+          "cached_duration_ms": 0,
+          "cap": 512,
+          "duplicate_records_dropped": 38,
+          "emitted_spans": 38,
+          "error_count": 3,
+          "executed_count": 35,
+          "executed_duration_ms": 388148,
+          "identity_confidence": "vertex_digest",
+          "load_duration_ms": 0,
+          "loaded_count": 0,
+          "raw_span_records": 76,
+          "schema_version": "buildkit_vertex_spans.v1",
+          "source": "managed_buildkit_trace",
+          "sum_duration_ms": 388148,
+          "top_scope": "all_observed_spans",
+          "total_spans": 38,
+          "truncated": false,
+          "units_in": "unit_evidence"
+        },
+        "vertex_timing": {
+          "command_succeeded": false,
+          "schema_version": "buildkit_vertex_timing.v1",
+          "status": "reported"
+        }
+      },
+      "unit_evidence": {
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": false,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 0,
+          "executed": 35,
+          "failed": 3,
+          "observed": 38,
+          "scope": "vertices"
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "managed_buildkit_trace",
+        "tool": "buildkit",
+        "truncated": true,
+        "unit_kind": "vertex",
+        "units": [
+          {
+            "completed_at_ms": 1796621352571,
+            "duration_ms": 93296,
+            "id": "sha256:b05e3efcd5f34b42ebd2ec929254d9ad0785085801e48adef47b7ccfa6c2803c",
+            "key": "b05e3efcd5f34b42ebd2ec929254d9ad0785085801e48adef47b7ccfa6c2803c",
+            "label": "[java-builder 8/8] RUN ./build-debezium.sh &&   mvn -B package -Dmaven.test.skip=true -Dno-build-rust &&   mkdir -p /ris",
+            "started_at_ms": 1796621259274,
+            "state": "failed"
+          },
+          {
+            "completed_at_ms": 1796621352287,
+            "duration_ms": 83341,
+            "id": "sha256:9366aae919eed227bb798a4d3294893618ef26cf9ae526bf28c800174f91edba",
+            "key": "9366aae919eed227bb798a4d3294893618ef26cf9ae526bf28c800174f91edba",
+            "label": "[debug-tools 1/2] RUN cargo install flamegraph",
+            "started_at_ms": 1796621268946,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621352500,
+            "duration_ms": 71183,
+            "id": "sha256:ce55d86f1c18c0bf00fb4299d3e600bb7e8c94dd646245117b357b3f4eaf9c96",
+            "key": "ce55d86f1c18c0bf00fb4299d3e600bb7e8c94dd646245117b357b3f4eaf9c96",
+            "label": "[rust-builder 7/7] RUN --mount=type=cache,id=risingwave-cargo-registry,target=/root/.cargo/registry,sharing=locked --mou",
+            "started_at_ms": 1796621281317,
+            "state": "failed"
+          },
+          {
+            "completed_at_ms": 1796621238002,
+            "duration_ms": 45778,
+            "id": "sha256:a72e0fe15122f1862ea373987a601dab61774c139f7e2a3c114625a36268280f",
+            "key": "a72e0fe15122f1862ea373987a601dab61774c139f7e2a3c114625a36268280f",
+            "label": "[base 2/2] RUN apt-get update   && apt-get -y install ca-certificates build-essential libsasl2-dev openjdk-21-jdk softwa",
+            "started_at_ms": 1796621192224,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621268945,
+            "duration_ms": 18390,
+            "id": "sha256:68f4b25e35986fa52a7f2acb1ac106d858ae62f3ca309259182ccdfd758dc47e",
+            "key": "68f4b25e35986fa52a7f2acb1ac106d858ae62f3ca309259182ccdfd758dc47e",
+            "label": "[rust-base 5/5] RUN rustup self update   && rustup toolchain install --profile minimal   && rustup show   && rustup comp",
+            "started_at_ms": 1796621250555,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621250659,
+            "duration_ms": 12655,
+            "id": "sha256:25343913d226270de10c3089ad9e190f43aa04ea20d0ff0648c244eabcdcb6cf",
+            "key": "25343913d226270de10c3089ad9e190f43aa04ea20d0ff0648c244eabcdcb6cf",
+            "label": "[java-builder 1/8] RUN apt-get update && apt-get -y install maven",
+            "started_at_ms": 1796621238004,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621249396,
+            "duration_ms": 11392,
+            "id": "sha256:2e228fa816f03eedeae056ed25224006fc09c94111055695befe1adda751a847",
+            "key": "2e228fa816f03eedeae056ed25224006fc09c94111055695befe1adda751a847",
+            "label": "[rust-base 1/5] RUN apt-get update && apt-get -y install make cmake protobuf-compiler bash lld unzip rsync util-linux",
+            "started_at_ms": 1796621238004,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621248857,
+            "duration_ms": 10853,
+            "id": "sha256:8a6c57c669d7ce78f521d65e4d67ab4871e13ea35cc378b8aa39a01ff5d5cd11",
+            "key": "8a6c57c669d7ce78f521d65e4d67ab4871e13ea35cc378b8aa39a01ff5d5cd11",
+            "label": "[risingwave-nodwp  1/10] RUN apt-get update && apt-get -y install linux-tools-generic   && ln -s \"$(find /usr/lib/linux-",
+            "started_at_ms": 1796621238003,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621259493,
+            "duration_ms": 10634,
+            "id": "sha256:e877fbcf31a61893e91884fe63e144865dc422f921f83046648846ab95d7ceb2",
+            "key": "e877fbcf31a61893e91884fe63e144865dc422f921f83046648846ab95d7ceb2",
+            "label": "[risingwave-nodwp  2/10] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y install gdb libpam-krb5 krb5-us",
+            "started_at_ms": 1796621248858,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621258249,
+            "duration_ms": 7415,
+            "id": "sha256:13dc93c94e73c0c55c1ea02f439868af5900a386f2648e932114666f1d84aa96",
+            "key": "13dc93c94e73c0c55c1ea02f439868af5900a386f2648e932114666f1d84aa96",
+            "label": "[java-builder 5/8] RUN mvn dependency:go-offline --fail-never",
+            "started_at_ms": 1796621250834,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621273312,
+            "duration_ms": 4351,
+            "id": "sha256:1391617025f1899d517133a9afbb99b8a9ed3adf41e42ace39526b0737f6c480",
+            "key": "1391617025f1899d517133a9afbb99b8a9ed3adf41e42ace39526b0737f6c480",
+            "label": "[rust-builder 2/7] RUN set -eu;   node_version=\"$(cat /tmp/dashboard-node-version)\";   node_arch=\"$(dpkg --print-archite",
+            "started_at_ms": 1796621268961,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621277881,
+            "duration_ms": 4288,
+            "id": "sha256:be2f81b2720bf604ad56595427c01d6f4c8db32bb68f4eb4e63a62f2d6e5dafb",
+            "key": "be2f81b2720bf604ad56595427c01d6f4c8db32bb68f4eb4e63a62f2d6e5dafb",
+            "label": "[rust-builder 4/7] RUN npm install --global \"$(node -p 'require(\"/tmp/dashboard-package.json\").packageManager')\"",
+            "started_at_ms": 1796621273593,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621189699,
+            "duration_ms": 3697,
+            "id": "sha256:8e942f6b5477539dafadb5cbaa4400f7ee0068b011aace33a54d78582100820b",
+            "key": "8e942f6b5477539dafadb5cbaa4400f7ee0068b011aace33a54d78582100820b",
+            "label": "[internal] load metadata for docker.io/library/ubuntu:24.04",
+            "started_at_ms": 1796621186002,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621281090,
+            "duration_ms": 3181,
+            "id": "sha256:877e9293a956f643fa0e9308642e9609eeab5d58813914179cdf04b3ee6aed20",
+            "key": "877e9293a956f643fa0e9308642e9609eeab5d58813914179cdf04b3ee6aed20",
+            "label": "[rust-builder 5/7] COPY ./ /risingwave",
+            "started_at_ms": 1796621277909,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621242345,
+            "duration_ms": 2721,
+            "id": "sha256:0d2354001fe0ff57cfd873a1c0f62dc932aed06fea93b59ae2d6e1f985a03b26",
+            "key": "0d2354001fe0ff57cfd873a1c0f62dc932aed06fea93b59ae2d6e1f985a03b26",
+            "label": "[java-planner 4/4] RUN find . -name pom.xml -exec bash -c 'mkdir -p poms/$(dirname {}); mv {} poms/{}' \\;",
+            "started_at_ms": 1796621239623,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621239621,
+            "duration_ms": 1279,
+            "id": "sha256:1e4647e2e149b890ce927115d2251c2f0314b8c702585d4a39d37b3ce7f908bf",
+            "key": "1e4647e2e149b890ce927115d2251c2f0314b8c702585d4a39d37b3ce7f908bf",
+            "label": "[java-planner 3/4] COPY java /risingwave/java/",
+            "started_at_ms": 1796621238342,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621259183,
+            "duration_ms": 931,
+            "id": "sha256:27375cb7103f47acc72463b283af05defb9d1770544b68fac030af6b9e5ca1b9",
+            "key": "27375cb7103f47acc72463b283af05defb9d1770544b68fac030af6b9e5ca1b9",
+            "label": "[java-builder 6/8] COPY java /risingwave/java/",
+            "started_at_ms": 1796621258251,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621250540,
+            "duration_ms": 591,
+            "id": "sha256:70329bb777fe1eaec12d06763a1221e17bb9293ab1918d0e240e30b3b6bc102b",
+            "key": "70329bb777fe1eaec12d06763a1221e17bb9293ab1918d0e240e30b3b6bc102b",
+            "label": "[rust-base 3/5] RUN set -eu;     case \"amd64\" in       amd64) target=x86_64-unknown-linux-musl; checksum=67c4a96dd237c1f",
+            "started_at_ms": 1796621249948,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621249946,
+            "duration_ms": 549,
+            "id": "sha256:cddf374392ff0012a57b38c52ddca18637630a3e7a94160705cb0e43d25c949f",
+            "key": "cddf374392ff0012a57b38c52ddca18637630a3e7a94160705cb0e43d25c949f",
+            "label": "[rust-base 2/5] RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- --no-modify-path --default-tool",
+            "started_at_ms": 1796621249397,
+            "state": "executed"
+          },
+          {
+            "completed_at_ms": 1796621238312,
+            "duration_ms": 308,
+            "id": "sha256:c1b588907e65cc94615d011819de3d504f2ecc9274692759b83eaac1fa66bc40",
+            "key": "c1b588907e65cc94615d011819de3d504f2ecc9274692759b83eaac1fa66bc40",
+            "label": "[java-planner 1/4] RUN mkdir -p /risingwave",
+            "started_at_ms": 1796621238003,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "oci",
+          "candidates": [
+            {
+              "confidence": "high",
+              "evidence": {
+                "bytes_read": 29793821,
+                "hit_rate": 33.3,
+                "hits": 1,
+                "misses": 2
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 180612,
+            "errors": 0,
+            "hit_rate": 33.3,
+            "hits": 1,
+            "misses": 2,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 29
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 33.3,
+          "hits": 1,
+          "likely_reason": "stored_entry_or_blob_missing",
+          "misses": 2,
+          "state": "warm_mixed",
+          "writes": 29
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 70
+    }
+  },
+  "evidence": [
+    "boringcache-docker-plus-github-rolling-40-47756074321.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.50.2"
+  },
+  "harness": {
+    "commit": "e34ac1cdccff08a585cf8182c0a88edef64038a7",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-07T05:26:06Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47756074321/job/146420014069",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-07T05:25:42Z",
+  "job_completed_at": "2026-12-07T05:29:17Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 215.0
+}
