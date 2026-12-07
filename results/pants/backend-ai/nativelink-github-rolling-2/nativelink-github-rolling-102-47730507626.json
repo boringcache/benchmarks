@@ -1,0 +1,51 @@
+{
+  "adapter_command": "pants",
+  "case": "backend-ai",
+  "lane": "nativelink",
+  "provider": "nativelink",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 102,
+  "scope": "nativelink-github-rolling-2",
+  "cache_scope": "nativelink-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lablup/backend.ai",
+  "sha": "c1eeb091bbe2965bc5f424a0c842c5c0e176c513",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/47730507626",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 106.554,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "cc50211b2ca8f824fd369f32107120627e3bfbdd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-07T01:42:03Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/47730507626/job/146338931054",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-07T01:41:18Z",
+  "job_completed_at": "2026-12-07T01:43:53Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 155.0
+}
