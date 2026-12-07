@@ -5,9 +5,7 @@ on:
     branches:
       - dutchman-linux-pilot
     paths:
-      - .github/workflows/dutchman-pilot.yml
-      - .github/workflows/dutchman-pilot-job.yml
-      - evaluations/dutchman/**
+      - evaluations/dutchman/run-primary-pilot
 
 permissions:
   contents: read
