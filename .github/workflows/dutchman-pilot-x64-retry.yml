@@ -1,0 +1,22 @@
+name: Dutchman x64 rolling retry
+
+on:
+  push:
+    branches:
+      - dutchman-linux-pilot
+    paths:
+      - .github/workflows/dutchman-pilot-x64-retry.yml
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  rolling:
+    uses: ./.github/workflows/dutchman-pilot-job.yml
+    with:
+      workload: test-x64
+      source: ef441f10e18352df2af5941048d0769366db749c
+      phase: rolling-x64-retry
+      trust: publish
+      clear-runner-tools: true
