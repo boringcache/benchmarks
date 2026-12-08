@@ -1,0 +1,667 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "boringcache-cargo-plus",
+  "provider": "boringcache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 371,
+  "scope": "boringcache-cargo-plus-github-rolling",
+  "cache_scope": "boringcache-cargo-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "278361180c07efbbe137a99321888c3c5a014aa4",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48005953919",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 1060.765,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796714141406,
+      "run_id": "48005953919",
+      "session_id": "proxy-summary-3206940e-e34d-4777-9fe2-efae7f67f12c",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 889896,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "sccache",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 77.1,
+          "cpu_iowait_percent": 8.9,
+          "cpu_pressure_percent": 24.2,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 24.4,
+          "disk_read_mb": 9279.4,
+          "disk_written_mb": 35269.8,
+          "interval_ms": 1058436,
+          "io_pressure_percent": 14.3,
+          "memory_pressure_percent": 0.9,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "disk_available_gb": 101,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "sccache",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 889896,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 3,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 2,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 2,
+        "kv_demand_url_blobs": 3,
+        "kv_demand_url_max_batch_size": 2,
+        "kv_demand_url_max_in_flight": 1,
+        "kv_demand_url_requests": 3,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 3,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 2,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 104,
+          "cache_blobs_download_urls": 262,
+          "cache_blobs_upload_urls": 132,
+          "cache_finalize_publish": 792,
+          "cache_flush_upload": 145,
+          "cache_kv_entries_current_version": 119,
+          "cache_kv_entries_download_urls": 123,
+          "cache_kv_entry_reads": 106,
+          "cache_rollups_ingest": 138,
+          "cache_session_evidence_confirm": 157,
+          "cache_session_evidence_prepare": 119
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 113,
+          "cache_blobs_download_urls": 1100,
+          "cache_blobs_upload_urls": 1014,
+          "cache_finalize_publish": 792,
+          "cache_flush_upload": 145,
+          "cache_kv_entries_current_version": 119,
+          "cache_kv_entries_download_urls": 128,
+          "cache_kv_entry_reads": 106,
+          "cache_rollups_ingest": 289,
+          "cache_session_evidence_confirm": 164,
+          "cache_session_evidence_prepare": 123
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 10,
+          "cache_blobs_download_urls": 5,
+          "cache_blobs_upload_urls": 18,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 2,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 12,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 55,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 104,
+          "cache_blobs_download_urls": 262,
+          "cache_blobs_upload_urls": 132,
+          "cache_finalize_publish": 792,
+          "cache_flush_upload": 145,
+          "cache_kv_entries_current_version": 119,
+          "cache_kv_entries_download_urls": 123,
+          "cache_kv_entry_reads": 106,
+          "cache_rollups_ingest": 138,
+          "cache_session_evidence_confirm": 157,
+          "cache_session_evidence_prepare": 119
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 113,
+          "cache_blobs_download_urls": 1100,
+          "cache_blobs_upload_urls": 1014,
+          "cache_finalize_publish": 792,
+          "cache_flush_upload": 145,
+          "cache_kv_entries_current_version": 119,
+          "cache_kv_entries_download_urls": 128,
+          "cache_kv_entry_reads": 106,
+          "cache_rollups_ingest": 289,
+          "cache_session_evidence_confirm": 164,
+          "cache_session_evidence_prepare": 123
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 10,
+          "cache_blobs_download_urls": 5,
+          "cache_blobs_upload_urls": 18,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 2,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 12,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 55,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 226
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_demand_max_wait_ms": 894,
+        "startup_prefetch_demand_wait_ms": 2309,
+        "startup_prefetch_demand_waits": 3,
+        "startup_prefetch_unplanned_blobs": 3,
+        "startup_prefetch_unplanned_bytes": 11617495,
+        "startup_prefetch_unused_blobs": 0,
+        "startup_prefetch_unused_bytes": 0,
+        "startup_prefetch_used_blobs": 0,
+        "startup_prefetch_used_bytes": 0
+      },
+      "kv_upload": {},
+      "singleflight": {
+        "singleflight_kv_download_leaders": 3,
+        "singleflight_kv_lookup_follower_wait_p50_ms": 535,
+        "singleflight_kv_lookup_follower_wait_p95_ms": 535,
+        "singleflight_kv_lookup_followers": 1,
+        "singleflight_kv_lookup_leaders": 3,
+        "singleflight_kv_url_leaders": 3
+      },
+      "kv_lookup": {
+        "kv_lookup_sccache_after_refresh_hit": 2,
+        "kv_lookup_sccache_published_fast_hit": 1,
+        "kv_lookup_sccache_published_fast_miss": 2
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 0,
+          "blob_read_local_count": 0,
+          "blob_read_local_hit_rate_pct": 0,
+          "blob_read_remote_avg_ms": 769,
+          "blob_read_remote_bytes": 11617495,
+          "blob_read_remote_count": 3
+        },
+        "blob_read_cache_bytes": 11617495,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "average_cache_read_hit_seconds": 1.255,
+        "average_cache_write_seconds": 0.0,
+        "average_compiler_seconds": 0.0,
+        "cache_errors": 0,
+        "cache_hits": 3,
+        "cache_misses": 0,
+        "cache_read_errors": 0,
+        "cache_timeouts": 0,
+        "cache_write_errors": 0,
+        "compile_requests": 9,
+        "compile_requests_executed": 3,
+        "hit_counts": {
+          "rust": 3
+        },
+        "hit_rate": 100.0,
+        "non_cacheable_calls": 6,
+        "non_cacheable_reasons": {
+          "-": 2,
+          "crate-type": 3,
+          "missing input": 1
+        },
+        "proxy_cache_read_errors": 0,
+        "proxy_cache_write_errors": 0,
+        "schema_version": "native_tool_evidence.v1",
+        "stats_source": "sccache --show-stats",
+        "tool": "sccache"
+      },
+      "unit_evidence": {
+        "build_succeeded": true,
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": true,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": true,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "executed": 9,
+          "observed": 9,
+          "scope": "cargo_units",
+          "up_to_date": 1766
+        },
+        "critical_path": {
+          "end_offset_ms": 834090,
+          "metadata_edges": 1,
+          "ready_gap_ms": 0,
+          "source": "cargo_unblocked_units",
+          "start_offset_ms": 12040,
+          "truncated": false,
+          "unit_count": 3,
+          "unit_duration_ms": 822060,
+          "units": [
+            {
+              "duration_ms": 2120,
+              "id": "cargo-unit:953",
+              "label": "pet v0.1.0"
+            },
+            {
+              "duration_ms": 1710,
+              "id": "cargo-unit:702",
+              "label": "languages v0.1.0"
+            },
+            {
+              "duration_ms": 818230,
+              "id": "cargo-unit:1704",
+              "label": "zed v1.33.0 zed \"bin\""
+            }
+          ]
+        },
+        "invocation": {
+          "host": "x86_64-unknown-linux-gnu",
+          "profile": "release",
+          "report_owner": "boringcache",
+          "target": "x86_64-unknown-linux-gnu",
+          "time_precision_ms": 10,
+          "total_time_ms": 834100,
+          "units_total": 1775
+        },
+        "ranking_scope": "all_observed_units",
+        "scheduling": {
+          "average_active": 1.0,
+          "jobs": 4,
+          "max_concurrency": 4,
+          "ncpu": 4,
+          "waiting_ms": 0,
+          "waiting_unit_ms": 0
+        },
+        "schema_version": "unit_evidence.v1",
+        "source": "cargo_timings_report",
+        "tool": "cargo",
+        "tool_version": "1.100.0",
+        "truncated": false,
+        "unit_kind": "crate_unit",
+        "units": [
+          {
+            "attributes": {
+              "crate_name": "zed",
+              "crate_version": "1.33.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 15860,
+              "target_kind": "zed \"bin\""
+            },
+            "completed_at_ms": 1796714085813,
+            "critical_path": true,
+            "duration_ms": 818230,
+            "id": "cargo-unit:1704",
+            "key": "81c44e97d9e5c502e5a82831f6965b767ab9435d884aaa7bbcf7f4126942ab22",
+            "label": "zed v1.33.0 zed \"bin\"",
+            "started_at_ms": 1796713267583,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 10,
+              "crate_name": "pet",
+              "crate_version": "0.1.0",
+              "features": [],
+              "frontend_ms": 2110,
+              "mode": "todo",
+              "start_offset_ms": 12040,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796713265883,
+            "critical_path": true,
+            "duration_ms": 2120,
+            "id": "cargo-unit:953",
+            "key": "6965761dfce8e46976a30967bd68ea8f32d8e79e5aaa0c8e9c8c16d0cfda70a4",
+            "label": "pet v0.1.0",
+            "started_at_ms": 1796713263763,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "languages",
+              "crate_version": "0.1.0",
+              "features": [
+                "load-grammars",
+                "tree-sitter"
+              ],
+              "frontend_ms": 1710,
+              "mode": "todo",
+              "start_offset_ms": 14150,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796713267583,
+            "critical_path": true,
+            "duration_ms": 1710,
+            "id": "cargo-unit:702",
+            "key": "9c58c2bbefa14f10bbb0fa0ab06df5ef30f190fcc9ff8197fcc5ee35d20bab71",
+            "label": "languages v0.1.0",
+            "started_at_ms": 1796713265873,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "zed",
+              "crate_version": "1.33.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 12050,
+              "target_kind": "build-script"
+            },
+            "completed_at_ms": 1796713265173,
+            "duration_ms": 1400,
+            "id": "cargo-unit:1705",
+            "key": "45eda5adacd94da72845e8b7f87931255329408ec740887be31f56a50c997198",
+            "label": "zed v1.33.0 build-script",
+            "started_at_ms": 1796713263773,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "codegen_ms": 0,
+              "crate_name": "cli",
+              "crate_version": "0.1.0",
+              "features": [],
+              "frontend_ms": 1350,
+              "mode": "todo",
+              "start_offset_ms": 12640,
+              "target_kind": "lib"
+            },
+            "completed_at_ms": 1796713265713,
+            "duration_ms": 1350,
+            "id": "cargo-unit:201",
+            "key": "335907b6dfb230e80b035f1731b3d438ecd40a8c50d55169bc1af7667f077a14",
+            "label": "cli v0.1.0",
+            "started_at_ms": 1796713264363,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "cli",
+              "crate_version": "0.1.0",
+              "features": [],
+              "mode": "todo",
+              "start_offset_ms": 12030,
+              "target_kind": "build-script"
+            },
+            "completed_at_ms": 1796713264343,
+            "duration_ms": 590,
+            "id": "cargo-unit:202",
+            "key": "65c5b1176ec8df2c0b34901588f3494f7f2e535c803f9bb0cf7644b66c03b513",
+            "label": "cli v0.1.0 build-script",
+            "started_at_ms": 1796713263753,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "zed",
+              "crate_version": "1.33.0",
+              "features": [],
+              "mode": "run-custom-build",
+              "start_offset_ms": 13440,
+              "target_kind": "build-script (run)"
+            },
+            "completed_at_ms": 1796713265363,
+            "duration_ms": 200,
+            "id": "cargo-unit:1706",
+            "key": "aa683edcb183204dd386eabae7a656cb8dcd53cafd46d1eed312048da5704a9a",
+            "label": "zed v1.33.0 build-script (run)",
+            "started_at_ms": 1796713265163,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "pet",
+              "crate_version": "0.1.0",
+              "features": [],
+              "mode": "run-custom-build",
+              "start_offset_ms": 11970,
+              "target_kind": "build-script (run)"
+            },
+            "completed_at_ms": 1796713263733,
+            "duration_ms": 40,
+            "id": "cargo-unit:955",
+            "key": "6ae41a6773eb70fb3fe15d75287e31c8d6d9b851c3158773fde52d2eb70f3ce0",
+            "label": "pet v0.1.0 build-script (run)",
+            "started_at_ms": 1796713263693,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "crate_name": "cli",
+              "crate_version": "0.1.0",
+              "features": [],
+              "mode": "run-custom-build",
+              "start_offset_ms": 12620,
+              "target_kind": "build-script (run)"
+            },
+            "completed_at_ms": 1796713264363,
+            "duration_ms": 20,
+            "id": "cargo-unit:203",
+            "key": "ebeb9f87d13f9c9f2a40619e5510a71a8d4714eb23634876b5b427b93abbcbbd",
+            "label": "cli v0.1.0 build-script (run)",
+            "started_at_ms": 1796713264343,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "sccache",
+          "candidates": [
+            {
+              "confidence": "low",
+              "evidence": {
+                "duration_ms": 889896,
+                "hit_rate": 100.0,
+                "hits": 3,
+                "misses": 0
+              },
+              "kind": "needs_native_diagnostics",
+              "summary": "Cache-side reads were hot; remaining time likely sits in the native tool or runner."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 889896,
+            "errors": 0,
+            "hit_rate": 100.0,
+            "hits": 3,
+            "misses": 0,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 0
+          },
+          "primary_bottleneck": "needs_native_diagnostics",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 100.0,
+          "hits": 3,
+          "likely_reason": "all_reads_hit",
+          "misses": 0,
+          "state": "hot",
+          "writes": 0
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "needs_native_diagnostics"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [
+    "boringcache-cargo-plus-github-rolling-371-48005953919.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.52.1"
+  },
+  "product_env": {
+    "BORINGCACHE_ARCHIVE_SELECTIVE_READS": "1"
+  },
+  "plan_settings": {
+    "target-budget": "25GiB"
+  },
+  "harness": {
+    "commit": "2e0a8fb6a376d81d42955840b3feb2428e834936",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-08T06:58:02Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48005953919/job/147272624083",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-08T06:54:33Z",
+  "job_completed_at": "2026-12-08T07:15:48Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1275.0
+}
