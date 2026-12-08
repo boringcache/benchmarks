@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 937,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "e08b4b5677da7c91f62d0ff0dcf1f66f04dcb5ec",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48014281303",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-posthog-gha-plus-github-rolling-936",
+  "cache_restore_tracked": true,
+  "seconds": 1401.582,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 40
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-9a271125-20df-4357-9190-f9edb5b2a1da",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-9a271125-20df-4357-9190-f9edb5b2a1da0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "242671b5ffd515431ed6e5b30a44c418c1c7ea47",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-08T07:55:18Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48014281303/job/147300102414",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-08T07:53:07Z",
+  "job_completed_at": "2026-12-08T08:32:01Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 2334.0,
+  "post_job_save_seconds": 610.264
+}
