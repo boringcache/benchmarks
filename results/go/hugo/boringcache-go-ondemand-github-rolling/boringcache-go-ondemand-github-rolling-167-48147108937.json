@@ -1,0 +1,454 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "boringcache-go-ondemand",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 167,
+  "scope": "boringcache-go-ondemand-github-rolling",
+  "cache_scope": "boringcache-go-ondemand-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "86b371b00c938f08539384d15142eac4078b58c5",
+  "cache_save_timing": "in-phase",
+  "experimental": true,
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48147108937",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 157.171,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796759787233,
+      "run_id": "48147108937",
+      "session_id": "proxy-summary-03c22488-95ab-4f8b-b429-bc13a77f3363",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 146975,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "gocache",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 8.6,
+          "cpu_iowait_percent": 0.6,
+          "cpu_pressure_percent": 5.3,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 2.5,
+          "disk_read_mb": 2.1,
+          "disk_written_mb": 2929.5,
+          "interval_ms": 155571,
+          "io_pressure_percent": 1.0,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "gocache",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 146975,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 1,
+        "kv_demand_download_completed": 1120,
+        "kv_demand_download_current_concurrency": 9,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "workload",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 4,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 1071,
+        "kv_demand_url_blobs": 1120,
+        "kv_demand_url_max_batch_size": 4,
+        "kv_demand_url_max_in_flight": 4,
+        "kv_demand_url_requests": 1120,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 1120,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 4,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 153,
+          "cache_blobs_upload_urls": 95,
+          "cache_finalize_publish": 525,
+          "cache_flush_upload": 171,
+          "cache_kv_entries_current_version": 455,
+          "cache_kv_entries_download_urls": 99,
+          "cache_kv_entries_upsert": 108,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 125,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 104
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 153,
+          "cache_blobs_upload_urls": 178,
+          "cache_finalize_publish": 525,
+          "cache_flush_upload": 171,
+          "cache_kv_entries_current_version": 455,
+          "cache_kv_entries_download_urls": 119,
+          "cache_kv_entries_upsert": 178,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 628,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 104
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 1,
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 83,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1071,
+          "cache_kv_entries_upsert": 13,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 7,
+          "cache_session_evidence_confirm": 1,
+          "cache_session_evidence_prepare": 1
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 1182,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 153,
+          "cache_blobs_upload_urls": 95,
+          "cache_finalize_publish": 525,
+          "cache_flush_upload": 171,
+          "cache_kv_entries_current_version": 455,
+          "cache_kv_entries_download_urls": 99,
+          "cache_kv_entries_upsert": 108,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 125,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 104
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 105,
+          "cache_blobs_download_urls": 153,
+          "cache_blobs_upload_urls": 178,
+          "cache_finalize_publish": 525,
+          "cache_flush_upload": 171,
+          "cache_kv_entries_current_version": 455,
+          "cache_kv_entries_download_urls": 119,
+          "cache_kv_entries_upsert": 178,
+          "cache_kv_entry_reads": 409,
+          "cache_rollups_ingest": 628,
+          "cache_session_evidence_confirm": 185,
+          "cache_session_evidence_prepare": 104
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 1,
+          "cache_blobs_download_urls": 1,
+          "cache_blobs_upload_urls": 83,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1071,
+          "cache_kv_entries_upsert": 13,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 7,
+          "cache_session_evidence_confirm": 1,
+          "cache_session_evidence_prepare": 1
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 1182,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 867
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_demand_max_wait_ms": 1827,
+        "startup_prefetch_demand_wait_ms": 510422,
+        "startup_prefetch_demand_waits": 1123,
+        "startup_prefetch_unplanned_blobs": 1120,
+        "startup_prefetch_unplanned_bytes": 743251957,
+        "startup_prefetch_unused_blobs": 0,
+        "startup_prefetch_unused_bytes": 0,
+        "startup_prefetch_used_blobs": 0,
+        "startup_prefetch_used_bytes": 0
+      },
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 260,
+        "kv_upload_batches": 13,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 1214,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 0,
+        "kv_upload_writethrough_uploaded_bytes": 0
+      },
+      "singleflight": {
+        "singleflight_kv_download_follower_wait_p50_ms": 188,
+        "singleflight_kv_download_follower_wait_p95_ms": 197,
+        "singleflight_kv_download_followers": 3,
+        "singleflight_kv_download_leaders": 1120,
+        "singleflight_kv_download_post_flight_local_hits": 3,
+        "singleflight_kv_index_refresh_leaders": 1,
+        "singleflight_kv_lookup_leaders": 235,
+        "singleflight_kv_url_leaders": 1120
+      },
+      "kv_lookup": {
+        "kv_lookup_go_cache_after_refresh_miss": 234,
+        "kv_lookup_go_cache_published_fast_hit": 1885,
+        "kv_lookup_go_cache_published_fast_miss": 234
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 0,
+          "blob_read_local_count": 765,
+          "blob_read_local_hit_rate_pct": 41,
+          "blob_read_remote_avg_ms": 455,
+          "blob_read_remote_bytes": 743251957,
+          "blob_read_remote_count": 1120
+        },
+        "blob_read_cache_bytes": 840218269,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "unit_evidence": {
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": false,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": false,
+          "unit_identity": false,
+          "unit_outcome": false,
+          "unit_timing": false
+        },
+        "collection_state": "not_reported",
+        "counts": {
+          "observed": 0
+        },
+        "ranking_scope": "all_observed_units",
+        "reason": "native_unit_source_not_collected",
+        "schema_version": "unit_evidence.v1",
+        "source": "none",
+        "tool": "gocache",
+        "truncated": false,
+        "unit_kind": "build_action",
+        "units": []
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "gocache",
+          "candidates": [
+            {
+              "confidence": "medium",
+              "evidence": {
+                "bytes_read": 743251957,
+                "hit_rate": 89.0,
+                "hits": 1885,
+                "misses": 234
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 146975,
+            "errors": 0,
+            "hit_rate": 89.0,
+            "hits": 1885,
+            "misses": 234,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 272
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 89.0,
+          "hits": 1885,
+          "likely_reason": "mixed_existing_and_new_work",
+          "misses": 234,
+          "state": "warm_mixed",
+          "writes": 272
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-go-ondemand-github-rolling-167-48147108937.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.52.1"
+  },
+  "product_args": [
+    "--on-demand"
+  ],
+  "harness": {
+    "commit": "475331ca997451b9a6299f48a9c980af17195b9f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-08T19:53:50Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48147108937/job/147764745240",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-08T19:53:20Z",
+  "job_completed_at": "2026-12-08T19:56:32Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 192.0
+}
