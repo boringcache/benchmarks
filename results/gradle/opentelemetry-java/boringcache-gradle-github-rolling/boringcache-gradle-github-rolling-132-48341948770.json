@@ -1,0 +1,815 @@
+{
+  "adapter_command": "gradle",
+  "case": "opentelemetry-java",
+  "lane": "boringcache-gradle",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 132,
+  "scope": "boringcache-gradle-github-rolling",
+  "cache_scope": "boringcache-gradle-github-rolling",
+  "cache_seeded": false,
+  "repo": "open-telemetry/opentelemetry-java",
+  "sha": "01742a85ecf927da27531ee9a085660cd04ddf90",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48341948770",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 369.91,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796832045621,
+      "run_id": "48341948770",
+      "session_id": "proxy-summary-6d1887c7-0f75-426d-877c-8494d7e7693d",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 353964,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "gradle",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 85.8,
+          "cpu_iowait_percent": 0.9,
+          "cpu_pressure_percent": 59.4,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 5.6,
+          "disk_read_mb": 182.2,
+          "disk_written_mb": 6246.0,
+          "interval_ms": 368248,
+          "io_pressure_percent": 2.1,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "gradle",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 353964,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 835,
+        "storage_download_failed_attempts": 2,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 200,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 118,
+          "cache_blobs_download_urls": 164,
+          "cache_blobs_upload_urls": 129,
+          "cache_finalize_publish": 292,
+          "cache_flush_upload": 148,
+          "cache_kv_entries_current_version": 215,
+          "cache_kv_entries_download_urls": 594,
+          "cache_kv_entries_upsert": 127,
+          "cache_kv_entry_reads": 266,
+          "cache_rollups_ingest": 143,
+          "cache_session_evidence_confirm": 234,
+          "cache_session_evidence_prepare": 129
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 134,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 144,
+          "cache_finalize_publish": 292,
+          "cache_flush_upload": 148,
+          "cache_kv_entries_current_version": 215,
+          "cache_kv_entries_download_urls": 594,
+          "cache_kv_entries_upsert": 141,
+          "cache_kv_entry_reads": 266,
+          "cache_rollups_ingest": 191,
+          "cache_session_evidence_confirm": 234,
+          "cache_session_evidence_prepare": 136
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 109,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 151,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 41,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 16,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 328,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 118,
+          "cache_blobs_download_urls": 164,
+          "cache_blobs_upload_urls": 129,
+          "cache_finalize_publish": 292,
+          "cache_flush_upload": 148,
+          "cache_kv_entries_current_version": 215,
+          "cache_kv_entries_download_urls": 594,
+          "cache_kv_entries_upsert": 127,
+          "cache_kv_entry_reads": 266,
+          "cache_rollups_ingest": 143,
+          "cache_session_evidence_confirm": 234,
+          "cache_session_evidence_prepare": 129
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 134,
+          "cache_blobs_download_urls": 178,
+          "cache_blobs_upload_urls": 144,
+          "cache_finalize_publish": 292,
+          "cache_flush_upload": 148,
+          "cache_kv_entries_current_version": 215,
+          "cache_kv_entries_download_urls": 594,
+          "cache_kv_entries_upsert": 141,
+          "cache_kv_entry_reads": 266,
+          "cache_rollups_ingest": 191,
+          "cache_session_evidence_confirm": 234,
+          "cache_session_evidence_prepare": 136
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 109,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 151,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 41,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 16,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 328,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 483
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 202898,
+        "startup_prefetch_blobs_per_sec": 315,
+        "startup_prefetch_bytes_per_sec": 64069028,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 330,
+        "startup_prefetch_concurrency_adjustment_count": 3,
+        "startup_prefetch_concurrency_adjustments": "shared_download_policy:64->80,shared_download_policy:80->160,shared_download_policy:160->200",
+        "startup_prefetch_concurrency_reason": "machine_governor",
+        "startup_prefetch_concurrency_source": "auto",
+        "startup_prefetch_deferred_trial_blobs": 0,
+        "startup_prefetch_deferred_trial_bytes": 0,
+        "startup_prefetch_demand_max_wait_ms": 0,
+        "startup_prefetch_demand_wait_ms": 0,
+        "startup_prefetch_demand_waits": 0,
+        "startup_prefetch_duration_ms": 2638,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 200,
+        "startup_prefetch_generation": 94,
+        "startup_prefetch_hedge_wins": 1,
+        "startup_prefetch_hedges": 2,
+        "startup_prefetch_initial_concurrency": 64,
+        "startup_prefetch_inserted": 833,
+        "startup_prefetch_max_concurrency": 1000,
+        "startup_prefetch_max_observed_concurrency": 200,
+        "startup_prefetch_mode": "recent-reads",
+        "startup_prefetch_observation_count": 2,
+        "startup_prefetch_recent_read_blobs": 832,
+        "startup_prefetch_recent_read_bytes": 169013603,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 833,
+        "startup_prefetch_target_bytes": 169014097,
+        "startup_prefetch_total_unique_blobs": 2724,
+        "startup_prefetch_trial_budget_bytes": 134217728,
+        "startup_prefetch_trial_expected_read_bytes": 494,
+        "startup_prefetch_unplanned_blobs": 0,
+        "startup_prefetch_unplanned_bytes": 0,
+        "startup_prefetch_unused_blobs": 112,
+        "startup_prefetch_unused_bytes": 49444491,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 833,
+        "startup_prefetch_used_blobs": 721,
+        "startup_prefetch_used_bytes": 119569606,
+        "startup_prefetch_write_trial_blobs": 1,
+        "startup_prefetch_write_trial_bytes": 494
+      },
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 112,
+        "kv_upload_batches": 41,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 4754,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 112,
+        "kv_upload_writethrough_uploaded_bytes": 49463517
+      },
+      "singleflight": {
+        "singleflight_kv_download_leaders": 833,
+        "singleflight_kv_index_refresh_leaders": 1,
+        "singleflight_kv_lookup_leaders": 112
+      },
+      "kv_lookup": {
+        "kv_lookup_gradle_after_refresh_miss": 112,
+        "kv_lookup_gradle_published_fast_hit": 721,
+        "kv_lookup_gradle_published_fast_miss": 112
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 119569606,
+          "blob_read_local_count": 721,
+          "blob_read_local_hit_rate_pct": 46,
+          "blob_read_remote_avg_ms": 271,
+          "blob_read_remote_bytes": 169014097,
+          "blob_read_remote_count": 833
+        },
+        "blob_read_cache_bytes": 218477614,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "count_scope": "completed_task_events",
+        "invocation_id": "1cf1c756-c1ae-47ef-bcea-0b0a0b086ab1",
+        "schema_version": "native_tool_evidence.v1",
+        "source": "gradle_task_events",
+        "task_spans": {
+          "byte_cap": 32768,
+          "cap": 128,
+          "coverage": "completed_task_events",
+          "emitted_spans": 84,
+          "schema_version": "gradle_task_spans.v1",
+          "source": "gradle_task_events",
+          "sum_duration_ms": 1038096,
+          "top_scope": "all_observed_spans",
+          "total_spans": 1599,
+          "truncated": true,
+          "units_in": "unit_evidence"
+        },
+        "tasks_executed": 609,
+        "tasks_failed": 0,
+        "tasks_from_cache": 484,
+        "tasks_skipped": 192,
+        "tasks_total": 1599,
+        "tasks_up_to_date": 314,
+        "tool": "gradle",
+        "tool_version": "9.9.3"
+      },
+      "unit_evidence": {
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": false,
+          "dependencies": false,
+          "execution_reasons": true,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 484,
+          "executed": 609,
+          "failed": 0,
+          "observed": 1599,
+          "scope": "completed_task_events",
+          "skipped": 192,
+          "up_to_date": 314
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "gradle_task_events",
+        "tool": "gradle",
+        "tool_version": "9.9.3",
+        "truncated": true,
+        "unit_kind": "task",
+        "units": [
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796832009742,
+            "duration_ms": 79286,
+            "id": "sha256:7c03b987c48e78ec7bb8f40212e0a8aa011d6003a664cdd067f3dd9c04a8c207",
+            "key": "7c03b987c48e78ec7bb8f40212e0a8aa011d6003a664cdd067f3dd9c04a8c207",
+            "label": ":sdk-extensions:autoconfigure:testFullConfig",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831930456,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831908452,
+            "duration_ms": 75838,
+            "id": "sha256:2c9a71fa566c00f1c347fb36efb858f21ae4d04dfea4b36d3e3ebe780d9a61e8",
+            "key": "2c9a71fa566c00f1c347fb36efb858f21ae4d04dfea4b36d3e3ebe780d9a61e8",
+            "label": ":exporters:prometheus:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831832614,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796832034909,
+            "duration_ms": 55300,
+            "id": "sha256:7a733dd69e710cd0706ce093c3dbcb0bc514b0e8387e6379f8b601856268fbb0",
+            "key": "7a733dd69e710cd0706ce093c3dbcb0bc514b0e8387e6379f8b601856268fbb0",
+            "label": ":sdk-extensions:declarative-config:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831979609,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796832037479,
+            "duration_ms": 31811,
+            "id": "sha256:fd42c871869d067fdc0392a8bda77cf8914a5cac4379a0871dcc717acc4e0da5",
+            "key": "fd42c871869d067fdc0392a8bda77cf8914a5cac4379a0871dcc717acc4e0da5",
+            "label": ":sdk-extensions:jaeger-remote-sampler:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796832005668,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831851823,
+            "duration_ms": 29066,
+            "id": "sha256:1db552c5c9a8f0378bcc34d9dc704a57b78e3fb300ab591d81e525517b651fc1",
+            "key": "1db552c5c9a8f0378bcc34d9dc704a57b78e3fb300ab591d81e525517b651fc1",
+            "label": ":api:incubator:compileTestJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831822757,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831952367,
+            "duration_ms": 28216,
+            "id": "sha256:c610eede96cd1f72d9ce6bee99f3d8ed5d9ec39c4f7b2c72574c170ca27b6996",
+            "key": "c610eede96cd1f72d9ce6bee99f3d8ed5d9ec39c4f7b2c72574c170ca27b6996",
+            "label": ":sdk-extensions:autoconfigure:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831924151,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831958385,
+            "duration_ms": 26998,
+            "id": "sha256:552b7f35e3e534fd90273d2a27007cd480a60d566c9f91f22996d517c05d50f5",
+            "key": "552b7f35e3e534fd90273d2a27007cd480a60d566c9f91f22996d517c05d50f5",
+            "label": ":sdk-extensions:autoconfigure:testIncubating",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831931387,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796832038470,
+            "duration_ms": 23645,
+            "id": "sha256:6513798eab277bd7034fee1068585def8eee2c1597b5f9b7b354606841b46526",
+            "key": "6513798eab277bd7034fee1068585def8eee2c1597b5f9b7b354606841b46526",
+            "label": ":exporters:otlp:all:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796832014825,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831820173,
+            "duration_ms": 22980,
+            "id": "sha256:2700c6662ad7bd29ad4e32d21b1bd508a76981b73a5ed5603fa256cad90b3bac",
+            "key": "2700c6662ad7bd29ad4e32d21b1bd508a76981b73a5ed5603fa256cad90b3bac",
+            "label": ":sdk-extensions:declarative-config:compileJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831797193,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831842643,
+            "duration_ms": 21250,
+            "id": "sha256:36639aeecb657b9d182f657acc2f2629529473156683e8b8958cda169f48651d",
+            "key": "36639aeecb657b9d182f657acc2f2629529473156683e8b8958cda169f48651d",
+            "label": ":sdk-extensions:autoconfigure:compileJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831821393,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831978020,
+            "duration_ms": 19635,
+            "id": "sha256:5d7831718642066d050bc151a18d338fcfd081c4b7892be122a4986bf3c310ba",
+            "key": "5d7831718642066d050bc151a18d338fcfd081c4b7892be122a4986bf3c310ba",
+            "label": ":sdk-extensions:declarative-config:compileTestJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831958385,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831832569,
+            "duration_ms": 17560,
+            "id": "sha256:19a8ee604c3e1b1929a3a1d552d98f1f1fd36d1b84d2a5b665dabd1cb362c3c5",
+            "key": "19a8ee604c3e1b1929a3a1d552d98f1f1fd36d1b84d2a5b665dabd1cb362c3c5",
+            "label": ":exporters:logging-otlp:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831815009,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831981516,
+            "duration_ms": 15782,
+            "id": "sha256:531b53a8d11783147ef682ec4793c3467cafdfa4c42232d69d4f2e870d7f4ed5",
+            "key": "531b53a8d11783147ef682ec4793c3467cafdfa4c42232d69d4f2e870d7f4ed5",
+            "label": ":sdk-extensions:declarative-config:testIncubating",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831965734,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831942146,
+            "duration_ms": 15637,
+            "id": "sha256:9d81adfabf3e396cfd927e9c32015857d0b392ac9f91fd8c975f2e5c3c35e05d",
+            "key": "9d81adfabf3e396cfd927e9c32015857d0b392ac9f91fd8c975f2e5c3c35e05d",
+            "label": ":sdk-extensions:autoconfigure:testDeclarativeConfigSpi",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831926509,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831921311,
+            "duration_ms": 15608,
+            "id": "sha256:05c2fe5d03cb2e188eb89439d56079e51db5c312c81a4411e9f6ac0500653a41",
+            "key": "05c2fe5d03cb2e188eb89439d56079e51db5c312c81a4411e9f6ac0500653a41",
+            "label": ":sdk-extensions:autoconfigure:compileTestJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831905703,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796832007501,
+            "duration_ms": 14935,
+            "id": "sha256:db29a0669c2011b24e9d3e1025860881b09c113284d17d83baf187dd70ca9ce2",
+            "key": "db29a0669c2011b24e9d3e1025860881b09c113284d17d83baf187dd70ca9ce2",
+            "label": ":sdk-extensions:incubator:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831992566,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831879910,
+            "duration_ms": 14060,
+            "id": "sha256:f4c8fa2398c8a4893d12ffd13e1a4d341d5579abe24970e1dc3ddb2b68042a44",
+            "key": "f4c8fa2398c8a4893d12ffd13e1a4d341d5579abe24970e1dc3ddb2b68042a44",
+            "label": ":api:incubator:test",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831865850,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831865612,
+            "duration_ms": 13115,
+            "id": "sha256:1a20016f788ba246655e3a2d061dc9e6633a64db16129bb11152e18f3db32da8",
+            "key": "1a20016f788ba246655e3a2d061dc9e6633a64db16129bb11152e18f3db32da8",
+            "label": ":common:jApiCmp",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831852497,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831865850,
+            "duration_ms": 12830,
+            "id": "sha256:9c745458c7abfda2083a8fbee27e61ed240515d8c56e0867fa8d1fae8a4fcc9d",
+            "key": "9c745458c7abfda2083a8fbee27e61ed240515d8c56e0867fa8d1fae8a4fcc9d",
+            "label": ":context:jApiCmp",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831853020,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "incremental": false
+            },
+            "completed_at_ms": 1796831924933,
+            "duration_ms": 12547,
+            "id": "sha256:e290c8467ec0bc3535e3823c3578058a50b17f55b6d0de61b78c3e1a9090b314",
+            "key": "e290c8467ec0bc3535e3823c3578058a50b17f55b6d0de61b78c3e1a9090b314",
+            "label": ":sdk-extensions:autoconfigure:compileTestFullConfigJava",
+            "reasons": [
+              "no_history"
+            ],
+            "started_at_ms": 1796831912386,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "gradle",
+          "candidates": [
+            {
+              "confidence": "medium",
+              "evidence": {
+                "bytes_read": 119569606,
+                "hit_rate": 86.6,
+                "hits": 721,
+                "misses": 112
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 353964,
+            "errors": 0,
+            "hit_rate": 86.6,
+            "hits": 721,
+            "misses": 112,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 112
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 86.6,
+          "hits": 721,
+          "likely_reason": "mixed_existing_and_new_work",
+          "misses": 112,
+          "state": "warm_mixed",
+          "writes": 112
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-gradle-github-rolling-132-48341948770.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.52.1"
+  },
+  "harness": {
+    "commit": "5695f0813d94b45b88341f31b3681403931368ee",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-09T15:54:36Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48341948770/job/148439219318",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-09T15:54:04Z",
+  "job_completed_at": "2026-12-09T16:00:52Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 408.0
+}
