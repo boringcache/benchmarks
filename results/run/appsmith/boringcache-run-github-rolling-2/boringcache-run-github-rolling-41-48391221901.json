@@ -1,0 +1,59 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "boringcache-run",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 41,
+  "scope": "boringcache-run-github-rolling-2",
+  "cache_scope": "boringcache-run-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "0f27aeefa8b85635fcf5fdfb71afd09f26695578",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48391221901",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": null,
+  "seconds": 152.127,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 66
+    }
+  },
+  "evidence": [
+    "boringcache-run-github-rolling-41-48391221901.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.52.1"
+  },
+  "product_args": [
+    "--profile=build",
+    "--no-git",
+    "--fail-on-cache-error"
+  ],
+  "harness": {
+    "commit": "6c68b8636126cba74f1e1aba685d9c8cd23d4e9b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-09T19:57:32Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48391221901/job/148616146641",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-09T19:54:49Z",
+  "job_completed_at": "2026-12-09T20:00:09Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 320.0
+}
