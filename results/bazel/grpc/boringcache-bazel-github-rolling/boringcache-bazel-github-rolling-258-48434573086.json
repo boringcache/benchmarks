@@ -1,0 +1,801 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "boringcache-bazel",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 258,
+  "scope": "boringcache-bazel-github-rolling",
+  "cache_scope": "boringcache-bazel-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "28cc4bbf7a6b5e6fc739595e7eaccb293c2fa09e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48434573086",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 78.508,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1796860526005,
+      "run_id": "48434573086",
+      "session_id": "proxy-summary-282a6c77-b2d8-455c-9a17-bef3ac7a1bf0",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 76804,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "bazel",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 69.7,
+          "cpu_iowait_percent": 3.9,
+          "cpu_pressure_percent": 44.6,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 31.7,
+          "disk_read_mb": 58.0,
+          "disk_written_mb": 4337.0,
+          "interval_ms": 76962,
+          "io_pressure_percent": 10.0,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "bazel",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 76804,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 9,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 1,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 9,
+        "kv_demand_url_blobs": 9,
+        "kv_demand_url_max_batch_size": 1,
+        "kv_demand_url_max_in_flight": 1,
+        "kv_demand_url_requests": 9,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 12109,
+        "storage_download_failed_attempts": 5,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 799,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_kv_entries_current_version": 1350,
+          "cache_kv_entries_download_urls": 131,
+          "cache_kv_entry_reads": 2031,
+          "cache_rollups_ingest": 131,
+          "cache_session_evidence_confirm": 250,
+          "cache_session_evidence_prepare": 181
+        },
+        "p95_ms_by_operation": {
+          "cache_kv_entries_current_version": 1350,
+          "cache_kv_entries_download_urls": 1564,
+          "cache_kv_entry_reads": 2031,
+          "cache_rollups_ingest": 286,
+          "cache_session_evidence_confirm": 263,
+          "cache_session_evidence_prepare": 181
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 16,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 2,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 24,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_kv_entries_current_version": 1350,
+          "cache_kv_entries_download_urls": 131,
+          "cache_kv_entry_reads": 2031,
+          "cache_rollups_ingest": 131,
+          "cache_session_evidence_confirm": 250,
+          "cache_session_evidence_prepare": 181
+        },
+        "p95_ms_by_operation": {
+          "cache_kv_entries_current_version": 1350,
+          "cache_kv_entries_download_urls": 1564,
+          "cache_kv_entry_reads": 2031,
+          "cache_rollups_ingest": 286,
+          "cache_session_evidence_confirm": 263,
+          "cache_session_evidence_prepare": 181
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 16,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 2,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 24,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 3401
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 4477,
+        "startup_prefetch_average_blob_bytes": 24497,
+        "startup_prefetch_blobs_per_sec": 1237,
+        "startup_prefetch_bytes_per_sec": 48134677,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 1000,
+        "startup_prefetch_concurrency_adjustment_count": 4,
+        "startup_prefetch_concurrency_adjustments": "shared_download_policy:256->320,shared_download_policy:256->320,shared_download_policy:320->640,shared_download_policy:640->800",
+        "startup_prefetch_concurrency_reason": "many_small_blobs_rtt_bound",
+        "startup_prefetch_concurrency_source": "auto",
+        "startup_prefetch_deferred_trial_blobs": 61,
+        "startup_prefetch_deferred_trial_bytes": 3560947,
+        "startup_prefetch_demand_max_wait_ms": 434,
+        "startup_prefetch_demand_wait_ms": 3122,
+        "startup_prefetch_demand_waits": 8,
+        "startup_prefetch_duration_ms": 6156,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 800,
+        "startup_prefetch_generation": 31,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 5,
+        "startup_prefetch_initial_concurrency": 256,
+        "startup_prefetch_inserted": 7619,
+        "startup_prefetch_max_concurrency": 1000,
+        "startup_prefetch_max_observed_concurrency": 799,
+        "startup_prefetch_mode": "action-results-recent-reads",
+        "startup_prefetch_observation_count": 2,
+        "startup_prefetch_recent_read_blobs": 7619,
+        "startup_prefetch_recent_read_bytes": 293697850,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 12096,
+        "startup_prefetch_target_bytes": 296317077,
+        "startup_prefetch_total_unique_blobs": 17522,
+        "startup_prefetch_unplanned_blobs": 8,
+        "startup_prefetch_unplanned_bytes": 278707,
+        "startup_prefetch_unused_blobs": 3866,
+        "startup_prefetch_unused_bytes": 169471314,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 7619,
+        "startup_prefetch_used_blobs": 8230,
+        "startup_prefetch_used_bytes": 126845763,
+        "startup_prefetch_write_trial_blobs": 0,
+        "startup_prefetch_write_trial_bytes": 0
+      },
+      "kv_upload": {},
+      "singleflight": {
+        "singleflight_kv_download_follower_wait_p50_ms": 288,
+        "singleflight_kv_download_follower_wait_p95_ms": 288,
+        "singleflight_kv_download_followers": 1,
+        "singleflight_kv_download_leaders": 12104,
+        "singleflight_kv_download_post_flight_local_hits": 1,
+        "singleflight_kv_url_leaders": 9
+      },
+      "kv_lookup": {
+        "kv_lookup_bazel_ac_published_fast_hit": 4271,
+        "kv_lookup_bazel_cas_published_fast_hit": 3975
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 129603123,
+          "blob_read_local_count": 12713,
+          "blob_read_local_hit_rate_pct": 51,
+          "blob_read_remote_avg_ms": 320,
+          "blob_read_remote_bytes": 296595784,
+          "blob_read_remote_count": 12104
+        },
+        "blob_read_cache_bytes": 296595784,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "schema_version": "native_tool_evidence.v1",
+        "source": "bazel_execution_log",
+        "tool": "bazel"
+      },
+      "unit_evidence": {
+        "build_succeeded": true,
+        "capabilities": {
+          "cache_source": true,
+          "critical_path": false,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 4271,
+          "cached_local": 0,
+          "cached_remote": 4271,
+          "executed": 0,
+          "failed": 0,
+          "observed": 4271,
+          "scope": "spawns"
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "bazel_execution_log",
+        "tool": "bazel",
+        "tool_version": "8.7.0",
+        "truncated": true,
+        "unit_kind": "action",
+        "units": [
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/node_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849785752,
+            "duration_ms": 448,
+            "id": "bazel-spawn:1944",
+            "key": "2e7195301b7787ee6ab5fe65295ff68239a2a39c0714176771d3216fbabe459a",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849785304,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/csharp_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849790331,
+            "duration_ms": 441,
+            "id": "bazel-spawn:1849",
+            "key": "caba85fd57de1180168980f48c443a978ea115669a7647a9a5e750ecb1aec628",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849789890,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_cpp_plugin_native/cpp_plugin.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849758330,
+            "duration_ms": 427,
+            "id": "bazel-spawn:1602",
+            "key": "d09c0909bbe3f5dfeb0b24901944f50a93c1875a36b8a01e719e82c7e42217d5",
+            "label": "//src/compiler:grpc_cpp_plugin_native CppCompile",
+            "started_at_ms": 1796849757903,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/python_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849764453,
+            "duration_ms": 402,
+            "id": "bazel-spawn:2242",
+            "key": "8954807b34c2ccda4ad3d3459df305eb33418eae15b0b2682c81bdccfe5f42d5",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849764051,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/ruby_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849759590,
+            "duration_ms": 401,
+            "id": "bazel-spawn:2351",
+            "key": "4c90dbcb5500a4e03e9df1c458f193f8c6cc6cbaf16f84162cb8add7ba5abcbc",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849759189,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/cpp_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849779523,
+            "duration_ms": 393,
+            "id": "bazel-spawn:1752",
+            "key": "4d35488529d135ba75fdc91f4b503c23d4d10cd3560f069d7878e7306b53f5e7",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849779130,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/objective_c_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849783454,
+            "duration_ms": 393,
+            "id": "bazel-spawn:2033",
+            "key": "59eeda49a46ad8709f487342607de94f74feb13ba4062f919dfc2028cdaa65c6",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849783061,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/src/compiler/_objs/grpc_plugin_support/php_generator.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796849779633,
+            "duration_ms": 334,
+            "id": "bazel-spawn:2121",
+            "key": "0b14bd93f9e508590d09f01decf0cc0aec6036c8ce6387ad3e77cad81ffd3590",
+            "label": "//src/compiler:grpc_plugin_support CppCompile",
+            "started_at_ms": 1796849779299,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/zlib+/_objs/z/zutil.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1794589900134,
+            "duration_ms": 285,
+            "id": "bazel-spawn:2",
+            "key": "f7d89595874f8d0a62a84824d2389b0fc457860138ec35ddecc0e0e129af7d07",
+            "label": "@@zlib+//:z CppCompile",
+            "started_at_ms": 1794589899849,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/external/zlib+/_objs/z/zutil.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1794589901170,
+            "duration_ms": 216,
+            "id": "bazel-spawn:1",
+            "key": "101208b0cf3a040f4685d1496918fd4435c8d57ab0caa26a20a6940630fdde3d",
+            "label": "@@zlib+//:z CppCompile",
+            "started_at_ms": 1794589900954,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppLink",
+              "output": "bazel-out/k8-opt/bin/examples/cpp/csm/csm_greeter_client",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796828492460,
+            "duration_ms": 205,
+            "id": "bazel-spawn:3334",
+            "key": "0082c68e7895fdb4b2e5d75960826ed4a506836e90dedc64f8b6a4010c3aef03",
+            "label": "//examples/cpp/csm:csm_greeter_client CppLink",
+            "started_at_ms": 1796828492255,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/external/google_cloud_cpp+/google/cloud/_objs/google_cloud_cpp_grpc_utils_private/grpc_opentelemetry.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796828436804,
+            "duration_ms": 118,
+            "id": "bazel-spawn:3290",
+            "key": "493b11e8063cfe4e6a824e64563ca79940f63f5d6eddd450e5285d5fdf24ec14",
+            "label": "@@google_cloud_cpp+//google/cloud:google_cloud_cpp_grpc_utils_private CppCompile",
+            "started_at_ms": 1796828436686,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/src/core/_objs/http2_settings_handshaker/http2_settings_handshaker.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796759719497,
+            "duration_ms": 116,
+            "id": "bazel-spawn:3161",
+            "key": "ede6c6e44d640a326dd5934010ac85d626838208a68e3a55f419bd672bd38f2d",
+            "label": "//src/core:http2_settings_handshaker CppCompile",
+            "started_at_ms": 1796759719381,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/_objs/grpc++_base/tls_certificate_provider.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796828365045,
+            "duration_ms": 111,
+            "id": "bazel-spawn:3288",
+            "key": "4367c50b7007fca03f389f1f41908eb3e44645b7e7ce978dc7e514ff1e941ba2",
+            "label": "//:grpc++_base CppCompile",
+            "started_at_ms": 1796828364934,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/_objs/grpc++_base/tls_credentials_options.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796828361763,
+            "duration_ms": 110,
+            "id": "bazel-spawn:3289",
+            "key": "2425c37c5e533f88198c75f67d6a17c99e1e844b7bffc06d924a607e9b85f3f3",
+            "label": "//:grpc++_base CppCompile",
+            "started_at_ms": 1796828361653,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/external/googleapis+/google/iam/credentials/v1/_objs/credentials_cc_grpc/common.grpc.pb.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796272784384,
+            "duration_ms": 107,
+            "id": "bazel-spawn:2968",
+            "key": "b7d964b06bff562a51ab0190b9588effda6dbc6658a7485a4ba744c76c973230",
+            "label": "@@googleapis+//google/iam/credentials/v1:credentials_cc_grpc CppCompile",
+            "started_at_ms": 1796272784277,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "GoStdlib",
+              "output": "bazel-out/k8-opt-exec-ST-1065392c4f52/bin/external/rules_go+/stdlib_/pkg",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1794590570391,
+            "duration_ms": 106,
+            "id": "bazel-spawn:3821",
+            "key": "92fdd4bf88242b69577088c9a044732be7ea2a9504811587b48beaea46e6b2c4",
+            "label": "@@rules_go+//:stdlib GoStdlib",
+            "started_at_ms": 1794590570285,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppLink",
+              "output": "bazel-out/k8-opt/bin/examples/cpp/csm/csm_greeter_server",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796828490349,
+            "duration_ms": 99,
+            "id": "bazel-spawn:4270",
+            "key": "68cdc5b8331fec3af744dc05d8a5f0f799834460fbc37c11b4d47688e41dbdb8",
+            "label": "//examples/cpp/csm:csm_greeter_server CppLink",
+            "started_at_ms": 1796828490250,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/external/googleapis+/google/monitoring/dashboard/v1/_objs/dashboard_cc_grpc/layouts.grpc.pb.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796272765127,
+            "duration_ms": 97,
+            "id": "bazel-spawn:2969",
+            "key": "a81a93b49789f5c790ee43acffd11abc2630850e9b109b670411d344aa32f86b",
+            "label": "@@googleapis+//google/monitoring/dashboard/v1:dashboard_cc_grpc CppCompile",
+            "started_at_ms": 1796272765030,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "cacheable": true,
+              "mnemonic": "CppCompile",
+              "output": "bazel-out/k8-opt/bin/_objs/grpc_base/transport.d",
+              "remotable": true,
+              "runner": "remote cache hit"
+            },
+            "cache_source": "remote",
+            "completed_at_ms": 1796272745971,
+            "duration_ms": 97,
+            "id": "bazel-spawn:2970",
+            "key": "c30b48f38020115c3ad3bc6531f3ed3f036048f0412baa5be04791baf4ef0781",
+            "label": "//:grpc_base CppCompile",
+            "started_at_ms": 1796272745874,
+            "state": "cached"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "bazel",
+          "candidates": [
+            {
+              "confidence": "low",
+              "evidence": {
+                "duration_ms": 76804,
+                "hit_rate": 100.0,
+                "hits": 8242,
+                "misses": 0
+              },
+              "kind": "needs_native_diagnostics",
+              "summary": "Cache-side reads were hot; remaining time likely sits in the native tool or runner."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 76804,
+            "errors": 0,
+            "hit_rate": 100.0,
+            "hits": 8242,
+            "misses": 0,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 0
+          },
+          "primary_bottleneck": "needs_native_diagnostics",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "cas": {
+            "customer_action_required": false,
+            "errors": 0,
+            "evidence": {
+              "absent_from_warmed_cache": 0,
+              "action_cache_hits": 4271,
+              "integrity_misses": 0,
+              "recent_negative_cache_misses": 0,
+              "shared_lookup_wait_misses": 0,
+              "warmed_cache_hits": 3975,
+              "warmed_cache_misses_before_refresh": 0,
+              "warmed_cache_refresh_hits": 0,
+              "warmed_cache_refresh_misses": 0
+            },
+            "hits": 3971,
+            "misses": 0,
+            "owner": "none",
+            "requests": 3971,
+            "scope": "cas",
+            "state": "cas_hot"
+          },
+          "confidence": "high",
+          "customer_action_required": false,
+          "diagnosis": "Bazel action-cache lookups hit the published cache tag.",
+          "errors": 0,
+          "evidence": {
+            "absent_from_published_tag": 0,
+            "absent_from_warmed_cache": 0,
+            "integrity_misses": 0,
+            "published_tag_hits": 4271,
+            "published_tag_misses_before_refresh": 0,
+            "published_tag_refresh_hits": 0,
+            "published_tag_refresh_misses": 0,
+            "recent_negative_cache_misses": 0,
+            "same_run_action_cache_writes": 0,
+            "shared_lookup_wait_misses": 0,
+            "warmed_cache_hits": 4271,
+            "warmed_cache_misses_before_refresh": 0,
+            "warmed_cache_refresh_hits": 0,
+            "warmed_cache_refresh_misses": 0
+          },
+          "hits": 4271,
+          "misses": 0,
+          "next_step": "No action needed.",
+          "owner": "none",
+          "requests": 4271,
+          "scope": "action_cache",
+          "state": "action_cache_hot",
+          "tool": "bazel"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 100.0,
+          "hits": 8242,
+          "likely_reason": "all_reads_hit",
+          "misses": 0,
+          "state": "hot",
+          "writes": 0
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "needs_native_diagnostics"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-bazel-github-rolling-258-48434573086.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.52.1"
+  },
+  "harness": {
+    "commit": "9fb979e72e5d520ae6a85e515c6e82acc888f22f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-09T23:54:07Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48434573086/job/148770376886",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-09T23:53:42Z",
+  "job_completed_at": "2026-12-09T23:55:31Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 109.0
+}
