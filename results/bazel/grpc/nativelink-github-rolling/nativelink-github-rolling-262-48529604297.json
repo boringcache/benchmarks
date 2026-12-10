@@ -1,0 +1,50 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "nativelink",
+  "provider": "nativelink",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 262,
+  "scope": "nativelink-github-rolling",
+  "cache_scope": "nativelink-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "526303150652069669c99fe87d8d9d99df46eab8",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48529604297",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 734.031,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d5c44a3328cf8cf6da725d7f8c909c06000cae58",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-10T10:54:16Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48529604297/job/149093874762",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-10T10:53:55Z",
+  "job_completed_at": "2026-12-10T11:06:33Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 758.0
+}
