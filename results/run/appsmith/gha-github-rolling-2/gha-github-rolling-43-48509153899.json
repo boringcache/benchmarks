@@ -1,0 +1,51 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 43,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "cbb754eb061175f974ed33deccf94069728e9a81",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48509153899",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": "run-appsmith-gha-github-rolling-2-42",
+  "cache_restore_tracked": true,
+  "seconds": 380.478,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 67
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "203745d8e7a31eb6d01c78d26d8d87e26f1af4fa",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-10T08:58:53Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48509153899/job/149023450485",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-10T08:56:10Z",
+  "job_completed_at": "2026-12-10T09:05:19Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 549.0
+}
