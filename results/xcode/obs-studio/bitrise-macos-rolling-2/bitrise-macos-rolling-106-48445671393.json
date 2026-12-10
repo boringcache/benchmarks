@@ -1,0 +1,50 @@
+{
+  "adapter_command": "xcode",
+  "case": "obs-studio",
+  "lane": "bitrise",
+  "provider": "bitrise",
+  "level": "base",
+  "runner": "macos",
+  "runner_label": "macos-26",
+  "machine": "github macos 3c",
+  "phase": "rolling",
+  "step": 106,
+  "scope": "bitrise-macos-rolling-2",
+  "cache_scope": "bitrise-macos-rolling-2",
+  "cache_seeded": false,
+  "repo": "obsproject/obs-studio",
+  "sha": "dff9b15e6315d378dfe49bd7f792a8441a48715e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48445671393",
+  "attempt": 1,
+  "capabilities": [
+    "compilation-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 606.737,
+  "exit_status": 2,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Apple M1 (Virtual)",
+      "cores": 3,
+      "memory_mb": 7168,
+      "disk_gb": 319,
+      "disk_free_gb": 94
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c65d6420904b72bdd444d1febcb58965bf4d29de",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-10T01:09:15Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48445671393/job/148809067446",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-10T01:08:20Z",
+  "job_completed_at": "2026-12-10T01:19:30Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 670.0
+}
