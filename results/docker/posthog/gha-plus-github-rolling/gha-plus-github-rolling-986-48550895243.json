@@ -57,11 +57,6 @@
     "timer": "restore, build, save; post-job saves in post_job_save_seconds"
   },
   "started_at": "2026-12-10T13:01:16Z",
-  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48550895243/job/149168113895",
   "job_conclusion": "success",
-  "job_started_at": "2026-12-10T12:58:10Z",
-  "job_completed_at": "2026-12-10T13:48:30Z",
-  "queue_seconds": 3.0,
-  "job_seconds": 3020.0,
   "post_job_save_seconds": 635.918
 }
