@@ -82,6 +82,11 @@ jobs:
           SHA: ${{ inputs.sha }}
           REF: ${{ github.ref }}
         run: |
+          if [ "$REF" = refs/heads/benchmark-dec11-replay ] && [ -n "$ROLLING" ]; then
+            matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" | bundle exec ruby scripts/replay-matrix.rb "$STEP")
+            echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if { [ -n "$ROLLING" ] || [ -n "$SAMPLE" ]; } && [ "$REF" != refs/heads/main ]; then
             echo "::error::Rolling and sample runs continue the series on main: they read its records, publish records only to main and write its cache scopes. Dispatch them with --ref main; this run used $REF."
             exit 1

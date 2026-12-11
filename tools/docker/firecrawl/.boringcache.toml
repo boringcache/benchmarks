@@ -4,11 +4,13 @@ workspace = "boringcache/benchmarks"
 fail-on-cache-error = true
 tag = "firecrawl-docker"
 no-git = true
-metadata-hints = ["benchmark=firecrawl", "upstream-job=api-docker"]
 command = [
   "docker", "buildx", "build",
   "--file", "upstream/apps/api/Dockerfile",
-  "--tag", "firecrawl-api-benchmark:local",
-  "--load",
+  "--platform", "linux/amd64",
+  "--provenance", "false",
+  "--tag", "firecrawl-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream/apps/api",
 ]

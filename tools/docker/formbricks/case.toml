@@ -1,0 +1,11 @@
+repo = "formbricks/formbricks"
+branch = "main"
+start_sha = "7e1b983c09e35040dd698d2f589698413a81180a"
+rolling_series = 2026121101
+setup = ["ghcr"]
+prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare formbricks FORMBRICKS_DEPLOYMENT_ID']
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/arm64'
+
+[runs]
+gha-plus = ["github-arm"]
+boringcache-docker-plus = ["github-arm"]

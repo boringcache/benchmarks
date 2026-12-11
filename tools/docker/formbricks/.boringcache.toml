@@ -1,0 +1,17 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "formbricks-docker"
+no-git = true
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/apps/web/Dockerfile",
+  "--platform", "linux/arm64",
+  "--pull",
+  "--build-arg", "FORMBRICKS_BUILD_VARIANT=ghcr",
+  "--tag", "formbricks-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

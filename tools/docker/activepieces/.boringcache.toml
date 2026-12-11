@@ -1,0 +1,15 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.docker]
+fail-on-cache-error = true
+tag = "activepieces-docker"
+no-git = true
+command = [
+  "docker", "buildx", "build",
+  "--file", "upstream/Dockerfile",
+  "--platform", "linux/amd64",
+  "--tag", "activepieces-benchmark:local",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
+  "upstream",
+]

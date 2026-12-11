@@ -1,0 +1,11 @@
+repo = "activepieces/activepieces"
+branch = "main"
+start_sha = "e29f65f27e7687ea15fbc0fcf41b6b6e0f0c867c"
+rolling_series = 2026121101
+setup = ["ghcr"]
+prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare activepieces']
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+
+[runs]
+gha-plus = ["github"]
+boringcache-docker-plus = ["github"]

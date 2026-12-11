@@ -1,6 +1,7 @@
 repo = "n8n-io/n8n"
 branch = "master"
-start_sha = "0976d925b91c0652f2fd774737d0cc3ae620f59b"
+start_sha = "9ad0dc5e2f02946ee52cecf3d8706b2463054b31"
+rolling_series = 2026121101
 prepare = ["mise trust && mise install", "bash \"$BENCH_ROOT/tools/shared/stage-vscode-ripgrep.sh\" upstream", "cd upstream && CI=1 pnpm install --frozen-lockfile && CI=1 N8N_SKIP_LICENSES=true pnpm build:n8n", "ruby \"$BENCH_ROOT/tools/docker/shared/bake-build-args.rb\" upstream/docker/docker-bake.hcl n8n"]
 check = "docker image inspect n8n-benchmark:local"
 
@@ -9,6 +10,5 @@ workflow = ".github/workflows/docker-build-push.yml"
 job = "build-and-push-docker"
 
 [runs]
-boringcache-docker = ["github", "github-arm", "local"]
-gha = ["github", "github-arm"]
-ghcr = ["github", "github-arm"]
+boringcache-docker = ["github"]
+ghcr = ["github"]

@@ -1,13 +1,11 @@
 repo = "firecrawl/firecrawl"
 branch = "main"
-start_sha = "68291b7a8c27d60b848a58f26e271be808912735"
-rolling_series = 3
-prepare = ["ruby overlay/prepare-cache.rb"]
-check = "docker image inspect firecrawl-api-benchmark:local"
+start_sha = "1a0bc074146edf5e3482fa8145f62683775f9e17"
+rolling_series = 2026121101
+setup = ["ghcr"]
+prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare firecrawl GIT_SHA']
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && test "$(docker run --rm --entrypoint node "$(cat overlay/image.txt)" -p "process.env.FIRECRAWL_BUILD_SHA")" = "$(git -C upstream rev-parse HEAD)"'
 
 [runs]
-boringcache-docker = ["github", "github-arm", "local"]
-boringcache-docker-plus = ["github", "github-arm", "local"]
-gha = ["github", "github-arm"]
-gha-plus = ["github", "github-arm"]
-ghcr = ["github", "github-arm"]
+gha-plus = ["github"]
+boringcache-docker-plus = ["github"]
