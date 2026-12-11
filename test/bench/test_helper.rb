@@ -22,6 +22,7 @@ module BenchFixture
     write "tools/demo/lanes/boringcache-demo.toml", %(provider = "boringcache"\nlevel = "base"\n)
     write "tools/demo/lanes/remote.toml", %(provider = "remote"\nlevel = "base"\nsecrets = ["REMOTE_TOKEN"]\n[env]\nDEMO_CACHE = "${REMOTE_TOKEN}"\n)
     write "tools/demo/lanes/gha.toml", %(provider = "github-actions-cache"\nlevel = "base"\nactions_only = true\nrunners = ["github"]\n)
+    write "release.toml", %([tools]\ndemo = { project = "app", lane = "boringcache-demo", runner = "github" }\n)
     write "tools/demo/app/case.toml", <<~TOML
       repo = "#{File.join(@root, "upstream")}"
       branch = "main"

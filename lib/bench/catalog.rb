@@ -42,6 +42,27 @@ module Bench
       tools.flat_map(&:cases)
     end
 
+    def release_cases
+      entries = read("release.toml")["tools"]
+      unless entries.is_a?(Hash) && !entries.empty? && entries.keys.sort == tools.map(&:name).sort
+        raise Error, "release.toml must select one project for every tool"
+      end
+      entries.each do |name, entry|
+        unless entry.is_a?(Hash) && entry.keys.sort == %w[lane project runner] && entry.values.all? { it.is_a?(String) && !it.empty? }
+          raise Error, "release.toml: #{name} needs a project, lane and runner"
+        end
+        kase = find_case("#{name}/#{entry.fetch('project')}")
+        lane = kase.tool.lanes.find { it.name == entry.fetch("lane") }
+        runner = entry.fetch("runner")
+        unless lane&.boringcache? && !lane.experimental? && !lane.reads && runner != "local" &&
+            runners.key?(runner) && !runners.fetch(runner)["qualification"] &&
+            Array(kase.runs[lane.name]).include?(runner) && !kase.sample?(lane.name, runner)
+          raise Error, "release.toml: #{kase.id} needs one maintained BoringCache lane on a hosted fresh runner"
+        end
+      end
+      entries
+    end
+
     def rolling
       @rolling ||= read("rolling.toml").flat_map { |tool_name, projects| Array(projects).map { [tool(tool_name), it] } }
     end

@@ -8,7 +8,7 @@ module Bench
     end
 
     def problems
-      runner_problems + version_problems + rolling_problems + @catalog.tools.flat_map { tool_problems(it) }
+      runner_problems + version_problems + release_problems + rolling_problems + @catalog.tools.flat_map { tool_problems(it) }
     end
 
     private
@@ -20,6 +20,13 @@ module Bench
           end
         end
         @catalog.runners.key?("local") ? problems : problems << "runners.toml must define local"
+      end
+
+      def release_problems
+        @catalog.release_cases
+        []
+      rescue Error => e
+        [e.message]
       end
 
       def rolling_problems
