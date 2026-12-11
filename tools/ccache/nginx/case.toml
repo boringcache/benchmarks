@@ -3,8 +3,9 @@ branch = "master"
 start_sha = "8da8aff9182886683c47e312b8c90670508cf4a7"
 directory = "upstream"
 prepare = [
-  "sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ccache libpcre2-dev zlib1g-dev",
-  "cd upstream && auto/configure --with-cc='ccache gcc'",
+  "sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libpcre2-dev zlib1g-dev",
+  "mise trust && mise install",
+  "cd upstream && CCACHE_DISABLE=1 auto/configure --with-cc='ccache gcc'",
 ]
 check = "test -x upstream/objs/nginx && upstream/objs/nginx -v"
 
