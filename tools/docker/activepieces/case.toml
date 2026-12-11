@@ -1,6 +1,7 @@
 repo = "activepieces/activepieces"
 branch = "main"
 start_sha = "fe94afd2108a09115f83ada3b760bc6fc80ea176"
+followup_sha = "6a8c4356e96d879a42ca7b87d691d6234cf01e0f"
 rolling_series = 2026121104
 setup = ["ghcr"]
 prepare = ["ruby overlay/native-platform.rb prepare"]

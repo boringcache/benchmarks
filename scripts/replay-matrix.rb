@@ -2,7 +2,7 @@ require "json"
 require "toml-rb"
 
 step = Integer(ARGV.fetch(0))
-abort "Replay step must be between 0 and 2" unless (0..2).cover?(step)
+abort "Replay step must be between 0 and 3" unless (0..3).cover?(step)
 
 matrix = JSON.parse($stdin.read)
 abort "No replay jobs matched" if matrix.empty?
@@ -13,7 +13,8 @@ matrix.each do |entry|
   path = File.join("tools", kase)
   config = TomlRB.load_file(File.join(path, "case.toml"))
   revisions = File.readlines(File.join(path, "replay-revisions.txt"), chomp: true)
-  unless revisions.length == 3 && revisions.uniq == revisions &&
+  revisions << config.fetch("followup_sha")
+  unless revisions.length == 4 && revisions.uniq == revisions &&
       revisions.all? { |sha| sha.match?(/\A[0-9a-f]{40}\z/) } && revisions.first == config.fetch("start_sha")
     abort "Invalid source sequence for #{kase}"
   end
