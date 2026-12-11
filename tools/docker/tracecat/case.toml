@@ -1,0 +1,14 @@
+repo = "TracecatHQ/tracecat"
+branch = "main"
+start_sha = "9475fc4e145e39e661b76b3f69aee114d5e6e400"
+rolling_series = 2026121101
+setup = ["ghcr"]
+prepare = [
+  "sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1",
+  "ruby overlay/prepare-build.rb",
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64 && docker run --rm --entrypoint test "$(cat overlay/image.txt)" -s /app/openapi.json'
+
+[runs]
+blacksmith-builder-plus = ["blacksmith-8"]
+boringcache-docker-plus = ["blacksmith-8"]
