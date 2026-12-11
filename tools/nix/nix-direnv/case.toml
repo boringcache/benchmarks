@@ -1,0 +1,9 @@
+repo = "nix-community/nix-direnv"
+branch = "master"
+start_sha = "0148cb18c0952201a792f2b75cacb4fe18f0e9de"
+directory = "upstream"
+check = "test -s upstream/result/share/nix-direnv/direnvrc && bash -n upstream/result/share/nix-direnv/direnvrc"
+
+[runs]
+boringcache-nix = ["github"]
+cachix = ["github"]

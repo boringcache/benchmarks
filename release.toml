@@ -1,0 +1,17 @@
+[tools]
+bazel = { project = "grpc", lane = "boringcache-bazel", runner = "github" }
+buck2 = { project = "executorch", lane = "boringcache-buck2", runner = "github" }
+cargo = { project = "posthog-mcp", lane = "boringcache-cargo", runner = "github" }
+ccache = { project = "nginx", lane = "boringcache-ccache", runner = "github" }
+docker = { project = "n8n-runners", lane = "boringcache-docker", runner = "github" }
+go = { project = "hugo", lane = "boringcache-go", runner = "github" }
+gradle = { project = "opentelemetry-java", lane = "boringcache-gradle", runner = "github" }
+maven = { project = "spring-ai", lane = "boringcache-maven", runner = "github" }
+moon = { project = "zitadel", lane = "boringcache-moon", runner = "github" }
+nix = { project = "nix-direnv", lane = "boringcache-nix", runner = "github" }
+nx = { project = "storybook", lane = "boringcache-nx", runner = "github" }
+pants = { project = "backend-ai", lane = "boringcache-pants", runner = "github" }
+run = { project = "appsmith", lane = "boringcache-run", runner = "github" }
+sbt = { project = "lila", lane = "boringcache-sbt", runner = "github" }
+turbo = { project = "n8n", lane = "boringcache-turbo", runner = "github" }
+xcode = { project = "obs-studio", lane = "boringcache-xcode", runner = "macos" }

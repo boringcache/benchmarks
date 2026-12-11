@@ -1,0 +1,8 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.nix]
+fail-on-cache-error = true
+tag = "nix-direnv-nix"
+no-platform = true
+no-git = true
+command = ["nix", "build", ".#nix-direnv", "-L", "--no-update-lock-file", "--option", "accept-flake-config", "false"]

@@ -7,6 +7,19 @@ class CheckTest < Minitest::Test
     assert_empty Bench::Check.new(catalog).problems
   end
 
+  def test_release_list_requires_a_case_for_each_tool
+    write "release.toml", "[tools]\n"
+    assert_includes Bench::Check.new(catalog).problems, "release.toml must select one project for every tool"
+  end
+
+  def test_release_list_rejects_other_providers_and_local_runners
+    %w[gha/github boringcache-demo/local].each do |choice|
+      lane, runner = choice.split("/")
+      write "release.toml", %([tools]\ndemo = { project = "app", lane = "#{lane}", runner = "#{runner}" }\n)
+      assert_includes Bench::Check.new(catalog).problems, "release.toml: demo/app needs one maintained BoringCache lane on a hosted fresh runner"
+    end
+  end
+
   def test_rejects_floating_ubuntu_runner
     write "runners.toml", %([github]\nlabel = "ubuntu-latest"\nmachine = "github 4c"\n[local]\nlabel = "local"\nmachine = "local"\n)
 
@@ -63,7 +76,8 @@ class CheckTest < Minitest::Test
     write "tools/demo/lanes/remote-reader.toml", %(provider = "remote"\nlevel = "base"\nreads = { lane = "remote", runner = "github" }\n)
     write "tools/demo/app/case.toml", File.read(File.join(@root, "tools/demo/app/case.toml")).sub("boringcache-demo = [\"local\", \"github\"]", "boringcache-demo = [\"local\"]").sub("[runs]\n", "[runs]\nboringcache-reader = [\"local\"]\n")
 
-    assert_equal ["demo/lanes/boringcache-other-reader: reads must name another BoringCache lane with the same level, plan, env and cli_args, and a runner",
+    assert_equal ["release.toml: demo/app needs one maintained BoringCache lane on a hosted fresh runner",
+                  "demo/lanes/boringcache-other-reader: reads must name another BoringCache lane with the same level, plan, env and cli_args, and a runner",
                   "demo/lanes/remote-reader: reads must name another BoringCache lane with the same level, plan, env and cli_args, and a runner",
                   "demo/app: boringcache-reader reads boringcache-demo on github, which this case does not run"], Bench::Check.new(catalog).problems
   end
@@ -105,6 +119,7 @@ class CheckTest < Minitest::Test
     TOML
 
     assert_equal [
+      "release.toml: demo/app needs one maintained BoringCache lane on a hosted fresh runner",
       "demo/app: start_sha must be a full 40-character sha",
       "demo/app: unknown lane missing",
       "demo/app: gha cannot run on local",

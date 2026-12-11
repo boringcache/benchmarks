@@ -140,6 +140,16 @@ class WorkflowTest < Minitest::Test
     assert_equal "${{ steps.prepare.outputs.ready == 'false' && 'skipped' || 'setup_failure' }}", state.dig("env", "OUTCOME")
   end
 
+  def test_release_checks_bound_both_phases_and_require_a_successful_cold_job
+    workflow = YAML.load_file(File.expand_path("../../.github/workflows/project.yml", __dir__), aliases: true)
+    cold = workflow.dig("jobs", "cold")
+    warm = workflow.dig("jobs", "warm")
+    assert_equal "${{ inputs.release_check && 35 || 180 }}", cold.fetch("timeout-minutes")
+    assert_equal "${{ inputs.release_check && 15 || 180 }}", warm.fetch("timeout-minutes")
+    assert_includes warm.fetch("needs"), "cold"
+    assert_includes warm.fetch("if"), "(!inputs.release_check || needs.cold.result == 'success')"
+  end
+
   def test_branch_runs_collect_post_job_timings_without_publishing_to_main
     workflow = YAML.load_file(File.expand_path("../../.github/workflows/project.yml", __dir__), aliases: true)
     collect = workflow.fetch("jobs").fetch("collect")

@@ -34,6 +34,10 @@ on:
         type: string
         required: false
         default: ""
+      release_check:
+        description: Apply short cold and warm job limits to a release regression check
+        type: boolean
+        default: false
       step:
         description: rolling only, re-run this recorded step with the current harness for lanes without a passing record (optional)
         type: string
@@ -95,7 +99,7 @@ jobs:
     if: ${{ (inputs.mode == 'fresh' || inputs.mode == 'preflight') && needs.plan.outputs.matrix != '[]' }}
     name: "${{ inputs.mode == 'preflight' && 'preflight' || 'cold' }}: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 180
+    timeout-minutes: ${{ inputs.release_check && 35 || 180 }}
     permissions: &lane_permissions
       contents: read
       id-token: write
@@ -159,10 +163,10 @@ jobs:
 
   warm:
     needs: [plan, cold]
-    if: ${{ !cancelled() && inputs.mode == 'fresh' && needs.plan.outputs.matrix != '[]' }}
+    if: ${{ !cancelled() && inputs.mode == 'fresh' && (!inputs.release_check || needs.cold.result == 'success') && needs.plan.outputs.matrix != '[]' }}
     name: "warm: ${{ matrix.label }}"
     runs-on: ${{ matrix.runs_on }}
-    timeout-minutes: 180
+    timeout-minutes: ${{ inputs.release_check && 15 || 180 }}
     permissions: *lane_permissions
     strategy: *matrix
     env: *secrets

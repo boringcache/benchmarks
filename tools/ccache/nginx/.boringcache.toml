@@ -1,0 +1,6 @@
+workspace = "boringcache/benchmarks"
+
+[adapters.ccache]
+fail-on-cache-error = true
+tag = "nginx-ccache"
+command = ["make", "-j4"]
