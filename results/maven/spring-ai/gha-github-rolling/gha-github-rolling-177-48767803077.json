@@ -1,0 +1,51 @@
+{
+  "adapter_command": "maven",
+  "case": "spring-ai",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 177,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "spring-projects/spring-ai",
+  "sha": "5c345ac268b7a5a333b66c5d4ef1dacd268660d9",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/48767803077",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "maven-spring-ai-gha-github-rolling-176",
+  "cache_restore_tracked": true,
+  "seconds": 45.558,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "4f6b15439ad061ec8e4b3b0ed6d701cbf04747ab",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-11T10:54:44Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/48767803077/job/149924714317",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-11T10:54:09Z",
+  "job_completed_at": "2026-12-11T10:55:34Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 85.0
+}
