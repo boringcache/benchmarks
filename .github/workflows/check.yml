@@ -8,7 +8,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: docker-replay-2026121102
+  group: docker-replay-2026121104
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [trigger-dev]
+        case: [activepieces]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -1,10 +1,10 @@
 repo = "activepieces/activepieces"
 branch = "main"
-start_sha = "f0c01d8bfbe57f92b22a461c4c94a4507f00ac76"
-rolling_series = 2026121101
+start_sha = "fe94afd2108a09115f83ada3b760bc6fc80ea176"
+rolling_series = 2026121104
 setup = ["ghcr"]
-prepare = ['ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare activepieces']
-check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check linux/amd64'
+prepare = ["ruby overlay/native-platform.rb prepare"]
+check = "ruby overlay/native-platform.rb check"
 
 [runs]
-boringcache-docker-plus = ["depot-8"]
+boringcache-docker-plus = ["depot-8", "depot-arm-8"]

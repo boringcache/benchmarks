@@ -32,6 +32,11 @@ label = "depot-ubuntu-24.04-8"
 machine = "depot 8c"
 env = { BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER = "1" }
 
+[depot-arm-8]
+label = "depot-ubuntu-24.04-arm-8"
+machine = "depot arm 8c"
+env = { BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER = "1" }
+
 [namespace-4]
 label = "namespace-profile-buildkit-4c"
 machine = "namespace 4c"

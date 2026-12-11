@@ -25,11 +25,11 @@ project = ARGV.fetch(0)
 abort "Unknown replay case" unless %w[activepieces firecrawl formbricks n8n tracecat trigger-dev].include?(project)
 repo = ENV.fetch("GITHUB_REPOSITORY")
 workflow = "repos/#{repo}/actions/workflows/project.yml"
-branch = "benchmark-dec11-followups"
+branch = "benchmark-activepieces-staging"
 harness = ENV.fetch("REPLAY_HARNESS")
 
 revisions = File.readlines("tools/docker/#{project}/replay-revisions.txt", chomp: true)
-abort "Expected eleven distinct source revisions" unless revisions.size == 11 && revisions.uniq == revisions
+abort "Expected three distinct source revisions" unless revisions.size == 3 && revisions.uniq == revisions
 listed = api("#{workflow}/runs", "--method", "GET", "-f", "branch=#{branch}", "-f", "per_page=100").fetch("workflow_runs")
 FileUtils.mkdir_p("replay-evidence")
 $stdout.sync = true
@@ -69,4 +69,5 @@ revisions.each_with_index do |sha, step|
       row["output_ok"] == true && row["job_conclusion"] == "success"
   end
   abort "Step #{step} has #{passes.size} verified lanes" unless details["conclusion"] == "success" && passes.size == 2
+  gh("run", "download", id.to_s, "--repo", repo, "--name", "activepieces-index-#{details.fetch('run_attempt')}", "--dir", "#{destination}/index")
 end
