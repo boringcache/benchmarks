@@ -82,7 +82,7 @@ jobs:
           SHA: ${{ inputs.sha }}
           REF: ${{ github.ref }}
         run: |
-          if [ "$REF" = refs/heads/benchmark-dec11-tracecat-replay ] && [ -n "$ROLLING" ]; then
+          if [ "$REF" = refs/heads/benchmark-dec11-followups ] && [ -n "$ROLLING" ]; then
             matrix=$(bundle exec bin/bench matrix "$PROJECT" --tool "$TOOL" | bundle exec ruby scripts/replay-matrix.rb "$STEP")
             echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
             exit 0

@@ -2,6 +2,10 @@
 label = "ubuntu-24.04"
 machine = "github 4c"
 
+[github-8]
+label = "ubuntu-latest-m"
+machine = "github 8c"
+
 [github-arm]
 label = "ubuntu-24.04-arm"
 machine = "github arm 4c"

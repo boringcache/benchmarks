@@ -1,9 +1,10 @@
 repo = "triggerdotdev/trigger.dev"
 branch = "main"
 start_sha = "74c79bd84e4d8876f1b0c68c0b034b4069bd609f"
-rolling_series = 2026121101
+rolling_series = 2026121102
 setup = ["ghcr"]
 prepare = [
+  "cp -n overlay/core-turbo.json upstream/packages/core/turbo.json",
   'git -C upstream submodule update --init --recursive',
   'mkdir -p overlay && touch overlay/empty-sentry-token',
   'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare trigger-dev BUILD_GIT_SHA BUILD_TIMESTAMP_SECONDS=epoch BUILD_TIMESTAMP_RFC3339=iso APT_REFRESH=iso PACKAGES_REFRESH=iso SENTRY_RELEASE',

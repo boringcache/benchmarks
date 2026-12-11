@@ -25,11 +25,8 @@ project = ARGV.fetch(0)
 abort "Unknown replay case" unless %w[activepieces firecrawl formbricks n8n tracecat trigger-dev].include?(project)
 repo = ENV.fetch("GITHUB_REPOSITORY")
 workflow = "repos/#{repo}/actions/workflows/project.yml"
-branch, harness = if project == "tracecat"
-  ["benchmark-dec11-tracecat-replay", "de4fa4633c7353ef245aab081d2dedd8dbc9b8a3"]
-else
-  ["benchmark-dec11-replay", "cf80867f92f3785a30391b2aaae24a207cf01489"]
-end
+branch = "benchmark-dec11-followups"
+harness = ENV.fetch("REPLAY_HARNESS")
 
 revisions = File.readlines("tools/docker/#{project}/replay-revisions.txt", chomp: true)
 abort "Expected eleven distinct source revisions" unless revisions.size == 11 && revisions.uniq == revisions
