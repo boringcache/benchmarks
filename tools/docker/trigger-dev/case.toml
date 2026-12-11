@@ -1,7 +1,7 @@
 repo = "triggerdotdev/trigger.dev"
 branch = "main"
 start_sha = "74c79bd84e4d8876f1b0c68c0b034b4069bd609f"
-rolling_series = 2026121102
+rolling_series = 2026121103
 setup = ["ghcr"]
 prepare = [
   "cp -n overlay/core-turbo.json upstream/packages/core/turbo.json",

@@ -1,8 +1,17 @@
 {
-  "extends": ["//"],
-  "tasks": {
+  "extends": [
+    "//"
+  ],
+  "pipeline": {
     "build": {
-      "outputs": ["$TURBO_EXTENDS$", "src/v3/vendor/**"]
+      "outputs": [
+        "dist/**",
+        "public/build/**",
+        "build/**",
+        "app/styles/tailwind.css",
+        ".cache",
+        "src/v3/vendor/**"
+      ]
     }
   }
 }

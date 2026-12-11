@@ -36,7 +36,7 @@ $stdout.sync = true
 
 revisions.each_with_index do |sha, step|
   title = "Docker - docker/#{project} (rolling) step #{step}"
-  existing = listed.select { |entry| entry["display_title"] == title }
+  existing = listed.select { |entry| entry["display_title"] == title && entry["head_sha"] == harness }
   abort "Multiple dispatches exist for #{title}" if existing.size > 1
   if existing.empty?
     ref = api("repos/#{repo}/git/ref/heads/#{branch}")
