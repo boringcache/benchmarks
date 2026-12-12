@@ -1,0 +1,51 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 184,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "59a415c0330e00599ad45e4a4ae84a170a651a41",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49006398804",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "go-hugo-depot-cache-github-rolling-183",
+  "cache_restore_tracked": true,
+  "seconds": 47.917,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a277b51ccec71ea795ac0f6abb2eb7270ce56cce",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-12T17:53:40Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49006398804/job/150735223726",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-12T17:53:14Z",
+  "job_completed_at": "2026-12-12T17:54:32Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 78.0
+}
