@@ -1,0 +1,51 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1137,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "8602d46a5cd2510ccba3e6a87d67e5e23ce911fe",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49269614298",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1136",
+  "cache_restore_tracked": true,
+  "seconds": 480.964,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 75
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "23cab84626fad73a2b1c0a782299c0db05d0597c",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-14T10:55:33Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49269614298/job/151585068080",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-14T10:54:41Z",
+  "job_completed_at": "2026-12-14T11:03:39Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 538.0
+}
