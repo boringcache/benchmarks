@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 1096,
+  "scope": "gha-plus-github-arm-rolling",
+  "cache_scope": "gha-plus-github-arm-rolling",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "dee6432c7a2c76471e4af8c38e6df7e8de66b589",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49523223408",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-posthog-gha-plus-github-arm-rolling-1095",
+  "cache_restore_tracked": true,
+  "seconds": 1496.43,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 40
+    },
+    "image_platform": "linux/arm64",
+    "buildx_builder": {
+      "name": "builder-09751123-a995-4c55-9fcc-e27d5cb859bf",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-09751123-a995-4c55-9fcc-e27d5cb859bf0",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "ecb9bc17ea07778e28fac8cafb4a21fb9656b488",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-15T10:55:04Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49523223408/job/152468747690",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-15T10:54:02Z",
+  "job_completed_at": "2026-12-15T11:31:37Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 2255.0,
+  "post_job_save_seconds": 642.306
+}
