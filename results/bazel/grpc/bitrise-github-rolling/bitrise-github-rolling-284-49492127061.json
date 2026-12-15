@@ -1,0 +1,50 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "bitrise",
+  "provider": "bitrise",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 284,
+  "scope": "bitrise-github-rolling",
+  "cache_scope": "bitrise-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "3fe7070929a49c2a416509d42ebf91bd756b3e60",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49492127061",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 31.99,
+  "exit_status": 34,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "38d53f04e0f53aa2d8dfcd3ad6a8ffb3ef12c5c0",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-15T07:55:13Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49492127061/job/152361655972",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-15T07:54:51Z",
+  "job_completed_at": "2026-12-15T07:55:49Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 58.0
+}
