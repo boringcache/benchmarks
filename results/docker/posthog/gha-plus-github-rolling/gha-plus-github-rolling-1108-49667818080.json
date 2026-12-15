@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1108,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "bb8718e9979320d0b6e5f0e17ce96c10db793189",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49667818080",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": "docker-posthog-gha-plus-github-rolling-1107",
+  "cache_restore_tracked": true,
+  "seconds": 1270.657,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "disk_gb": 144,
+      "disk_free_gb": 50
+    },
+    "image_platform": "linux/amd64",
+    "buildx_builder": {
+      "name": "builder-479e8a55-f231-4b0d-8460-99e1029a3dd9",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-479e8a55-f231-4b0d-8460-99e1029a3dd90",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d02f0cb9e64921cf13a02f5623c69025afc99abc",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-15T22:56:15Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49667818080/job/152984147760",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-15T22:53:29Z",
+  "job_completed_at": "2026-12-15T23:24:07Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1838.0,
+  "post_job_save_seconds": 154.094
+}
