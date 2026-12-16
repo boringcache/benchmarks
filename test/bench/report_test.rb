@@ -165,6 +165,21 @@ class ReportTest < Minitest::Test
     assert_equal [["post-job, timed", 128.5], ["post-job", 90.0]], rows.map { it.values_at("cache_save_timing", "median_seconds") }
   end
 
+  def test_builder_setup_is_reported_beside_the_timing_without_changing_it
+    record "ghcr-1.json", seconds: 48.7, phase: "cold", lane: "ghcr", builder_setup: { "seconds" => 8.3, "timed" => false }
+    record "ghcr-2.json", seconds: 50.7, phase: "cold", lane: "ghcr", builder_setup: { "seconds" => 6.1, "timed" => false }
+    record "bc.json", seconds: 52.3, phase: "cold", lane: "boringcache-docker", builder_setup: { "seconds" => 6.06, "timed" => true }
+    record "plain.json", seconds: 40.0, phase: "cold", lane: "gha"
+
+    rows = Bench::Report.new(@dir).rows.to_h { [it["lane"], it] }
+    assert_equal [49.7, 7.2, false], rows["ghcr"].values_at("median_seconds", "builder_setup_median_seconds", "builder_setup_timed")
+    assert_equal [52.3, 6.06, true], rows["boringcache-docker"].values_at("median_seconds", "builder_setup_median_seconds", "builder_setup_timed")
+    refute rows["gha"].key?("builder_setup_median_seconds")
+    markdown = Bench::Report.new(@dir).markdown
+    assert_includes markdown, "| 7.2 (before timer) |"
+    assert_includes markdown, "| 6.06 (inside timer) |"
+  end
+
   def test_a_post_job_failure_is_not_a_timing_or_a_warm_seed
     record "cold.json", seconds: 100.0, post_job_save: 28.5, job_conclusion: "failure"
     record "warm.json", seconds: 10.0, phase: "warm"
@@ -242,7 +257,7 @@ class ReportTest < Minitest::Test
     record "a.json", seconds: 5.0, exit_status: 2, output_ok: false
 
     assert_includes Bench::Report.new(@dir).markdown,
-                    "| docker | posthog | gha | base | github | cold | - | aaaaaaaaaaaa | 1.40.1 | 1 | - | post-job | github 4c | AMD EPYC 7763 | 4 | - | - | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - |\n"
+                    "| docker | posthog | gha | base | github | cold | - | aaaaaaaaaaaa | 1.40.1 | 1 | - | post-job | github 4c | AMD EPYC 7763 | 4 | - | - | 1 | 1 | - | 0 | unmeasured | unmeasured | unmeasured | - | - |\n"
   end
 
   def test_rows_carry_the_cache_api_errors_the_product_reported
@@ -399,7 +414,7 @@ class ReportTest < Minitest::Test
 
   private
     def record(name, seconds:, exit_status: 0, output_ok: true, phase: "cold", scope: "gha-github-1", sha: "a" * 40, step: nil, lane: "gha", cache_scope: scope,
-               boringcache: "1.40.1", release: nil, attempt: nil, cpu: "AMD EPYC 7763", save: "post-job", restored: nil, post_job_save: nil, errors: nil, experimental: false, restore_tracked: false, job_conclusion: nil, runner: "github", cadence: nil, read_only: nil, started_at: nil, image_tag: nil, memory_mb: nil, disk_gb: nil, outcome: nil)
+               boringcache: "1.40.1", release: nil, attempt: nil, cpu: "AMD EPYC 7763", save: "post-job", restored: nil, post_job_save: nil, errors: nil, experimental: false, restore_tracked: false, job_conclusion: nil, runner: "github", cadence: nil, read_only: nil, started_at: nil, image_tag: nil, memory_mb: nil, disk_gb: nil, outcome: nil, builder_setup: nil)
       File.write(File.join(@dir, name), JSON.generate({
         "adapter_command" => "docker", "case" => "posthog", "lane" => lane, "level" => "base", "runner" => runner,
         "phase" => phase, "step" => step, "scope" => scope, "cache_scope" => cache_scope, "sha" => sha, "seconds" => seconds, "attempt" => attempt, "experimental" => experimental, "cache_restore_tracked" => restore_tracked,
@@ -407,6 +422,7 @@ class ReportTest < Minitest::Test
         "observed" => { "machine" => { "cpu" => cpu, "cores" => 4, "memory_mb" => memory_mb, "disk_gb" => disk_gb }.compact, **({ "image_publication" => { "tag" => image_tag } } if image_tag) }, "versions" => { "boringcache" => boringcache, "boringcache_release" => release }.compact
       }.merge(restored == :unrecorded ? {} : { "cache_restored_key" => restored }, post_job_save ? { "post_job_save_seconds" => post_job_save } : {},
               job_conclusion ? { "job_conclusion" => job_conclusion } : {}, outcome ? { "outcome" => outcome } : {}, cadence ? { "cadence" => cadence } : {}, read_only ? { "read_only" => true } : {}, started_at ? { "started_at" => started_at } : {},
+              builder_setup ? { "builder_setup" => builder_setup } : {},
               errors ? { "provider_reported" => { "cache_session_summary" => { "backend_api" => { "total_error_count" => errors } } } } : {})))
     end
 end

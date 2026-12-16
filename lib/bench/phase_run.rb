@@ -289,6 +289,7 @@ module Bench
           **({ "outcome" => "timeout" } if exit_status == 124),
           "output_ok" => output_ok(exit_status),
           "provider_reported" => provider_reported,
+          **({ "builder_setup" => managed_builder_setup } if managed_builder_setup),
           "observed" => observed,
           "evidence" => File.exist?(evidence_path) ? [File.basename(evidence_path)] : [],
           "versions" => { "boringcache" => boringcache_version, "boringcache_release" => (@env["BENCH_CLI_RELEASE"] if boringcache_version) }.compact,
@@ -401,6 +402,19 @@ module Bench
         output.strip if status.success?
       rescue Errno::ENOENT
         nil
+      end
+
+      def managed_builder_setup
+        return @managed_builder_setup if defined?(@managed_builder_setup)
+        return @managed_builder_setup = nil unless File.exist?(evidence_path)
+
+        startups = File.foreach(evidence_path).filter_map { JSON.parse(it) rescue nil }.select { it["operation"] == "managed_buildkit_startup" && it["duration_ms"] }
+        @managed_builder_setup = if startups.any?
+          { "seconds" => (startups.sum { it["duration_ms"] } / 1000.0).round(3),
+            "image_pull_seconds" => (startups.sum { it.dig("lifecycle", "image_pull_ms").to_i } / 1000.0).round(3),
+            "outcomes" => startups.map { it.dig("lifecycle", "outcome") }.compact,
+            "timed" => true }
+        end
       end
 
       def session_summary

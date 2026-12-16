@@ -39,11 +39,19 @@ module Bench
         "phase_ms" => metrics(@summary["phases"], PHASES),
         "session_ms" => number(@summary["duration_ms"]),
         "timed_seconds" => number(@record["seconds"]),
-        "post_job_save_seconds" => number(@record["post_job_save_seconds"])
+        "post_job_save_seconds" => number(@record["post_job_save_seconds"]),
+        "builder_setup" => builder_setup
       }.compact
     end
 
     private
+      def builder_setup
+        setup = @record["builder_setup"]
+        return unless setup.is_a?(Hash) && number(setup["seconds"])
+
+        { "seconds" => setup["seconds"], "timed" => setup["timed"] == true }
+      end
+
       def number(value)
         value if value.is_a?(Numeric) && value.finite? && value >= 0
       end
