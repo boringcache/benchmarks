@@ -1,0 +1,67 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 55,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "d535b1eda353406d14faf9e290e08aecfb699d94",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49925224969",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": "run-appsmith-gha-github-rolling-2-54",
+  "cache_restore_tracked": true,
+  "seconds": 154.856,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 154856,
+        "cpu_busy_percent": 54.1,
+        "cpu_iowait_percent": 5.0,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 232.6,
+        "disk_write_iops": 61.0,
+        "disk_read_mib_s": 15.6,
+        "disk_write_mib_s": 64.5,
+        "disk_busy_percent": 17.3,
+        "disk_mean_in_flight": 19.9,
+        "cpu_pressure_percent": 16.7,
+        "memory_pressure_percent": 0.5,
+        "io_pressure_percent": 7.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 71
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "b5e1fe0c699caa69b01c2122f7d0e0185fbffcda",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-16T22:54:46Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49925224969/job/153874746993",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-16T22:52:11Z",
+  "job_completed_at": "2026-12-16T22:57:24Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 313.0
+}
