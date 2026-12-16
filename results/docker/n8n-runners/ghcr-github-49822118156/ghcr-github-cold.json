@@ -1,0 +1,67 @@
+{
+  "adapter_command": "docker",
+  "case": "n8n-runners",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "cold",
+  "step": null,
+  "scope": "ghcr-github-49822118156",
+  "cache_scope": "ghcr-github-49822118156",
+  "cache_seeded": null,
+  "repo": "n8n-io/n8n",
+  "upstream_workflow": ".github/workflows/docker-build-push.yml",
+  "upstream_job": "build-and-push-docker",
+  "sha": "0976d925b91c0652f2fd774737d0cc3ae620f59b",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49822118156",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 95.505,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "disk_gb": 144,
+      "disk_free_gb": 74
+    },
+    "image_platform": "linux/amd64",
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-n8n-runners/docker-n8n-runners-ghcr-github-49822118156:0976d925b91c0652f2fd774737d0cc3ae620f59b",
+      "digest": "sha256:0e55394bb8546aa662bb9e17726b0c80554cdaee70a1288cb0dc07d4a5ff8157"
+    },
+    "buildx_builder": {
+      "name": "builder-0905c386-571a-47b8-a22a-64478eb1cfd0",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-0905c386-571a-47b8-a22a-64478eb1cfd00",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "21ec599865da1848c74421fe4596b8f6e775ce90",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-16T14:43:41Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49822118156/job/153508070207",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-16T14:39:53Z",
+  "job_completed_at": "2026-12-16T14:45:33Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 340.0
+}
