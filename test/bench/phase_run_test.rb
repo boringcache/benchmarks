@@ -19,6 +19,7 @@ class PhaseRunTest < Minitest::Test
     end
     assert_equal ["boringcache-demo-local-cold.boringcache.jsonl"], cold["evidence"]
     assert_equal({ "operation" => "cache_session_summary", "duration_ms" => 7 }, cold.dig("provider_reported", "cache_session_summary"))
+    assert_equal({ "seconds" => 6.06, "image_pull_seconds" => 4.909, "outcomes" => ["started"], "timed" => true }, cold["builder_setup"])
     assert_equal({ "boringcache" => "9.9.9" }, cold["versions"])
     refute cold.key?("upstream_job")
     refute cold.key?("product_env")
@@ -51,6 +52,7 @@ class PhaseRunTest < Minitest::Test
     assert_equal measured, row.fetch("activity")
     assert_equal true, row.fetch("passed")
     assert_equal 7, row.fetch("session_ms")
+    assert_equal({ "seconds" => 6.06, "timed" => true }, row.fetch("builder_setup"))
   end
 
   def test_records_the_declared_upstream_workflow_and_job

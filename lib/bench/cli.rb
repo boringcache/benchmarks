@@ -25,6 +25,7 @@ module Bench
         bin/bench tick [--dry-run] [--results DIR] [--work DIR]
     TEXT
     CLI_RELEASE = /\A(v\d+\.\d+\.\d+|vcli-canary-[0-9a-f]{9,40})\z/
+    BUILDER_SETUP_STEPS = { "buildx" => "__docker_setup-buildx-action" }.freeze
 
     def initialize(argv, catalog: Catalog.new, out: $stdout, now: Time.now.utc)
       @argv = argv.dup
@@ -326,7 +327,9 @@ module Bench
       def post_job_saves
         options = parse(defaults)
         repo = ENV.fetch("GITHUB_REPOSITORY") { raise Error, "post-job-saves needs GITHUB_REPOSITORY" }
-        pending = run_records(options[:run_id], options[:results]).select { |_, record, _, lane| !record["outcome"] && lane.post_job_save.any? && (!record.key?("post_job_save_seconds") || !record.key?("job_conclusion")) }
+        pending = run_records(options[:run_id], options[:results]).select do |_, record, kase, lane|
+          !record["outcome"] && (post_job_save_pending?(record, lane) || builder_setup_pending?(record, kase, lane))
+        end
         return 0 if pending.empty?
 
         jobs = run_jobs(repo, options[:run_id])
@@ -334,13 +337,40 @@ module Bench
           job = record_job(jobs, record, kase, lane) or next
           next unless job["conclusion"]
 
-          record["job_conclusion"] = job["conclusion"]
-          record["post_job_save_seconds"] ||= post_job_save_seconds(Bench.gh("api", "--allow-escape-sequences", "repos/#{repo}/actions/jobs/#{job["id"]}/logs"), lane.post_job_save)
-          record.delete("post_job_save_seconds") if record["post_job_save_seconds"].nil?
+          log = nil
+          job_log = -> { log ||= Bench.gh("api", "--allow-escape-sequences", "repos/#{repo}/actions/jobs/#{job["id"]}/logs") }
+          if post_job_save_pending?(record, lane)
+            record["job_conclusion"] = job["conclusion"]
+            record["post_job_save_seconds"] ||= post_job_save_seconds(job_log.call, lane.post_job_save)
+            record.delete("post_job_save_seconds") if record["post_job_save_seconds"].nil?
+          end
+          if builder_setup_pending?(record, kase, lane)
+            seconds = builder_setup_seconds(job_log.call, builder_setup_steps(kase, lane))
+            record["builder_setup"] = { "seconds" => seconds, "timed" => false } if seconds
+          end
           File.write(path, JSON.pretty_generate(record) + "\n")
-          @out.puts "#{record["adapter_command"]}/#{record["case"]} #{record["lane"]} #{record["runner"]}: job #{record["job_conclusion"]}, post-job save #{record.key?("post_job_save_seconds") ? "#{record["post_job_save_seconds"]}s" : "unmeasured"}"
+          @out.puts "#{record["adapter_command"]}/#{record["case"]} #{record["lane"]} #{record["runner"]}: #{post_job_summary(record, kase, lane)}"
         end
         0
+      end
+
+      def post_job_save_pending?(record, lane)
+        lane.post_job_save.any? && (!record.key?("post_job_save_seconds") || !record.key?("job_conclusion"))
+      end
+
+      def builder_setup_steps(kase, lane)
+        BUILDER_SETUP_STEPS.values_at(*kase.setups(lane)).compact
+      end
+
+      def builder_setup_pending?(record, kase, lane)
+        builder_setup_steps(kase, lane).any? && !record.key?("builder_setup")
+      end
+
+      def post_job_summary(record, kase, lane)
+        parts = []
+        parts << "job #{record["job_conclusion"]}, post-job save #{record.key?("post_job_save_seconds") ? "#{record["post_job_save_seconds"]}s" : "unmeasured"}" if lane.post_job_save.any?
+        parts << "builder setup #{record.key?("builder_setup") ? "#{record["builder_setup"]["seconds"]}s" : "unmeasured"}" if builder_setup_steps(kase, lane).any?
+        parts.join(", ")
       end
 
       def restored_keys
@@ -446,6 +476,17 @@ module Bench
           lane = kase&.tool&.lanes&.find { it.name == record["lane"] }
           [path, record, kase, lane] if lane
         end
+      end
+
+      def builder_setup_seconds(log, steps)
+        main = log.lines.take_while { !it.include?("Post job cleanup.") }
+        durations = main.filter_map do |line|
+          id, duration = line.match(/##\[end-action id=([^;\]]+);outcome=success;.*duration_ms=(\d+)/)&.captures
+          [id.split(".").last, duration.to_i] if id && steps.include?(id.split(".").last)
+        end
+        return unless (steps - durations.map(&:first)).empty?
+
+        (durations.sum(&:last) / 1000.0).round(3)
       end
 
       def post_job_save_seconds(log, saves)

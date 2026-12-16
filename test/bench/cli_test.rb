@@ -368,6 +368,50 @@ class CLITest < Minitest::Test
     refute JSON.parse(File.read(path)).key?("post_job_save_seconds")
   end
 
+  def test_post_job_saves_records_untimed_builder_setup_for_buildx_lanes
+    write "tools/demo/lanes/gha.toml", %(provider = "github-actions-cache"\nlevel = "base"\nactions_only = true\nrunners = ["github"]\nsetup = ["buildx"]\n)
+    write "job.log", <<~LOG
+      2026-12-16T14:45:58Z ##[start-action display=Run docker/setup-buildx-action@f87e;id=__self.__docker_setup-buildx-action]
+      2026-12-16T14:46:06Z ##[end-action id=__self.__docker_setup-buildx-action;outcome=success;conclusion=success;duration_ms=8322]
+      2026-12-16T14:46:06Z ##[end-action id=__self.__namespacelabs_nscloud-setup-buildx-action;outcome=skipped;conclusion=skipped;duration_ms=0]
+      2026-12-16T14:50:00Z Post job cleanup.
+      2026-12-16T14:50:19Z ##[end-action id=__f49f.__docker_setup-buildx-action;outcome=success;conclusion=success;duration_ms=16758]
+    LOG
+    write "bin/gh", <<~BASH
+      #!/usr/bin/env bash
+      echo "gh $*" >> "$STUB_LOG"
+      case "$*" in
+        *runs/42/jobs*) echo '{"id":7,"name":"warm: github 4c · gha","run_attempt":1,"conclusion":"success"}' ;;
+        *jobs/7/logs*) cat "#{File.join(@root, "job.log")}" ;;
+      esac
+    BASH
+    File.chmod(0o755, File.join(@root, "bin/gh"))
+    %w[gha boringcache-demo].each do |lane|
+      write "tmp/results/demo/app/#{lane}-github-42/#{lane}-github-warm.json", JSON.generate("adapter_command" => "demo", "case" => "app", "lane" => lane, "runner" => "github", "phase" => "warm", "seconds" => 48.7,
+                                                                                          "run_url" => "https://github.com/boringcache/benchmarks/actions/runs/42")
+    end
+    run = lambda do
+      with_fixture_env do
+        ENV["GITHUB_REPOSITORY"] = "boringcache/benchmarks"
+        Bench::CLI.new(%W[post-job-saves --run-id 42 --results #{@root}/tmp/results], catalog:, out: StringIO.new).call
+      ensure
+        ENV.delete("GITHUB_REPOSITORY")
+      end
+    end
+    run.call
+
+    gha = JSON.parse(File.read(File.join(@root, "tmp/results/demo/app/gha-github-42/gha-github-warm.json")))
+    assert_equal({ "seconds" => 8.322, "timed" => false }, gha["builder_setup"])
+    assert_equal 48.7, gha["seconds"]
+    refute gha.key?("job_conclusion")
+    refute gha.key?("post_job_save_seconds")
+    refute JSON.parse(File.read(File.join(@root, "tmp/results/demo/app/boringcache-demo-github-42/boringcache-demo-github-warm.json"))).key?("builder_setup")
+    calls = File.readlines(File.join(@root, "stub.log")).size
+
+    run.call
+    assert_equal calls, File.readlines(File.join(@root, "stub.log")).size
+  end
+
   def test_restored_keys_recovers_only_cache_dance_restores_the_job_log_proves
     write "tools/demo/lanes/gha.toml", %(provider = "github-actions-cache"\nlevel = "base"\nactions_only = true\nrunners = ["github"]\nsetup = ["cache-dance"]\npost_job_save = ["dance-cache"]\n)
     write "restored.log", <<~LOG

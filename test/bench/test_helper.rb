@@ -9,6 +9,7 @@ module BenchFixture
     tool="$1"; shift
     echo "$tool $*" >> "$STUB_LOG"
     echo '{"operation":"cache_blob_read"}' > "$BORINGCACHE_OBSERVABILITY_JSONL_PATH"
+    echo '{"operation":"managed_buildkit_startup","duration_ms":6060,"lifecycle":{"image_pull_ms":4909,"outcome":"started"}}' >> "$BORINGCACHE_OBSERVABILITY_JSONL_PATH"
     echo '{"operation":"cache_session_summary","duration_ms":7}' >> "$BORINGCACHE_OBSERVABILITY_JSONL_PATH"
     echo boringcache > upstream/out.txt
   BASH

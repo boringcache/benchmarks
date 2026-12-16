@@ -300,7 +300,12 @@ A preflight run (`<tool> - <project> (preflight)`) runs lane setup, credential c
 
 The collect job runs on main and branches. It keeps measured phase times and
 adds job status, job URLs, queue and assigned-job times where available, and
-logged post-job save durations. When a terminal job supplies no measurement,
+logged post-job save durations. For lanes with the `buildx` setup it records
+the logged `docker/setup-buildx-action` duration as `builder_setup` with
+`timed: false`, because that step runs before the timer. BoringCache records
+take `builder_setup` from the CLI's managed BuildKit startup event, with
+`timed: true`, because the CLI starts its builder inside the timer. Timed
+medians are unchanged; reports show the builder setup median beside them. When a terminal job supplies no measurement,
 the collector records its outcome as `timeout`, `cancelled`, `setup_failure`,
 or `no_result`. These entries omit phase time and cannot seed a benchmark
 comparison. Measurement rows group by the recorded RAM and total disk

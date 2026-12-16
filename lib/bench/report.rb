@@ -1,7 +1,7 @@
 module Bench
   class Report
     KEY = %w[adapter_command case lane level runner phase step sha boringcache attempt cache_seeded cache_save_timing machine cpu cores memory_mb disk_gb].freeze
-    COLUMNS = %w[Tool Case Lane Level Runner Phase Step Commit CLI Attempt From\ fresh\ run Save Machine CPU Cores Memory\ MiB Disk\ GiB Samples Failed Outcomes Seed\ failed Timed\ median\ s Timed\ min\ s Timed\ max\ s Cache\ API\ errors].freeze
+    COLUMNS = %w[Tool Case Lane Level Runner Phase Step Commit CLI Attempt From\ fresh\ run Save Machine CPU Cores Memory\ MiB Disk\ GiB Samples Failed Outcomes Seed\ failed Timed\ median\ s Timed\ min\ s Timed\ max\ s Builder\ setup\ median\ s Cache\ API\ errors].freeze
     MATCHED = %w[adapter_command case runner series boringcache steps first_step last_step lane level machine median_seconds min_seconds max_seconds cache_api_error_steps].freeze
     MATCHED_COLUMNS = %w[Tool Case Runner Series CLI Steps First\ step Last\ step Lane Level Machine Timed\ median\ s Timed\ min\ s Timed\ max\ s Steps\ with\ cache\ API\ errors].freeze
     READ_ONLY = %w[adapter_command case lane level machine reads boringcache steps first_step last_step median_seconds source_median_seconds cache_api_error_steps].freeze
@@ -67,7 +67,7 @@ module Bench
         row.merge("sha" => row["sha"]&.slice(0, 12)).values_at(*KEY).map { it.nil? ? "-" : it } +
           row.values_at("samples", "failed") + [row["outcomes"].empty? ? "-" : row["outcomes"].map { |status, count| "#{status} (#{count})" }.join(", ")] +
           row.values_at("seed_failed", "median_seconds", "min_seconds", "max_seconds").map { it.nil? ? "unmeasured" : it } +
-          [row["cache_api_errors"] || "-"]
+          [builder_setup_cell(row), row["cache_api_errors"] || "-"]
       end
       matched_table = matched.map { |row| row.values_at(*MATCHED).map { it.nil? ? "-" : it } }
       read_only_table = read_only.map { |row| row.values_at(*READ_ONLY).map { it.nil? ? "-" : it } }
@@ -161,9 +161,23 @@ module Bench
           "median_seconds" => median(seconds),
           "min_seconds" => seconds.first,
           "max_seconds" => seconds.last,
+          **builder_setup(group.select { passed?(it) }),
           "cache_api_errors" => group.filter_map { cache_api_errors(it) }.then { it.empty? ? nil : it.sum },
           "run_urls" => group.filter_map { it["run_url"] }.uniq
         )
+      end
+
+      def builder_setup(records)
+        setups = records.filter_map { it["builder_setup"] }
+        return {} if setups.empty?
+
+        { "builder_setup_median_seconds" => median(setups.map { it["seconds"] }.sort), "builder_setup_timed" => setups.all? { it["timed"] } }
+      end
+
+      def builder_setup_cell(row)
+        return "-" unless row["builder_setup_median_seconds"]
+
+        "#{row["builder_setup_median_seconds"]} (#{row["builder_setup_timed"] ? "inside timer" : "before timer"})"
       end
 
       def cache_api_errors(record)
