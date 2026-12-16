@@ -1,0 +1,71 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 0,
+  "scope": "gha-plus-github-arm-rolling-2",
+  "cache_scope": "gha-plus-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "73d408d6e3caca2b5294de229c93612d5250f186",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49790078445",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 1437.06,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "disk_gb": 144,
+      "disk_free_gb": 72
+    },
+    "image_platform": "linux/arm64",
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-posthog/docker-posthog-gha-plus-github-arm-rolling-2:73d408d6e3caca2b5294de229c93612d5250f186",
+      "digest": "sha256:6fe972f5ef62634f292808ec0bcd61ef852d89b19f70e11336311d155913e6b1"
+    },
+    "buildx_builder": {
+      "name": "builder-9a11686d-b624-46a2-8316-0e9463e7e501",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-9a11686d-b624-46a2-8316-0e9463e7e5010",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "32d2f4073f14d944023c0f23b4d9cc3416259b33",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-16T11:54:06Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49790078445/job/153395841191",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-16T11:53:13Z",
+  "job_completed_at": "2026-12-16T12:25:35Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 1942.0,
+  "post_job_save_seconds": 373.275
+}
