@@ -1,8 +1,13 @@
 repo = "discourse/discourse_docker"
 branch = "main"
 start_sha = "8d705a91866c320592ce851f30895ddb4c3e85fe"
+rolling_series = 2
+setup = ["ghcr"]
 directory = "upstream/image"
-check = "docker image inspect local_discourse/discourse_test:release"
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare discourse',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "github-arm", "local"]

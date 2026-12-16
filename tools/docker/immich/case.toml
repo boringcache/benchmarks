@@ -1,7 +1,12 @@
 repo = "immich-app/immich"
 branch = "main"
 start_sha = "a3c8b359f2fdc47699f1530215a23fe8bd34c454"
-check = "docker image inspect immich-server-benchmark:local"
+rolling_series = 2
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare immich',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "github-arm", "local"]

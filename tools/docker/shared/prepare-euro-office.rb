@@ -27,8 +27,7 @@ output, status = Open3.capture2(
   "--file", "overlay/version.json",
   "--set=*.context=upstream",
   "--set=*.tags=",
-  "--set=standalone.tags=euro-office-benchmark:local",
-  "--set=standalone.output=type=docker",
+  "--set=standalone.output=type=registry",
   "--print", "standalone",
 )
 abort "Cannot resolve standalone Bake targets" unless status.success?

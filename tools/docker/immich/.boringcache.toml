@@ -14,6 +14,8 @@ command = [
   "--build-arg", "BUILD_SOURCE_COMMIT=a3c8b359f2fdc47699f1530215a23fe8bd34c454",
   "--build-arg", "DEVICE=cpu",
   "--tag", "immich-server-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

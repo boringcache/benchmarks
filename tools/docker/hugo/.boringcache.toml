@@ -12,6 +12,7 @@ command = [
   "--provenance", "false",
   "--sbom", "false",
   "--tag", "hugo-benchmark:local",
-  "--load",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

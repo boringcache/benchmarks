@@ -12,6 +12,8 @@ command = [
   "--file", "overlay/llama-cpp-ccache.Dockerfile",
   "--target", "server",
   "--tag", "llama-cpp-server-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

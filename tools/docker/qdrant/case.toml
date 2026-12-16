@@ -1,7 +1,12 @@
 repo = "qdrant/qdrant"
 branch = "dev"
 start_sha = "1dd962aa15cad888b88220b3cb1da125252ab006"
-check = "docker image inspect qdrant/qdrant:e2e-tests"
+rolling_series = 2
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare qdrant',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "local"]

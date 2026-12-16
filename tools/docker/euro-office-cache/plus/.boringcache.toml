@@ -9,6 +9,9 @@ tool-cache = ["ccache:euro-office-cache-ccache"]
 mount-cache = true
 command = [
   "docker", "buildx", "bake",
-  "--file", "overlay/build.json",
   "standalone",
+  "--file", "overlay/build.json",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
 ]

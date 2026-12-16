@@ -9,6 +9,8 @@ command = [
   "docker", "buildx", "build",
   "--file", "upstream/web/Dockerfile",
   "--tag", "langfuse-web-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

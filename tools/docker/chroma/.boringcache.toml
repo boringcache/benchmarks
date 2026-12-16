@@ -11,6 +11,8 @@ command = [
   "--target", "cli",
   "--build-arg", "RELEASE_MODE=1",
   "--tag", "chroma-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

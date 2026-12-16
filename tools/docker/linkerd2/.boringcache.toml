@@ -10,6 +10,8 @@ command = [
   "--file", "upstream/web/Dockerfile",
   "--build-arg", "LINKERD_VERSION=git-8f398ed9",
   "--tag", "linkerd2-web-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

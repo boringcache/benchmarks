@@ -244,12 +244,13 @@ class EuroOfficePreparationTest < Minitest::Test
         definition = { "target" => {
           "core" => { "context" => "upstream", "dockerfile" => "core/.docker/core.bake.Dockerfile", "args" => { "BUILD_ROOT" => "/package" }, "cache-from" => [{ "type" => "local", "src" => ".cache/core" }], "cache-to" => [{ "type" => "local", "dest" => ".cache/core" }] },
           "core-wasm" => { "context" => "upstream", "dockerfile" => "core/.docker/core-wasm.bake.Dockerfile", "args" => { "CACHE_BUST" => "2" } },
-          "standalone" => { "context" => "upstream", "contexts" => { "core" => "target:core" }, "tags" => ["euro-office-benchmark:local"], "output" => [{ "type" => "docker" }], "cache-from" => [{ "type" => "local", "src" => ".cache/docs" }] },
+          "standalone" => { "context" => "upstream", "contexts" => { "core" => "target:core" }, "output" => [{ "type" => "registry" }], "cache-from" => [{ "type" => "local", "src" => ".cache/docs" }] },
         } }
         File.write(File.join(dir, "bin/git"), "#!/bin/sh\nprintf '2026-11-03\\n'\n")
         File.write(File.join(dir, "bin/docker"), <<~RUBY)
           #!#{RbConfig.ruby}
           abort "Expected Bake inspection" unless ARGV[0, 2] == %w[buildx bake] && ARGV.include?("--print")
+          abort "Expected registry output" unless ARGV.include?("--set=standalone.output=type=registry")
           exit 1 unless #{resolve}
           puts #{JSON.generate(definition).inspect}
         RUBY

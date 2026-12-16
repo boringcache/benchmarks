@@ -10,6 +10,8 @@ command = [
   "docker", "buildx", "build",
   "--file", "upstream/Dockerfile.standalone-infisical",
   "--tag", "infisical-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

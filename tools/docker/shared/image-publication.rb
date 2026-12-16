@@ -1,3 +1,4 @@
+require "etc"
 require "fileutils"
 require "json"
 require "open3"
@@ -18,10 +19,24 @@ module DockerImagePublication
     image = "ghcr.io/#{repository}-#{package}/#{scope}:#{revision}"
     plan = TomlRB.load_file(".boringcache.toml")
     command = plan.fetch("adapters").fetch("docker").fetch("command")
-    index = command.index("--tag") or raise "The build has no image tag"
     raise "The build must push its output image" unless command.include?("--push") && !command.include?("--load")
 
-    command[index + 1] = image
+    FileUtils.mkdir_p("overlay")
+    if command[2] == "bake"
+      targets = command.drop(3).take_while { !it.start_with?("-") }
+      raise "No Bake outputs specified" if targets.empty?
+      tags = targets.to_h do |target|
+        raise "Invalid Bake target" unless target.match?(/\A[a-z0-9-]+\z/)
+        tag = targets.one? ? image : "#{image}-#{target}"
+        command << "--set=#{target}.tags=#{tag}"
+        [target, tag]
+      end
+      File.write("overlay/bake-images.json", JSON.generate(tags))
+    else
+      index = command.index("--tag") or raise "The build has no image tag"
+      command[index + 1] = image
+      File.write("overlay/image.txt", image + "\n")
+    end
     args = revision_args.flat_map do |entry|
       name, field = entry.split("=", 2)
       raise "Invalid revision build argument" unless name.match?(/\A[A-Z][A-Z0-9_]*\z/)
@@ -39,23 +54,38 @@ module DockerImagePublication
     end
     command.insert(command.length - 1, *args)
     File.write(".boringcache.toml", TomlRB.dump(plan))
-    FileUtils.mkdir_p("overlay")
-    File.write("overlay/image.txt", image + "\n")
   end
 
   def self.image_tag
     File.read("overlay/image.txt").strip
   end
 
-  def self.image_reference(image = image_tag)
-    digest = JSON.parse(File.read("overlay/image-metadata.json")).fetch("containerimage.digest")
+  def self.image_reference(image = image_tag, metadata = JSON.parse(File.read("overlay/image-metadata.json")))
+    digest = metadata.fetch("containerimage.digest")
     raise "Invalid published image digest" unless digest.match?(/\Asha256:[0-9a-f]{64}\z/)
 
     "#{image.split(":").first}@#{digest}"
   end
 
   def self.verify(platform)
-    reference = image_reference
+    if platform == "native"
+      arch = { "x86_64" => "amd64", "aarch64" => "arm64", "arm64" => "arm64" }.fetch(Etc.uname[:machine])
+      platform = "linux/#{arch}"
+    end
+    references = if File.file?("overlay/bake-images.json")
+      metadata = JSON.parse(File.read("overlay/image-metadata.json"))
+      JSON.parse(File.read("overlay/bake-images.json")).map do |target, tag|
+        image_reference(tag, metadata.fetch(target))
+      end
+    else
+      [image_reference]
+    end
+    references.each { verify_reference(it, platform) }
+    File.write("overlay/image-reference.txt", references.first + "\n") if references.one?
+    File.write("overlay/image-platform.txt", platform + "\n")
+  end
+
+  def self.verify_reference(reference, platform)
     output, status = Open3.capture2("docker", "buildx", "imagetools", "inspect", "--format", "{{json .Image}}", reference)
     raise "Could not inspect the published image" unless status.success?
 

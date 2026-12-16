@@ -334,12 +334,20 @@ module Bench
 
         metadata = command.each_cons(2).find { |flag, _| flag == "--metadata-file" }&.last
         tag = command.each_cons(2).find { |flag, _| %w[--tag -t].include?(flag) }&.last
-        return unless metadata && tag
+        return unless metadata
 
         path = File.expand_path(metadata, build_dir)
         return unless File.file?(path)
 
-        { "tag" => tag, "digest" => JSON.parse(File.read(path)).fetch("containerimage.digest") }
+        result = JSON.parse(File.read(path))
+        return { "tag" => tag, "digest" => result.fetch("containerimage.digest") } if tag
+
+        targets = File.join(workspace.dir, "overlay/bake-images.json")
+        return unless File.file?(targets)
+
+        { "targets" => JSON.parse(File.read(targets)).to_h do |target, image|
+          [target, { "tag" => image, "digest" => result.fetch(target).fetch("containerimage.digest") }]
+        end }
       rescue JSON::ParserError, KeyError
         nil
       end
@@ -383,6 +391,8 @@ module Bench
       end
 
       def image_platform
+        path = File.join(workspace.dir, "overlay/image-platform.txt")
+        return File.read(path).strip if File.file?(path)
         tag = adapter.fetch("command").each_cons(2).find { |flag, _| %w[--tag -t].include?(flag) }&.last
         return unless tag
 

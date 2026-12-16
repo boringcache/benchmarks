@@ -7,6 +7,9 @@ no-git = true
 metadata-hints = ["benchmark=euro-office", "upstream-job=standalone"]
 command = [
   "docker", "buildx", "bake",
-  "--file", "overlay/build.json",
   "standalone",
+  "--file", "overlay/build.json",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
 ]

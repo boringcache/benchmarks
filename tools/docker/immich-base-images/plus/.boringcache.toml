@@ -12,6 +12,8 @@ command = [
   "--file", "overlay/server.Dockerfile",
   "--target", "libvips",
   "--tag", "immich-base-images-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream/server",
 ]

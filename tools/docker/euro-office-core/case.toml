@@ -2,11 +2,14 @@ project = "euro-office"
 repo = "Euro-Office/DocumentServer"
 branch = "main"
 start_sha = "17072307716b1ab0396f857f396c82f6d1b62293"
+rolling_series = 2
+setup = ["ghcr"]
 prepare = [
-  "git -C upstream submodule update --init --depth 1 core",
-  "ruby overlay/prepare.rb",
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare euro-office-core',
+  'git -C upstream submodule update --init --depth 1 core',
+  'ruby overlay/prepare.rb',
 ]
-check = "docker run --rm --network none --entrypoint sh euro-office-core-benchmark:local -c 'test -x /package/bin/x2t && test -x /package/tools/allfontsgen'"
+check = "ruby \"$BENCH_ROOT/tools/docker/shared/image-publication.rb\" check native && image=$(cat overlay/image-reference.txt) && docker run --rm --network none --entrypoint sh \"$image\" -c 'test -x /package/bin/x2t && test -x /package/tools/allfontsgen'"
 
 [runs]
 boringcache-docker = ["github"]

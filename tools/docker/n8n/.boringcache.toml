@@ -11,6 +11,7 @@ command = [
   "--provenance", "false",
   "--sbom", "false",
   "--tag", "n8n-benchmark:local",
-  "--load",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

@@ -11,6 +11,8 @@ command = [
   "--target", "semgrep-cli",
   "--build-arg", "VCS_REF_HEAD_NAME=develop",
   "--tag", "semgrep-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

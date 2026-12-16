@@ -1,8 +1,13 @@
 repo = "mastodon/mastodon"
 branch = "main"
 start_sha = "9b97c67be3c67e992c184167bd7425502aad12da"
-prepare = ["bash \"$BENCH_ROOT/tools/docker/mastodon/prepare.sh\""]
-check = "docker image inspect mastodon-server-benchmark:local"
+rolling_series = 2
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare mastodon',
+  'bash "$BENCH_ROOT/tools/docker/mastodon/prepare.sh"',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "github-arm", "local"]

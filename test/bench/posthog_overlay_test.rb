@@ -1,6 +1,8 @@
 require_relative "test_helper"
 
 class PosthogOverlayTest < Minitest::Test
+  include BenchFixture
+
   SOURCE = <<~'DOCKERFILE'
     FROM node:24 AS frontend-build
     COPY packages/agent/packages/agent-contracts/src/ packages/agent/packages/agent-contracts/src/
@@ -19,16 +21,12 @@ class PosthogOverlayTest < Minitest::Test
   DOCKERFILE
 
   def setup
-    @dir = Dir.mktmpdir("posthog-overlay")
-    @root = File.expand_path("../..", __dir__)
-    @case_dir = File.join(@root, "tools/docker/posthog")
-    @patch = File.join(@root, "tools/docker/shared/posthog/cache.patch")
-    FileUtils.mkdir_p(File.join(@dir, "upstream"))
+    super
+    @dir = @root
+    @case_dir = File.join(Bench::ROOT, "tools/docker/posthog")
+    @patch = File.join(Bench::ROOT, "tools/docker/shared/posthog/cache.patch")
+    FileUtils.cp(File.join(@case_dir, ".boringcache.toml"), @dir)
     File.write(File.join(@dir, "upstream/Dockerfile"), SOURCE)
-  end
-
-  def teardown
-    FileUtils.rm_rf(@dir)
   end
 
   def test_preparation_preserves_upstream_changes_and_adds_only_cache_wiring
@@ -83,6 +81,7 @@ class PosthogOverlayTest < Minitest::Test
   private
     def prepare
       commands = TomlRB.load_file(File.join(@case_dir, "case.toml")).fetch("prepare")
-      Open3.capture2e({ "RUNNER_ENVIRONMENT" => nil, "BENCH_ROOT" => @root }, "bash", "-ec", commands.join("\n"), chdir: @dir)
+      env = { "RUNNER_ENVIRONMENT" => nil, "BENCH_ROOT" => Bench::ROOT, "GITHUB_REPOSITORY" => "example/benchmarks", "BENCH_SCOPE" => "posthog-test" }
+      Open3.capture2e(env, "bash", "-ec", commands.join("\n"), chdir: @dir)
     end
 end

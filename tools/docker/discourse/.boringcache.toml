@@ -9,9 +9,14 @@ metadata-hints = ["benchmark=discourse", "upstream-job=base", "arch=amd64"]
 command = [
   "docker", "buildx", "bake",
   "base-runtime-deps",
-  "base-slim",
-  "base-web-only",
-  "base-release",
+  "base-slim-main",
+  "base-slim-stable",
+  "base-web-only-main",
+  "base-web-only-stable",
+  "base-release-main",
+  "base-release-stable",
   "test-release",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "../../overlay/image-metadata.json",
+  "--push",
 ]

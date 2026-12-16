@@ -1,8 +1,13 @@
 repo = "speakeasy-api/gram"
 branch = "main"
 start_sha = "2f2e8c27cfa973101fe639618aa2a3d623f2c4b7"
+rolling_series = 2
+setup = ["ghcr"]
 rolling_stride = 10
-check = "docker image inspect gram-code-runner:test"
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare gram',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "local"]

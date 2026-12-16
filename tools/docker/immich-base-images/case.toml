@@ -2,8 +2,13 @@ project = "immich"
 repo = "immich-app/base-images"
 branch = "main"
 start_sha = "71fbae519f9a62bfd13977f6d3f3d046c89bfe11"
-prepare = ["bash \"$BENCH_ROOT/tools/docker/shared/stage-ccache-binary.sh\" upstream/server"]
-check = "docker image inspect immich-base-images-benchmark:local"
+rolling_series = 2
+setup = ["ghcr"]
+prepare = [
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare immich-base-images',
+  'bash "$BENCH_ROOT/tools/docker/shared/stage-ccache-binary.sh" upstream/server',
+]
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github", "github-arm", "local"]

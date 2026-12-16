@@ -10,6 +10,8 @@ command = [
   "--file", "upstream/Dockerfile",
   "--build-arg", "HERMES_BOT_DESKTOP=0",
   "--tag", "hermes-slim-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

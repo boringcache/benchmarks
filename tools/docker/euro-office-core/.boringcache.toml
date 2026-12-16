@@ -11,6 +11,8 @@ command = [
   "--target", "core",
   "--build-arg", "BUILD_ROOT=/package",
   "--tag", "euro-office-core-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

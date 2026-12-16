@@ -11,5 +11,6 @@ command = [
   "--build-arg", "RUST_VERSION=1.88.0",
   "--provenance", "false",
   "--tag", "opensovd-benchmark:local",
-  "--load", "upstream",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push", "upstream",
 ]

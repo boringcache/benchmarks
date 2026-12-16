@@ -190,6 +190,26 @@ adds the resolved arguments to the run's plan command, so every lane builds
 the same images. It stops if the target builds a different Dockerfile or the
 plan already sets one of its arguments.
 
+## Docker image output
+
+Every Docker case pushes its output to GHCR during the timed build. The
+cache provider still controls cache reads and writes. For example, a warm
+build reads the cache and pushes its image without updating the cache.
+Each image tag includes the upstream revision. Its repository path includes
+the benchmark case and cache scope. Local Docker runs also publish images.
+Set `GITHUB_REPOSITORY` to your own lowercase `owner/repository` and sign in
+to `ghcr.io` with permission to publish packages before running them.
+
+After timing, the harness checks the published digest and platform.
+Discourse checks all eight Bake outputs. Euro-Office publishes only the
+standalone Bake target for its full image builds. Runtime checks use the
+published image by digest. The separate PostHog registry comparison pulls
+the verified image before preparing its source archive.
+
+Cases that previously loaded images start new rolling series. Compare
+timings within a series. The main n8n image starts series 2 at
+`9ad0dc5e2f02`.
+
 ## Adding
 
 The Euro-Office Docker cases start at DocumentServer

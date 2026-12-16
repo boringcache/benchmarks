@@ -10,6 +10,7 @@ command = [
   "--file", "upstream/Dockerfile",
   "--provenance", "false",
   "--tag", "posthog-benchmark:local",
-  "--load",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

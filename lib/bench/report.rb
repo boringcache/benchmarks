@@ -172,7 +172,11 @@ module Bench
             by_lane = at_step.select { matchable?(it) }.group_by { it["lane"] }.transform_values { |tries| tries.min_by { it["attempt"].to_i } }.slice(*lanes)
             next unless lanes.size >= 2 && lanes.all? { by_lane.key?(it) }
             next unless by_lane.values.map { it["sha"] }.uniq.size == 1
-            registries = by_lane.values.filter_map { it.dig("observed", "image_publication", "tag")&.split("/", 2)&.first }
+            registries = by_lane.values.flat_map do |record|
+              publication = record.dig("observed", "image_publication") || {}
+              images = publication.fetch("targets", {}).values
+              [publication, *images].filter_map { it["tag"]&.split("/", 2)&.first }
+            end
             next if registries.uniq.size > 1
 
             cli = by_lane.values.filter_map { cli(it) }.uniq.sort.join(", ")

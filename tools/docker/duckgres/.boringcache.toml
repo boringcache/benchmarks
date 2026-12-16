@@ -12,6 +12,8 @@ command = [
   "--build-arg", "COMMIT=fe14612b9384f7b739263c44cb614495713bf012",
   "--build-arg", "BUILD_TAGS=kubernetes",
   "--tag", "duckgres-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

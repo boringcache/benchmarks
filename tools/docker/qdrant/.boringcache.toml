@@ -10,7 +10,9 @@ command = [
   "--file", "upstream/Dockerfile",
   "--build-arg", "PROFILE=ci",
   "--build-arg", "FEATURES=data-consistency-check,staging",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "--tag", "qdrant/qdrant:e2e-tests",
   "upstream",
 ]

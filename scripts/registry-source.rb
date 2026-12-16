@@ -48,5 +48,8 @@ end
 if $PROGRAM_NAME == __FILE__
   commit, status = Open3.capture2("git", "-C", File.join(ENV.fetch("BENCH_DIR"), "upstream"), "rev-parse", "HEAD")
   raise "PostHog source commit lookup failed" unless status.success?
+  reference = File.read(File.join(ENV.fetch("BENCH_DIR"), "overlay/image-reference.txt")).strip
+  raise "PostHog image pull failed" unless system("docker", "pull", reference)
+  raise "PostHog image tag failed" unless system("docker", "tag", reference, RegistrySource::IMAGE)
   RegistrySource.export(ARGV.fetch(0), commit: commit.strip, run_id: ENV.fetch("GITHUB_RUN_ID"))
 end

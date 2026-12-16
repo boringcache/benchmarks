@@ -18,7 +18,7 @@ class BakeBuildArgsTest < Minitest::Test
       assert status.success?, output
       assert_equal ["docker", "buildx", "build", "--file", "upstream/docker/images/n8n/Dockerfile",
                     "--build-arg", "BUILDER_IMAGE=node:26.13.0-alpine3.24@sha256:aa", "--build-arg", "RUNTIME_IMAGE=n8nio/base:26.13.0@sha256:bb",
-                    "--tag", "n8n-benchmark:local", "--load", "upstream"], command
+                    "--tag", "n8n-benchmark:local", "--push", "upstream"], command
     end
   end
 
@@ -50,7 +50,7 @@ class BakeBuildArgsTest < Minitest::Test
     def run_script(args: {}, resolve: true, dockerfile: "docker/images/n8n/Dockerfile", planned: [])
       Dir.mktmpdir("bake-args") do |dir|
         FileUtils.mkdir_p(File.join(dir, "bin"))
-        command = ["docker", "buildx", "build", "--file", "upstream/docker/images/n8n/Dockerfile", *planned, "--tag", "n8n-benchmark:local", "--load", "upstream"]
+        command = ["docker", "buildx", "build", "--file", "upstream/docker/images/n8n/Dockerfile", *planned, "--tag", "n8n-benchmark:local", "--push", "upstream"]
         File.write(File.join(dir, ".boringcache.toml"), TomlRB.dump("adapters" => { "docker" => { "tag" => "n8n-docker", "command" => command } }))
         definition = { "target" => { "n8n" => { "context" => ".", "dockerfile" => dockerfile, "args" => args } } }
         File.write(File.join(dir, "bin/docker"), <<~RUBY)

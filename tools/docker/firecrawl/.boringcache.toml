@@ -9,6 +9,8 @@ command = [
   "docker", "buildx", "build",
   "--file", "upstream/apps/api/Dockerfile",
   "--tag", "firecrawl-api-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream/apps/api",
 ]

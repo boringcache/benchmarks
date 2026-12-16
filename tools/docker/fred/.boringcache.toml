@@ -10,6 +10,8 @@ command = [
   "--file", "upstream/apps/knowledge-flow-backend/dockerfiles/Dockerfile-prod",
   "--build-arg", "PRODUCTION_FASTAPI_DOCS_ENABLED=false",
   "--tag", "fred-knowledge-flow-backend-benchmark:local",
-  "--load",
+  "--provenance", "false",
+  "--metadata-file", "overlay/image-metadata.json",
+  "--push",
   "upstream",
 ]

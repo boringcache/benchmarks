@@ -1,12 +1,15 @@
 repo = "ggml-org/llama.cpp"
 branch = "master"
 start_sha = "f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7"
+rolling_series = 2
+setup = ["ghcr"]
 rolling_stride = 5
 prepare = [
-  "df -h / && if [ -d /usr/local/lib/android ]; then sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL; fi && df -h /",
-  "ruby overlay/prepare.rb",
+  'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" prepare llama-cpp',
+  'df -h / && if [ -d /usr/local/lib/android ]; then sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL; fi && df -h /',
+  'ruby overlay/prepare.rb',
 ]
-check = "docker image inspect llama-cpp-server-benchmark:local"
+check = 'ruby "$BENCH_ROOT/tools/docker/shared/image-publication.rb" check native'
 
 [runs]
 boringcache-docker = ["github"]
