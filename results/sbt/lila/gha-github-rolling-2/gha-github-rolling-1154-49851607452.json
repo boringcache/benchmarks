@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1154,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "3aaef3f7d00445fe99238ddf616318cd96fc1a23",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49851607452",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1153",
+  "cache_restore_tracked": true,
+  "seconds": 123.831,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 123831,
+        "cpu_busy_percent": 74.0,
+        "cpu_iowait_percent": 0.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.1,
+        "disk_write_iops": 327.9,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 25.3,
+        "disk_busy_percent": 6.2,
+        "disk_mean_in_flight": 3.3,
+        "cpu_pressure_percent": 29.9,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 1.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "e1b0e07178c3f08f5cf230afd61395fef9ddc743",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-16T16:54:16Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49851607452/job/153613026788",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-16T16:53:22Z",
+  "job_completed_at": "2026-12-16T16:56:25Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 183.0
+}
