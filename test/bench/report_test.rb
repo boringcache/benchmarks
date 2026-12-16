@@ -1,6 +1,37 @@
 require_relative "test_helper"
 
 class ReportTest < Minitest::Test
+  def test_cache_comparisons_match_the_same_attempt_and_weight_revisions_equally
+    pair = lambda do |sha, run, seconds|
+      base = { "case" => "app", "adapter_command" => "docker", "lane" => "boringcache-docker", "level" => "base",
+               "phase" => "rolling", "step" => 1, "attempt" => 1, "run_urls" => [run], "sha" => sha, "runner" => "github",
+               "machine" => "github 4c", "cpu" => "cpu", "cores" => 4, "samples" => 1, "boringcache" => "1.0",
+               "failed" => 0, "seed_failed" => 0, "median_seconds" => 10 }
+      [base, base.merge("level" => "plus", "lane" => "boringcache-docker-plus", "median_seconds" => seconds)]
+    end
+    records = pair.call("a", "1", 5) + pair.call("a", "2", 5) + pair.call("b", "3", 15) + pair.call("c", "4", 1)
+    records.last["failed"] = 1
+    %w[cpu sha step runner cache_seeded attempt memory_mb].each_with_index do |field, index|
+      mismatch = pair.call("other", "m#{index}", 2)
+      mismatch.last[field] = 2
+      records.concat(mismatch)
+    end
+    summary = Bench::CacheComparisons.new(records).summaries.fetch(0)
+    assert_equal [4, 3, 2, 1, 1, 1.0], summary.values_at("paired_attempts", "timed_pairs", "timed_revisions", "plus_failed", "plus_faster_revisions", "median_plus_over_base")
+  end
+
+  def test_observations_preserve_individual_successes_and_failures
+    record "ok.json", seconds: 11.0
+    record "bad.json", seconds: 8.0, exit_status: 1
+    Dir.mktmpdir do |out|
+      Bench::Report.new(@dir).write(out)
+      rows = File.readlines(File.join(out, "observations.jsonl")).map { JSON.parse(it) }.sort_by { it["timed_seconds"] }
+      assert_equal [false, true], rows.map { it["passed"] }
+      assert_equal [8, 11], rows.map { it["timed_seconds"] }
+      assert_equal "AMD EPYC 7763", rows.first.dig("host", "cpu")
+    end
+  end
+
   def test_latest_failure_is_visible_when_only_older_steps_are_comparable
     %w[boringcache-docker gha].each do |lane|
       (0..2).each do |step|

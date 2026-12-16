@@ -24,8 +24,16 @@ module Bench
 
     def write(out_dir)
       FileUtils.mkdir_p(out_dir)
-      File.write(File.join(out_dir, "results.json"), JSON.generate("rows" => rows, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
+      measurements = rows
+      File.write(File.join(out_dir, "results.json"), JSON.generate("rows" => measurements, "cache_comparisons" => CacheComparisons.new(measurements).summaries, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
       File.write(File.join(out_dir, "report.md"), markdown)
+      File.open(File.join(out_dir, "observations.jsonl"), "w") do |file|
+        records.each do |record|
+          observation = Observation.new(record).to_h
+          file.puts JSON.generate(observation.merge("passed" => passed?(record), "seed_ok" => seeded?(record),
+            "cache_save_timing" => save_timing(record)))
+        end
+      end
     end
 
     def matched

@@ -12,12 +12,45 @@ class PhaseRunTest < Minitest::Test
     cold = record("boringcache-demo-local-r1", "boringcache-demo-local-cold")
     assert_equal({ "exit_status" => 0, "output_ok" => true, "sha" => @upstream_sha, "provider" => "boringcache" },
                  cold.slice("exit_status", "output_ok", "sha", "provider"))
+    if File.readable?("/proc/stat") && RUBY_PLATFORM.include?("linux")
+      activity = cold.dig("observed", "machine", "activity")
+      assert_equal "host", activity.fetch("scope")
+      assert_operator activity.fetch("interval_ms"), :>, 0
+    end
     assert_equal ["boringcache-demo-local-cold.boringcache.jsonl"], cold["evidence"]
     assert_equal({ "operation" => "cache_session_summary", "duration_ms" => 7 }, cold.dig("provider_reported", "cache_session_summary"))
     assert_equal({ "boringcache" => "9.9.9" }, cold["versions"])
     refute cold.key?("upstream_job")
     refute cold.key?("product_env")
     refute cold.key?("plan_settings")
+  end
+
+  def test_host_activity_survives_separate_steps_and_the_report
+    start = { "cpu" => [0] * 8, "pressure" => { "memory" => 0 }, "disks" => { "sda" => [0] * 6 } }
+    finish = { "cpu" => [70, 0, 0, 30, 0, 0, 0, 0], "pressure" => { "memory" => 0 },
+               "disks" => { "sda" => [100, 2048, 200, 4096, 500, 1000] } }
+    with_fixture_env do
+      assert_equal 0, cli("prepare", "demo/app", "--lane", "boringcache-demo", "--phase", "cold", "--run-id", "activity")
+      Bench::HostActivity.stub(:snapshot, start) { assert_equal 0, cli("start", "demo/app", "--lane", "boringcache-demo") }
+      assert_equal 0, cli("build", "demo/app", "--lane", "boringcache-demo")
+      Bench::HostActivity.stub(:snapshot, finish) do
+        assert_equal 0, cli("record", "demo/app", "--lane", "boringcache-demo", "--exit-status", "0")
+      end
+    end
+
+    result = record("boringcache-demo-local-activity", "boringcache-demo-local-cold")
+    measured = result.dig("observed", "machine", "activity")
+    assert_equal 70.0, measured.fetch("cpu_busy_percent")
+    assert_equal 0, measured.fetch("memory_pressure_percent")
+    assert_equal (100.0 / result.fetch("seconds")).round(1), measured.fetch("disk_read_iops")
+    assert_equal (2.0 / result.fetch("seconds")).round(1), measured.fetch("disk_write_mib_s")
+    refute measured.key?("disks")
+    report = File.join(@root, "tmp/report")
+    Bench::Report.new(File.join(@root, "tmp/results")).write(report)
+    row = JSON.parse(File.read(File.join(report, "observations.jsonl")))
+    assert_equal measured, row.fetch("activity")
+    assert_equal true, row.fetch("passed")
+    assert_equal 7, row.fetch("session_ms")
   end
 
   def test_records_the_declared_upstream_workflow_and_job

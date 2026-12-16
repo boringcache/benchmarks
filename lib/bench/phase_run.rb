@@ -50,7 +50,7 @@ module Bench
     end
 
     def start
-      save_state("monotonic" => Process.clock_gettime(Process::CLOCK_MONOTONIC), "started_at" => Time.now.utc.iso8601)
+      save_state("host" => HostActivity.snapshot, "monotonic" => Process.clock_gettime(Process::CLOCK_MONOTONIC), "started_at" => Time.now.utc.iso8601)
     end
 
     def build
@@ -61,6 +61,7 @@ module Bench
 
     def record(exit_status)
       seconds = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - state.fetch("monotonic")).round(3)
+      @host_activity = HostActivity.measure(state["host"], HostActivity.snapshot, seconds)
       write_record(started_at: state.fetch("started_at"), seconds:, exit_status:)
     end
 
@@ -321,7 +322,7 @@ module Bench
       end
 
       def observed
-        machine = { (lane.machine ? "runner_machine" : "machine") => { "cpu" => cpu_model, "cores" => Etc.nprocessors, "memory_mb" => memory_mb, **disk }.compact,
+        machine = { (lane.machine ? "runner_machine" : "machine") => { "cpu" => cpu_model, "cores" => Etc.nprocessors, "memory_mb" => memory_mb, "activity" => @host_activity, **disk }.compact,
                     "remote_machine" => remote_machine }.compact
         return machine unless kase.tool.name == "docker"
 
