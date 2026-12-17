@@ -1,0 +1,67 @@
+{
+  "adapter_command": "moon",
+  "case": "zitadel",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1108,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "zitadel/nextgen",
+  "sha": "3014f613d3fa66b690c7fe182e2e0d83fc4b91da",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50106194669",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 29.995,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 29995,
+        "cpu_busy_percent": 32.7,
+        "cpu_iowait_percent": 46.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 32.9,
+        "disk_write_iops": 2113.7,
+        "disk_read_mib_s": 0.2,
+        "disk_write_mib_s": 174.3,
+        "disk_busy_percent": 79.2,
+        "disk_mean_in_flight": 64.5,
+        "cpu_pressure_percent": 15.7,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 62.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d0c341826fd40ce23a536da336a4e7821e5cc9eb",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T16:52:51Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50106194669/job/154491432178",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-17T16:52:22Z",
+  "job_completed_at": "2026-12-17T16:53:26Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 64.0
+}
