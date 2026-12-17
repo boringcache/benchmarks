@@ -20,10 +20,10 @@ case "$TOOL" in
     echo "$PWD/ccache-storage-http-go-0.10.1-linux-amd64" >>"$GITHUB_PATH"
     ;;
   gradle)
-    get https://services.gradle.org/distributions/gradle-6.0.1-bin.zip d364b7098b9f2e58579a3603dc0a12a1991353ac58ed339316e6762b21efba44 gradle.zip
+    get https://services.gradle.org/distributions/gradle-8.14.3-bin.zip bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531 gradle.zip
     unzip -q gradle.zip
-    echo "$PWD/gradle-6.0.1/bin" >>"$GITHUB_PATH"
-    echo "JAVA_HOME=$JAVA_HOME_11_X64" >>"$GITHUB_ENV"
+    echo "$PWD/gradle-8.14.3/bin" >>"$GITHUB_PATH"
+    echo "JAVA_HOME=$JAVA_HOME_17_X64" >>"$GITHUB_ENV"
     ;;
   pnpm) npm install -g pnpm@10.33.4 ;;
   uv) pipx install uv==0.9.10 ;;

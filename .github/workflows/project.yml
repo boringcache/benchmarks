@@ -10,20 +10,20 @@ on:
         description: Project
         required: true
         type: string
-run-name: Automatic CI 1.55.0 / cold, warm, three revisions
+run-name: Automatic CI 1.55.0 / full history, Gradle 8 and empty home
 permissions:
   contents: read
   id-token: write
 jobs:
   cold:
     name: cold / ${{ matrix.tool }}
-    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy: &tools
       fail-fast: false
       matrix:
-        tool: [go, cargo, npm, pnpm, yarn, pip, uv, composer, bundle, maven, gradle, ccache, nuget, swift]
+        tool: [nuget, gradle, yarn, composer]
     env:
       TOOL: ${{ matrix.tool }}
       REVISION: "0"
@@ -45,6 +45,7 @@ jobs:
         with:
           repository: ${{ steps.source.outputs.repo }}
           ref: ${{ steps.source.outputs.sha }}
+          fetch-depth: ${{ matrix.tool == 'nuget' && '0' || '1' }}
           path: project
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
@@ -59,6 +60,11 @@ jobs:
           bundler-cache: false
       - name: Prepare tools
         run: bash scripts/automatic-setup.sh
+      - name: Use an empty home
+        if: matrix.tool == 'yarn' || matrix.tool == 'composer'
+        run: |
+          mkdir "$RUNNER_TEMP/clean-home"
+          echo "HOME=$RUNNER_TEMP/clean-home" >> "$GITHUB_ENV"
       - name: Start
         working-directory: ${{ steps.source.outputs.root }}
         run: |
@@ -84,7 +90,7 @@ jobs:
         run: boringcache ci stop
   warm:
     name: warm / ${{ matrix.tool }}
-    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     needs: cold
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -96,7 +102,7 @@ jobs:
     steps: *benchmark
   roll1:
     name: roll1 / ${{ matrix.tool }}
-    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     needs: warm
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -108,7 +114,7 @@ jobs:
     steps: *benchmark
   roll2:
     name: roll2 / ${{ matrix.tool }}
-    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     needs: roll1
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -120,7 +126,7 @@ jobs:
     steps: *benchmark
   roll3:
     name: roll3 / ${{ matrix.tool }}
-    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     needs: roll2
     runs-on: ubuntu-24.04
     timeout-minutes: 15
