@@ -1,0 +1,67 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 739,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "e565665ed64a56f8be57787cf700d3ad78e44917",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50154795885",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-storybook-gha-github-rolling-738",
+  "cache_restore_tracked": true,
+  "seconds": 48.174,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 48174,
+        "cpu_busy_percent": 47.7,
+        "cpu_iowait_percent": 7.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 6.1,
+        "disk_write_iops": 793.5,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 79.8,
+        "disk_busy_percent": 44.9,
+        "disk_mean_in_flight": 35.4,
+        "cpu_pressure_percent": 11.4,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 9.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c9441f2934d0d9cf1fa3f25f0fb07d53bdf91429",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T20:53:03Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50154795885/job/154662416107",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T20:52:42Z",
+  "job_completed_at": "2026-12-17T20:53:54Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 72.0
+}
