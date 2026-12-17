@@ -1,0 +1,142 @@
+{
+  "go": {
+    "repo": "gohugoio/hugo",
+    "refs": [
+      "c4ecba1b62af2ee840a27e7382647c823df23f54",
+      "5d9ab126504211538076c166bf2294d3e73f144a",
+      "9d817bf16ff7d90738888d8920f2c3317406b370",
+      "c053fced6e13d204442f20f368fa97ee4cb5944e"
+    ],
+    "root": "project"
+  },
+  "cargo": {
+    "repo": "BurntSushi/ripgrep",
+    "refs": [
+      "c4fc789beded6b4ad1232e5b0a66c99ee06dd282",
+      "669cb4c755db20b26c3af3d923c042ae224c7496",
+      "4a51093f78bfbef86d89275f4916fd6b6039fe9e",
+      "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f"
+    ],
+    "root": "project"
+  },
+  "npm": {
+    "repo": "actions/github-script",
+    "refs": [
+      "ed597411d8f924073f98dfc5c65a23a2325f34cd",
+      "450193c5abd4cdb17ba9f3ffcfe8f635c4bb6c2a",
+      "afff112e4f8b57c718168af75b89ce00bc8d091d",
+      "3a2844b7e9c422d3c10d287c895573f7108da1b3"
+    ],
+    "root": "project"
+  },
+  "pnpm": {
+    "repo": "unjs/defu",
+    "refs": [
+      "3d3a7c89ca78f3fa43ec7194b12e44e4b0568697",
+      "40d7ef42d30db975bf80c340e7856c1ad3568321",
+      "80c0146afb11ebd86183a579ec469f3abd976695",
+      "82632b66f5914e9946edce300e10633a3d5c0cb7"
+    ],
+    "root": "project"
+  },
+  "yarn": {
+    "repo": "yarnpkg/yarn",
+    "refs": [
+      "4969908f33a0d2f60219a13ea401716b87c51764",
+      "2e769695b06d5a7068f88b18a1f805a52a5113d5",
+      "7cafa512a777048ce0b666080a24e80aae3d66a9",
+      "c2dda503f3759b5be5f0e24ecd9cf5c97a540147"
+    ],
+    "root": "project"
+  },
+  "pip": {
+    "repo": "psf/requests",
+    "refs": [
+      "dae7ef63b4df6eded86637f251fc4e3a06c3b479",
+      "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60",
+      "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+      "76dfda3dbbe33933fa68700320ad889a3b97aa6a"
+    ],
+    "root": "project"
+  },
+  "uv": {
+    "repo": "astral-sh/uv-docker-example",
+    "refs": [
+      "51239116299d7d70ee0c065ce4f889e98683d557",
+      "ba08cd65bf32e1c01920df67375746adb833b822",
+      "694c26ad90e4cee1d42f4575dc850a4ae056828b",
+      "593da3bb16d207d5d08038e53c0d0d6f615512d5"
+    ],
+    "root": "project"
+  },
+  "composer": {
+    "repo": "composer/semver",
+    "refs": [
+      "d64fdce7bef6736706c8b52b7ce1d3c96f1899ca",
+      "043e838aba4411bd027634927a363aede5cf6c0e",
+      "043934997d973a9747ef38babb2f56a093053704",
+      "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
+    ],
+    "root": "project"
+  },
+  "bundle": {
+    "repo": "ruby/rake",
+    "refs": [
+      "03b6b90c57b4a034fde14b3fd4606f9f1a4fc2c1",
+      "d3c09389a27a336c8b4abca211015d7541cb6976",
+      "a98d61dda21bea752c722c60aea9672969494145",
+      "bb4ab8d43c09c4d4846dc59a7a3c5e2cb1edc101"
+    ],
+    "root": "project"
+  },
+  "maven": {
+    "repo": "apache/commons-cli",
+    "refs": [
+      "ef1162e8ff788607cb23cb907824f9ec6f45c98c",
+      "b7bcd13c643fad35c1ca81763a3706a243cca43b",
+      "620582c3e8a5d8545651f283cdbde49bd75176d8",
+      "a17cf71b12db0fdeec8e99f40fb91319ebd1d956"
+    ],
+    "root": "project"
+  },
+  "gradle": {
+    "repo": "spring-guides/gs-gradle",
+    "refs": [
+      "15db19654c6da64c61135a64e2a8d01910e41173",
+      "64ceba6d0f1d691f5bd863c3c32724530e421c78",
+      "93bb7cee04456b8c731bc6aa204111ed0b95e3c9",
+      "878317c9a4a70d9b63ee649a5d5d274a4188ba91"
+    ],
+    "root": "project/complete"
+  },
+  "ccache": {
+    "repo": "nginx/nginx",
+    "refs": [
+      "c9a1733fc891243035fe691612e7944a61d1ec04",
+      "1869577741922484814dd96db81b567bd96be6bc",
+      "33add65cffda89655568e086a17eef928a369611",
+      "b4cf1d277be301a7d2df170eeab65d469230ba21"
+    ],
+    "root": "project"
+  },
+  "nuget": {
+    "repo": "DapperLib/Dapper",
+    "refs": [
+      "c7018b0d37a9592fa8d1f63ef2ab5f4839f745d1",
+      "2603068bd57d8fb19b5eadd9607782b920732b43",
+      "ac104f6ec3fbd9f93c794ef7d44b349b1e6104c1",
+      "050288cf5c186af282848fbe760322c25de9a9ae"
+    ],
+    "root": "project"
+  },
+  "swift": {
+    "repo": "apple/swift-argument-parser",
+    "refs": [
+      "38ca4eceb349155836701b88da3e0986eb9d1e1c",
+      "d7b6cebecb27311771a3249275259edaccf61972",
+      "d225b6fe8aed45478d1e36e770bf269c5d48d3a9",
+      "56a2bc5f22e05cce8d3dfddda6112bd7aca01141"
+    ],
+    "root": "project"
+  }
+}

@@ -10,39 +10,123 @@ on:
         description: Project
         required: true
         type: string
-run-name: Automatic CI 1.55.0 / Hugo / cold
+run-name: Automatic CI 1.55.0 / cold, warm, three revisions
 permissions:
   contents: read
   id-token: write
 jobs:
   cold:
-    if: github.ref == 'refs/heads/experiment/automatic-ci-155'
+    name: cold / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
+    timeout-minutes: 15
+    strategy: &tools
+      fail-fast: false
+      matrix:
+        tool: [go, cargo, npm, pnpm, yarn, pip, uv, composer, bundle, maven, gradle, ccache, nuget, swift]
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "0"
+      PHASE: cold
+    steps: &benchmark
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           sparse-checkout: scripts
-      - run: bash scripts/install-boringcache.sh v1.55.0
+      - name: Select revision
+        id: source
+        run: |
+          jq -r --arg t "$TOOL" --argjson n "$REVISION" '.[$t] | "repo=\(.repo)\nsha=\(.refs[$n])\nroot=\(.root)"' scripts/automatic.json >> "$GITHUB_OUTPUT"
+      - name: Install CLI
+        run: |
+          bash scripts/install-boringcache.sh v1.55.0
+          echo "4d5661a9f49625019783f59dee6817de7d624c927b527b78560e1e2349469a19  $RUNNER_TEMP/boringcache-cli/boringcache" | sha256sum -c
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          repository: gohugoio/hugo
-          ref: ec69d0e64931715e490ae411cba2b305636d20e0
+          repository: ${{ steps.source.outputs.repo }}
+          ref: ${{ steps.source.outputs.sha }}
+          path: project
           persist-credentials: false
-          path: hugo
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: matrix.tool == 'pnpm' || matrix.tool == 'npm'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        if: matrix.tool == 'bundle'
+        with:
+          ruby-version: '3.4'
+          bundler-cache: false
+      - name: Prepare tools
+        run: bash scripts/automatic-setup.sh
       - name: Start
-        working-directory: hugo
+        working-directory: ${{ steps.source.outputs.root }}
         run: |
+          test "$(git rev-parse HEAD)" = "${{ steps.source.outputs.sha }}"
+          test ! -f .boringcache.toml
+          echo "source=$(git rev-parse HEAD)"
           boringcache --version
-          boringcache ci start --workspace-root "$PWD" --oidc-provider github-actions
-      - name: Test
-        working-directory: hugo
+          options=()
+          if [[ "$PHASE" = warm ]]; then options+=(--read-only); fi
+          boringcache ci start --workspace-root "$PWD" --oidc-provider github-actions "${options[@]}"
+      - name: Build
+        working-directory: ${{ steps.source.outputs.root }}
         run: |
           echo "Read only = ${BORINGCACHE_EMBEDDED_READ_ONLY:-unknown}"
-          test "${BORINGCACHE_EMBEDDED_READ_ONLY:-}" = 0
-          go test -count=1 ./common/paths
+          mode=0
+          if [[ "$PHASE" = warm ]]; then mode=1; fi
+          test "${BORINGCACHE_EMBEDDED_READ_ONLY:-}" = "$mode"
+          bash "$GITHUB_WORKSPACE/scripts/automatic-build.sh"
+          echo "Output verified $TOOL $PHASE"
       - name: Finish
-        if: always()
-        working-directory: hugo
+        if: always() && steps.source.outputs.root != ''
+        working-directory: ${{ steps.source.outputs.root }}
         run: boringcache ci stop
+  warm:
+    name: warm / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    needs: cold
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "0"
+      PHASE: warm
+    steps: *benchmark
+  roll1:
+    name: roll1 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    needs: warm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "1"
+      PHASE: roll1
+    steps: *benchmark
+  roll2:
+    name: roll2 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    needs: roll1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "2"
+      PHASE: roll2
+    steps: *benchmark
+  roll3:
+    name: roll3 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-matrix'
+    needs: roll2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "3"
+      PHASE: roll3
+    steps: *benchmark
