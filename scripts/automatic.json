@@ -1,41 +1,11 @@
 {
-  "nuget": {
-    "repo": "DapperLib/Dapper",
+  "pnpm": {
+    "repo": "unjs/defu",
     "refs": [
-      "c7018b0d37a9592fa8d1f63ef2ab5f4839f745d1",
-      "2603068bd57d8fb19b5eadd9607782b920732b43",
-      "ac104f6ec3fbd9f93c794ef7d44b349b1e6104c1",
-      "050288cf5c186af282848fbe760322c25de9a9ae"
-    ],
-    "root": "project"
-  },
-  "gradle": {
-    "repo": "spring-guides/gs-gradle",
-    "refs": [
-      "15db19654c6da64c61135a64e2a8d01910e41173",
-      "64ceba6d0f1d691f5bd863c3c32724530e421c78",
-      "93bb7cee04456b8c731bc6aa204111ed0b95e3c9",
-      "878317c9a4a70d9b63ee649a5d5d274a4188ba91"
-    ],
-    "root": "project/complete"
-  },
-  "yarn": {
-    "repo": "yarnpkg/yarn",
-    "refs": [
-      "4969908f33a0d2f60219a13ea401716b87c51764",
-      "2e769695b06d5a7068f88b18a1f805a52a5113d5",
-      "7cafa512a777048ce0b666080a24e80aae3d66a9",
-      "c2dda503f3759b5be5f0e24ecd9cf5c97a540147"
-    ],
-    "root": "project"
-  },
-  "composer": {
-    "repo": "composer/semver",
-    "refs": [
-      "d64fdce7bef6736706c8b52b7ce1d3c96f1899ca",
-      "043e838aba4411bd027634927a363aede5cf6c0e",
-      "043934997d973a9747ef38babb2f56a093053704",
-      "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
+      "3d3a7c89ca78f3fa43ec7194b12e44e4b0568697",
+      "40d7ef42d30db975bf80c340e7856c1ad3568321",
+      "80c0146afb11ebd86183a579ec469f3abd976695",
+      "82632b66f5914e9946edce300e10633a3d5c0cb7"
     ],
     "root": "project"
   }

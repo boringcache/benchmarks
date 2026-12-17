@@ -10,55 +10,123 @@ on:
         description: Project
         required: true
         type: string
-run-name: Inspect native tool startup on Ubuntu
+run-name: Automatic CI 1.55.0 / project pnpm versions
 permissions:
   contents: read
+  id-token: write
 jobs:
-  tools:
+  cold:
+    name: cold / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
+    timeout-minutes: 15
+    strategy: &tools
+      fail-fast: false
+      matrix:
+        tool: [pnpm]
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "0"
+      PHASE: cold
+    steps: &benchmark
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          sparse-checkout: tools/ccache/nginx
-      - uses: jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca
+          sparse-checkout: scripts
+      - name: Select revision
+        id: source
+        run: |
+          jq -r --arg t "$TOOL" --argjson n "$REVISION" '.[$t] | "repo=\(.repo)\nsha=\(.refs[$n])\nroot=\(.root)"' scripts/automatic.json >> "$GITHUB_OUTPUT"
+      - name: Install CLI
+        run: |
+          bash scripts/install-boringcache.sh v1.55.0
+          echo "4d5661a9f49625019783f59dee6817de7d624c927b527b78560e1e2349469a19  $RUNNER_TEMP/boringcache-cli/boringcache" | sha256sum -c
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          version: 2026.12.10
-          install: false
-          cache: false
-          auto_update: false
-      - name: Check control commands
-        working-directory: tools/ccache/nginx
+          repository: ${{ steps.source.outputs.repo }}
+          ref: ${{ steps.source.outputs.sha }}
+          path: project
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: matrix.tool == 'pnpm' || matrix.tool == 'npm'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+        if: matrix.tool == 'bundle'
+        with:
+          ruby-version: '3.4'
+          bundler-cache: false
+      - name: Prepare tools
+        run: bash scripts/automatic-setup.sh
+      - name: Start
+        working-directory: ${{ steps.source.outputs.root }}
         run: |
-          mise trust && mise install
-          ccache --version
-          touch "$RUNNER_TEMP/stats"
-          export CCACHE_STATSLOG="$RUNNER_TEMP/stats"
-          python3 - <<'PY'
-          import shutil, pathlib, subprocess
-          p=pathlib.Path(shutil.which("ccache"))
-          for x in [p,p.resolve()]:
-              for opt in [['--print-log-stats','--format=json'],['--stop-storage-helpers']]:
-                  v=subprocess.run([str(x.with_name('ccache')),*opt],executable=str(x),capture_output=True)
-                  print(x, opt, v.returncode, v.stdout[:65], v.stderr[:150])
-                  if x == p: v.check_returncode()
-          PY
-      - name: Inspect new stores before installation
+          test "$(git rev-parse HEAD)" = "${{ steps.source.outputs.sha }}"
+          test ! -f .boringcache.toml
+          echo "source=$(git rev-parse HEAD)"
+          boringcache --version
+          options=()
+          if [[ "$PHASE" = warm ]]; then options+=(--read-only); fi
+          boringcache ci start --workspace-root "$PWD" --oidc-provider github-actions "${options[@]}"
+      - name: Build
+        working-directory: ${{ steps.source.outputs.root }}
         run: |
-          npm install -g pnpm@10.33.4
-          export HOME="$RUNNER_TEMP/probe"
-          mkdir "$HOME"
-          cd "$HOME"
-          echo '{}' >package.json
-          echo '{"name":"example/test"}' > composer.json
-          yarn --version
-          composer --version
-          yarn config get cacheFolder
-          for dir in "$(yarn cache dir)" "$(composer --no-plugins --no-scripts config cache-dir --absolute)" "$(pnpm store path)"; do
-            echo "$dir"
-            if [[ -d "$dir" ]]; then
-              find "$dir" -mindepth 1 -printf '%y %P\n' | sed -n '1,7p'
-              find "$dir" -type f | wc -l
-            fi
-          done
+          echo "Read only = ${BORINGCACHE_EMBEDDED_READ_ONLY:-unknown}"
+          mode=0
+          if [[ "$PHASE" = warm ]]; then mode=1; fi
+          test "${BORINGCACHE_EMBEDDED_READ_ONLY:-}" = "$mode"
+          bash "$GITHUB_WORKSPACE/scripts/automatic-build.sh"
+          echo "Output verified $TOOL $PHASE"
+      - name: Finish
+        if: always() && steps.source.outputs.root != ''
+        working-directory: ${{ steps.source.outputs.root }}
+        run: boringcache ci stop
+  warm:
+    name: warm / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
+    needs: cold
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "0"
+      PHASE: warm
+    steps: *benchmark
+  roll1:
+    name: roll1 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
+    needs: warm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "1"
+      PHASE: roll1
+    steps: *benchmark
+  roll2:
+    name: roll2 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
+    needs: roll1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "2"
+      PHASE: roll2
+    steps: *benchmark
+  roll3:
+    name: roll3 / ${{ matrix.tool }}
+    if: always() && !cancelled() && github.ref == 'refs/heads/experiment/auto-155-controls'
+    needs: roll2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: *tools
+    env:
+      TOOL: ${{ matrix.tool }}
+      REVISION: "3"
+      PHASE: roll3
+    steps: *benchmark
