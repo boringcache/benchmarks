@@ -21,6 +21,10 @@ module Bench
       provider == "boringcache"
     end
 
+    def automatic?
+      name == "boringcache-automatic"
+    end
+
     def label
       return name unless boringcache?
 

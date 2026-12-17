@@ -28,7 +28,12 @@ module Bench
     end
 
     def lanes
-      @lanes ||= Dir.glob(File.join(dir, "lanes", "*.toml")).sort.map { Lane.new(self, it) }
+      @lanes ||= begin
+        paths = Dir.glob(File.join(dir, "lanes", "*.toml")).sort
+        automatic = File.join(catalog.root, "tools/shared/boringcache-automatic.toml")
+        paths << automatic if File.file?(automatic)
+        paths.map { Lane.new(self, it) }
+      end
     end
 
     def lane(name)

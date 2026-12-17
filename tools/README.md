@@ -2,6 +2,28 @@
 
 Each directory here is a BoringCache adapter command (`docker`, `cargo`, `turbo`, ...).
 
+## Automatic job caching
+
+Every project matrix includes a `boringcache automatic` job on the hosted
+runners used by its regular BoringCache job. The shared job uses
+[One in CI mode](https://github.com/boringcache/one/blob/f9f87edf7f8411f1fe2cc967657350aa15722580/action.yml)
+with the same CLI version, source revision, build command and output check.
+Preparation reads the case command, then moves the plan out of discovery
+before One starts. The build uses automatic tool and dependency detection.
+
+The first rolling job seeds an independent cache at the current project
+step. Each later job uses the same local branch name for that project,
+runner and series. Fresh jobs use the run ID and read only on the repeat.
+To select the automatic job alone, use `-f lane=boringcache-automatic`.
+
+The build timer includes One setup. Its post step drains writes and is
+measured separately. The final check records tool requests, archive outcomes
+and fresh Cargo units. A warm tool build needs hits from that tool or fresh
+Cargo units for Rust. An archive comparison needs a restored store. Errors
+and warm writes fail the job. A changed revision may publish new entries.
+
+## Workloads
+
 The release and CI comparisons below start ten first-parent commits behind the
 recorded upstream head. Each rolling step uses the same source revision in
 every lane.

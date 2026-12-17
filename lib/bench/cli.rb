@@ -343,6 +343,13 @@ module Bench
             record["job_conclusion"] = job["conclusion"]
             record["post_job_save_seconds"] ||= post_job_save_seconds(job_log.call, lane.post_job_save)
             record.delete("post_job_save_seconds") if record["post_job_save_seconds"].nil?
+            if lane.automatic?
+              line = job_log.call.lines.reverse.find { it.include?("BENCH_AUTOMATIC_RESULT=") }
+              if line
+                result = JSON.parse(line.split("BENCH_AUTOMATIC_RESULT=", 2).last)
+                record.fetch("provider_reported")["automatic"] = result
+              end
+            end
           end
           if builder_setup_pending?(record, kase, lane)
             seconds = builder_setup_seconds(job_log.call, builder_setup_steps(kase, lane))

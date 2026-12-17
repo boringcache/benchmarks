@@ -60,7 +60,12 @@ module Bench
     end
 
     def runs
-      config.fetch("runs", {})
+      configured = config.fetch("runs", {})
+      automatic = tool.lanes.find(&:automatic?)
+      return configured unless automatic
+
+      runners = Array(configured[automatic_source]).reject { it == "local" || sample?(automatic_source, it) }
+      runners.empty? ? configured : configured.merge(automatic.name => runners)
     end
 
     def script
@@ -116,6 +121,7 @@ module Bench
     end
 
     def plan_path(lane)
+      lane = tool.lane(automatic_source) if lane.automatic?
       File.join(dir, lane.plan_dir, ".boringcache.toml")
     end
 
@@ -128,6 +134,13 @@ module Bench
     end
 
     private
+      def automatic_source
+        @automatic_source ||= config.fetch("runs", {}).keys.find do |name|
+          lane = tool.lanes.find { it.name == name }
+          lane&.boringcache? && !lane.automatic? && !lane.reads && !lane.machine && !lane.experimental?
+        end
+      end
+
       def config
         @config ||= TomlRB.load_file(File.join(dir, "case.toml"))
       end

@@ -1,0 +1,7 @@
+name: Automatic cache evidence
+description: Check native cache activity after One has stopped the job cache.
+runs:
+  using: node24
+  main: start.js
+  post: verify.js
+  post-if: success()

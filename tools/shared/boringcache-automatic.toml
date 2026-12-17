@@ -1,0 +1,4 @@
+provider = "boringcache"
+label = "boringcache automatic"
+level = "automatic"
+post_job_save = ["automatic-cache"]

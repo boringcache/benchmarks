@@ -25,6 +25,7 @@ abort "The native Cargo plan must match the upstream build recipe" unless
   make_recipe(*outer.drop(inner + 1)) == plan.fetch("command")
 
 abort "The upstream checkout already has a BoringCache plan" if File.exist?("upstream/.boringcache.toml")
-FileUtils.cp(".boringcache.toml", "upstream/.boringcache.toml")
+File.write("overlay/command.json", JSON.generate(plan.fetch("command")))
+FileUtils.cp(".boringcache.toml", "upstream/.boringcache.toml") unless ENV["BENCH_LANE"] == "boringcache-automatic"
 File.open("upstream/.git/info/exclude", "a") { |file| file.puts "/.boringcache.toml" }
 File.write("overlay/dev-builder.json", JSON.generate(docker))

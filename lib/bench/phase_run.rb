@@ -41,6 +41,7 @@ module Bench
       workspace.prepare(sha)
       FileUtils.mkdir_p(File.dirname(record_path))
       [*kase.prepare, *lane.prepare(phase)].each { shell(it) or raise Error, "#{kase.id}: prepare failed: #{it}" }
+      workspace.finish_preparation
       save_state
     end
 
@@ -54,6 +55,11 @@ module Bench
     end
 
     def build
+      if lane.automatic?
+        expected = phase == "warm" ? "1" : "0"
+        raise Error, "Expected One in CI mode with read-only=#{expected}" unless environment["BORINGCACHE_EMBEDDED_READ_ONLY"] == expected && !environment["BORINGCACHE_EMBEDDED_BIN"].to_s.empty?
+        raise Error, "Unexpected project cache plan" if File.exist?(File.join(build_dir, ".boringcache.toml"))
+      end
       return $?&.exitstatus || 127 unless seed && system(environment, *command, chdir: build_dir)
 
       lane.finish(phase).all? { shell(it, chdir: build_dir) } ? 0 : 1
@@ -192,6 +198,7 @@ module Bench
       end
 
       def command
+        return kase.script || adapter.fetch("command") if lane.automatic?
         return [*lane.wrap(phase, environment), *kase.script] if kase.script
         return [*lane.wrap(phase, environment), *lane_program, *lane.args(phase, environment)] unless lane.boringcache?
         return ["boringcache", kase.tool.name, *lane.cli_args, *read_only] unless lane.phases?
@@ -215,7 +222,7 @@ module Bench
 
       def adapter
         @adapter ||= begin
-          plan = TomlRB.load_file(workspace.plan_path)
+          plan = TomlRB.load_file(workspace.command_path)
           plan.dig("adapters", kase.tool.name) ||
             (plan.dig("profiles", "build") if kase.tool.name == "run") or
             raise Error, "#{kase.id}: #{kase.plan_path(lane)} has no [adapters.#{kase.tool.name}]"
@@ -224,14 +231,35 @@ module Bench
 
       def environment
         @environment ||= begin
-          base = @env.to_h.merge(kase.tool.catalog.runner_env(runner), "BENCH_ROOT" => kase.tool.catalog.root, "BENCH_CASE" => kase.id, "BENCH_DIR" => workspace.dir, "BENCH_SCOPE" => "#{kase.tool.name}-#{kase.name}-#{cache_scope}")
+          base = @env.to_h.merge(kase.tool.catalog.runner_env(runner), "BENCH_ROOT" => kase.tool.catalog.root, "BENCH_CASE" => kase.id, "BENCH_LANE" => lane.name, "BENCH_DIR" => workspace.dir, "BENCH_SCOPE" => "#{kase.tool.name}-#{kase.name}-#{cache_scope}")
           shared = base.merge(kase.env(base))
+          if lane.automatic?
+            shared.merge!(automatic_context(shared))
+          end
           shared.merge(lane.env(phase, shared), lane.boringcache? ? { "BORINGCACHE_OBSERVABILITY_JSONL_PATH" => evidence_path, **script_boringcache } : {})
         end
       end
 
+      def automatic_context(shared)
+        branch = shared.fetch("BENCH_SCOPE")
+        context = {
+          "BORINGCACHE_CI_PROVIDER" => "github-actions",
+          "BORINGCACHE_CI_RUN_ID" => shared["GITHUB_RUN_ID"],
+          "BORINGCACHE_CI_RUN_ATTEMPT" => shared["GITHUB_RUN_ATTEMPT"],
+          "BORINGCACHE_CI_REPOSITORY" => shared["GITHUB_REPOSITORY"],
+          "BORINGCACHE_CI_REF_TYPE" => "branch",
+          "BORINGCACHE_CI_REF_NAME" => branch,
+          "BORINGCACHE_CI_REF" => "refs/heads/#{branch}",
+          "BORINGCACHE_CI_SHA" => sha
+        }.compact
+        if kase.tool.name == "docker" && shared["RUNNER_ENVIRONMENT"] == "github-hosted" && shared["RUNNER_OS"] == "Linux"
+          context["BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER"] = "1"
+        end
+        context
+      end
+
       def script_boringcache
-        return {} unless kase.script
+        return {} unless kase.script && !lane.automatic?
 
         { "BENCH_BORINGCACHE" => Shellwords.join(["boringcache", kase.tool.name, *lane.cli_args, *read_only]) }
       end
@@ -315,6 +343,8 @@ module Bench
       end
 
       def plan_settings
+        return if lane.automatic?
+
         adapter.slice(*PLAN_SETTINGS).then { it unless it.empty? } if lane.boringcache?
       end
 

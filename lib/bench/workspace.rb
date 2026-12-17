@@ -29,6 +29,17 @@ module Bench
       File.join(dir, ".boringcache.toml")
     end
 
+    def command_path
+      lane.automatic? ? File.join(dir, ".bench-command.toml") : plan_path
+    end
+
+    def finish_preparation
+      return unless lane.automatic?
+
+      File.rename(plan_path, command_path)
+      Bench.git("branch", "#{kase.tool.name}-#{kase.name}-#{scope}", "HEAD", chdir: upstream_dir)
+    end
+
     def upstream_dir
       File.join(dir, "upstream")
     end

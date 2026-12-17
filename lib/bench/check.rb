@@ -73,7 +73,7 @@ module Bench
         where = "#{lane.tool.name}/lanes/#{lane.name}"
         problems = []
         problems << "#{where}: needs a provider" if lane.provider.to_s.empty?
-        problems << "#{where}: level #{lane.level.inspect} is not in tool.toml" unless lane.tool.levels.key?(lane.level)
+        problems << "#{where}: level #{lane.level.inspect} is not in tool.toml" unless lane.tool.levels.key?(lane.level) || lane.automatic?
         problems += (lane.setup - Lane::SETUPS).map { "#{where}: unknown setup #{it}" }
         problems << "#{where}: program needs replaces" if lane.program && lane.replaces.empty?
         problems << "#{where}: post_job_save must list actions (owner/repo) or step ids" unless lane.post_job_save.is_a?(Array) && lane.post_job_save.all?(String)
@@ -144,6 +144,8 @@ module Bench
         problems << "#{kase.id}: #{lane_name} reads #{lane.reads["lane"]} on #{lane.reads["runner"]}, which this case does not run" if lane.reads.is_a?(Hash) && !Array(kase.runs[lane.reads["lane"]]).include?(lane.reads["runner"])
         return problems unless lane.boringcache?
         return problems << "#{kase.id}: #{lane_name} has no plan at #{File.join(lane.plan_dir, ".boringcache.toml")}" unless File.exist?(kase.plan_path(lane))
+
+        return problems if lane.automatic?
 
         problems << "#{kase.id}: #{lane_name} seeds from #{lane.seed}, whose plan has different entries" if lane.seed && seed_source?(lane) && !same_entries?(kase, lane, kase.tool.lane(lane.seed))
         problems << "#{kase.id}: #{lane_name} sets CARGO_INCREMENTAL=1, which sccache refuses; its plan needs compiler-cache = \"none\"" if incremental_with_sccache?(kase, lane)

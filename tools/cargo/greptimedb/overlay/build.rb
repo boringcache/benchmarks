@@ -27,7 +27,18 @@ options = [
   "--env", "GIT_CONFIG_KEY_0=safe.directory",
   "--env", "GIT_CONFIG_VALUE_0=/greptimedb",
 ]
-command = Shellwords.split(ENV.fetch("BENCH_BORINGCACHE"))
+if ENV["BENCH_LANE"] == "boringcache-automatic"
+  bin = ENV.fetch("BORINGCACHE_EMBEDDED_BIN")
+  options += ["--mount", "type=bind,src=#{bin},dst=#{bin},readonly",
+              "--mount", "type=bind,src=#{cli},dst=#{cli},readonly",
+              "--env", "BORINGCACHE_EMBEDDED_WORKSPACE=/greptimedb"]
+  %w[BORINGCACHE_CI_WORKSPACE BORINGCACHE_EMBEDDED_READ_ONLY BORINGCACHE_EMBEDDED_BIN
+     BORINGCACHE_CI_PROVIDER BORINGCACHE_CI_RUN_ID BORINGCACHE_CI_RUN_ATTEMPT BORINGCACHE_CI_REPOSITORY
+     BORINGCACHE_CI_REF_TYPE BORINGCACHE_CI_REF_NAME BORINGCACHE_CI_REF BORINGCACHE_CI_SHA].each { options.push("--env", it) }
+  command = ["sh", "-c", 'export PATH="$BORINGCACHE_EMBEDDED_BIN:$PATH"; exec "$@"', "build", *JSON.parse(File.read("overlay/command.json"))]
+else
+  command = Shellwords.split(ENV.fetch("BENCH_BORINGCACHE"))
+end
 system(*docker, *options, image, *command) or exit($?.exitstatus || 1)
 
 paths = ["cargo-registry", "cargo-git", "upstream/target", trace].select { |path| File.exist?(path) }
