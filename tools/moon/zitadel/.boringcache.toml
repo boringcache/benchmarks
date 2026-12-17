@@ -13,4 +13,4 @@ tag = "zitadel-moon"
 profiles = ["deps"]
 no-git = true
 no-platform = true
-command = ["bash", "-c", "corepack pnpm install --frozen-lockfile && corepack pnpm exec moon run console:build"]
+command = ["bash", "-c", "corepack pnpm install --frozen-lockfile && moon run console:build"]

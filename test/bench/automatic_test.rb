@@ -10,6 +10,15 @@ class AutomaticTest < Minitest::Test
     write "tools/shared/#{NAME}.toml", File.read(File.join(Bench::ROOT, "tools/shared/#{NAME}.toml"))
   end
 
+  def test_automatic_bundle_keeps_project_gems_separate_from_the_runner
+    path = File.join(@root, "upstream/vendor/bundle")
+    env = Bundler.unbundled_env.merge("BUNDLE_PATH" => path)
+    output, status = Open3.capture2e(env, RbConfig.ruby, "-r./scripts/automatic-bundle.rb", "-e",
+                                    'require "toml-rb"; print ENV.fetch("BUNDLE_PATH")', chdir: Bench::ROOT, unsetenv_others: true)
+    assert status.success?, output
+    assert_equal path, output
+  end
+
   def test_real_cases_share_a_job_definition_and_keep_project_setup_only
     Bench::Catalog.new.cases.each do |kase|
       lane = kase.tool.lane(NAME)
@@ -35,6 +44,17 @@ class AutomaticTest < Minitest::Test
     assert_equal "#{NAME}-github-rolling", job.fetch("cache_scope")
     assert_empty job.fetch("continues")
     assert_empty job.fetch("secrets")
+  end
+
+  def test_project_bin_directory_does_not_move_ahead_of_one_on_resume
+    File.open(File.join(@root, "tools/demo/app/case.toml"), "a") do |file|
+      file.puts '[env]', 'PATH = "${BENCH_DIR}/.bin:${PATH}"'
+    end
+    kase = catalog.find_case("demo/app")
+    env = fixture_env.merge("BORINGCACHE_EMBEDDED_BIN" => "/job/bin", "PATH" => "/job/bin:/project/.bin:/bin")
+    phase = Bench::PhaseRun.new(kase, kase.tool.lane(NAME), phase: "rolling", scope: NAME, runner: "github",
+                                 work_root: @root, results_dir: @root, env:)
+    refute phase.exported_env.key?("PATH")
   end
 
   def test_prepared_command_runs_without_the_plan_or_an_adapter

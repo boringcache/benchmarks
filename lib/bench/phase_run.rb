@@ -234,6 +234,7 @@ module Bench
           base = @env.to_h.merge(kase.tool.catalog.runner_env(runner), "BENCH_ROOT" => kase.tool.catalog.root, "BENCH_CASE" => kase.id, "BENCH_LANE" => lane.name, "BENCH_DIR" => workspace.dir, "BENCH_SCOPE" => "#{kase.tool.name}-#{kase.name}-#{cache_scope}")
           shared = base.merge(kase.env(base))
           if lane.automatic?
+            shared["PATH"] = base.fetch("PATH") if base["BORINGCACHE_EMBEDDED_BIN"]
             shared.merge!(automatic_context(shared))
           end
           shared.merge(lane.env(phase, shared), lane.boringcache? ? { "BORINGCACHE_OBSERVABILITY_JSONL_PATH" => evidence_path, **script_boringcache } : {})

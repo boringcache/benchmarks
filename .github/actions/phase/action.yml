@@ -390,7 +390,9 @@ runs:
               return 1
             fi
             "${limit[@]}" bundle exec ruby bin/bench build "$BENCH_CASE" --lane "$BENCH_LANE"
-          elif [ "$PROVIDER" = boringcache ] && [ "$BENCH_LANE" != boringcache-automatic ]; then
+          elif [ "$BENCH_LANE" = boringcache-automatic ]; then
+            "${limit[@]}" ruby -r./scripts/automatic-bundle.rb bin/bench build "$BENCH_CASE" --lane "$BENCH_LANE"
+          elif [ "$PROVIDER" = boringcache ]; then
             "${limit[@]}" boringcache ci run --oidc-provider github-actions -- ruby -S bundle exec ruby bin/bench build "$BENCH_CASE" --lane "$BENCH_LANE"
           else
             "${limit[@]}" bundle exec ruby bin/bench build "$BENCH_CASE" --lane "$BENCH_LANE"
@@ -415,7 +417,10 @@ runs:
         BUILD_STATUS: ${{ steps.build.outputs.exit-status }}
         BENCH_CACHE_RESTORE_TRACKED: ${{ steps.actions-cache-restore.outcome == 'success' || steps.dance-restore.outcome == 'success' }}
         BENCH_CACHE_RESTORED_KEY: ${{ steps.actions-cache-restore.outputs.cache-matched-key || steps.dance-restore.outputs.cache-matched-key }}
-      run: bundle exec ruby bin/bench record "$BENCH_CASE" --lane "$BENCH_LANE" --exit-status "$BUILD_STATUS"
+      run: |
+        runner=(bundle exec ruby)
+        if [ "$BENCH_LANE" = boringcache-automatic ]; then runner=(ruby -r./scripts/automatic-bundle.rb); fi
+        "${runner[@]}" bin/bench record "$BENCH_CASE" --lane "$BENCH_LANE" --exit-status "$BUILD_STATUS"
 
     - name: Remove the Depot image saved by load
       if: always() && inputs.lane == 'depot-builder' && steps.prepare.outputs.ready == 'true'

@@ -5,9 +5,10 @@ directory = "upstream"
 prepare = [
   "mise trust && mise install",
   "mkdir -p .bin && corepack enable --install-directory .bin pnpm",
+  "bash overlay/prepare.sh",
   "cd upstream && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm --version",
 ]
-check = "test -s upstream/internal/staticui/console/dist/index.html"
+check = "test -s upstream/apps/api/internal/staticui/console/dist/index.html || test -s upstream/internal/staticui/console/dist/index.html"
 shared = [".pnpm-store"]
 
 [env]
