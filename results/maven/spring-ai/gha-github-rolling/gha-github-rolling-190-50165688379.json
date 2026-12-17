@@ -1,0 +1,67 @@
+{
+  "adapter_command": "maven",
+  "case": "spring-ai",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 190,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "spring-projects/spring-ai",
+  "sha": "010d2d1eae0b93680a8c874bd92852e6bca482b1",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50165688379",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 449.718,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 449718,
+        "cpu_busy_percent": 55.6,
+        "cpu_iowait_percent": 0.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 0.1,
+        "disk_write_iops": 42.4,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 7.2,
+        "disk_busy_percent": 3.7,
+        "disk_mean_in_flight": 1.8,
+        "cpu_pressure_percent": 3.8,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.8
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "1bd8d751a193f6df875b894850d547ca0feabf2d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T21:50:22Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50165688379/job/154701068354",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T21:49:50Z",
+  "job_completed_at": "2026-12-17T21:57:54Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 484.0
+}
