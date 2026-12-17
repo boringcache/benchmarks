@@ -1,0 +1,66 @@
+{
+  "adapter_command": "buck2",
+  "case": "executorch",
+  "lane": "nativelink",
+  "provider": "nativelink",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1886,
+  "scope": "nativelink-github-rolling",
+  "cache_scope": "nativelink-github-rolling",
+  "cache_seeded": false,
+  "repo": "pytorch/executorch",
+  "sha": "4e43d059418857674e4783f80c6ff5ff71386dad",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50154782158",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 8.643,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 8643,
+        "cpu_busy_percent": 16.4,
+        "cpu_iowait_percent": 10.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 112.1,
+        "disk_write_iops": 591.0,
+        "disk_read_mib_s": 8.6,
+        "disk_write_mib_s": 12.9,
+        "disk_busy_percent": 28.5,
+        "disk_mean_in_flight": 14.9,
+        "cpu_pressure_percent": 5.6,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 19.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c9441f2934d0d9cf1fa3f25f0fb07d53bdf91429",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T20:55:22Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50154782158/job/154662265031",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T20:52:29Z",
+  "job_completed_at": "2026-12-17T20:55:34Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 185.0
+}
