@@ -1,0 +1,67 @@
+{
+  "adapter_command": "gradle",
+  "case": "opentelemetry-java",
+  "lane": "bitrise",
+  "provider": "bitrise",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 143,
+  "scope": "bitrise-github-rolling",
+  "cache_scope": "bitrise-github-rolling",
+  "cache_seeded": false,
+  "repo": "open-telemetry/opentelemetry-java",
+  "sha": "f1469be09f8aa40aa4bfea6b6194c2dd7ac803e1",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50165683522",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "gradle-opentelemetry-java-bitrise-github-rolling-142",
+  "cache_restore_tracked": true,
+  "seconds": 891.508,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 891508,
+        "cpu_busy_percent": 92.4,
+        "cpu_iowait_percent": 0.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 19.4,
+        "disk_write_iops": 52.5,
+        "disk_read_mib_s": 0.6,
+        "disk_write_mib_s": 6.3,
+        "disk_busy_percent": 4.2,
+        "disk_mean_in_flight": 1.9,
+        "cpu_pressure_percent": 67.7,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 1.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "1bd8d751a193f6df875b894850d547ca0feabf2d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T21:49:50Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50165683522/job/154700739327",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T21:49:20Z",
+  "job_completed_at": "2026-12-17T22:04:45Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 925.0
+}
