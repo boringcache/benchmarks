@@ -1,0 +1,87 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "ghcr",
+  "provider": "github-container-registry",
+  "level": "base",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 19,
+  "scope": "ghcr-github-arm-rolling-2",
+  "cache_scope": "ghcr-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "c34b74b530985e85e31478375fa4573d6b0dc44a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/49995622072",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 731.265,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 731265,
+        "cpu_busy_percent": 50.5,
+        "cpu_iowait_percent": 4.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 426.8,
+        "disk_write_iops": 318.8,
+        "disk_read_mib_s": 14.3,
+        "disk_write_mib_s": 44.2,
+        "disk_busy_percent": 22.0,
+        "disk_mean_in_flight": 10.2,
+        "cpu_pressure_percent": 24.5,
+        "memory_pressure_percent": 1.2,
+        "io_pressure_percent": 6.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    },
+    "image_platform": "linux/arm64",
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-posthog/docker-posthog-ghcr-github-arm-rolling-2:c34b74b530985e85e31478375fa4573d6b0dc44a",
+      "digest": "sha256:a434769bff30723c9e770fa386b2152b20ed354f7c384c7dfd1794af9209c7d7"
+    },
+    "buildx_builder": {
+      "name": "builder-8a321910-62e7-4d04-824e-6ce9faf51467",
+      "driver": "docker-container",
+      "nodes": [
+        {
+          "name": "builder-8a321910-62e7-4d04-824e-6ce9faf514670",
+          "endpoint": "unix:///var/run/docker.sock"
+        }
+      ]
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "7d9669ecc975e1ccda0e986303cfd3051dfd04d6",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T06:54:41Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/49995622072/job/154110140223",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T06:53:36Z",
+  "job_completed_at": "2026-12-17T07:07:39Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 843.0,
+  "builder_setup": {
+    "seconds": 7.824,
+    "timed": false
+  }
+}
