@@ -1,0 +1,67 @@
+{
+  "adapter_command": "maven",
+  "case": "spring-ai",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 202,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "spring-projects/spring-ai",
+  "sha": "d9f87d74cb7b15f9b37251ee6bfa4c53e795ff41",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50270148774",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "maven-spring-ai-gha-github-rolling-198",
+  "cache_restore_tracked": true,
+  "seconds": 450.555,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 450555,
+        "cpu_busy_percent": 63.1,
+        "cpu_iowait_percent": 0.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.6,
+        "disk_write_iops": 28.3,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 9.5,
+        "disk_busy_percent": 1.6,
+        "disk_mean_in_flight": 0.5,
+        "cpu_pressure_percent": 4.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "23e6f3b2e35abafdb4a6fc546f05c904a6d74ea1",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-18T09:53:11Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50270148774/job/155050917862",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-18T09:52:31Z",
+  "job_completed_at": "2026-12-18T10:00:46Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 495.0
+}
