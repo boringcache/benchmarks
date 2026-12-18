@@ -1,0 +1,67 @@
+{
+  "adapter_command": "maven",
+  "case": "spring-ai",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 192,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "spring-projects/spring-ai",
+  "sha": "99bc8c9956e8b18f2325c39b06f070fc079268ae",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50186921993",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "maven-spring-ai-gha-github-rolling-191",
+  "cache_restore_tracked": true,
+  "seconds": 45.027,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 45027,
+        "cpu_busy_percent": 52.3,
+        "cpu_iowait_percent": 8.9,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 15.3,
+        "disk_write_iops": 409.0,
+        "disk_read_mib_s": 1.5,
+        "disk_write_mib_s": 72.7,
+        "disk_busy_percent": 36.9,
+        "disk_mean_in_flight": 22.6,
+        "cpu_pressure_percent": 6.8,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 13.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "6c7c4c8a98d11512d7c014433995978c37a06d39",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-17T23:52:47Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50186921993/job/154774528275",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-17T23:52:15Z",
+  "job_completed_at": "2026-12-17T23:53:36Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 81.0
+}
