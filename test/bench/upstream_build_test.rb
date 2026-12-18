@@ -29,7 +29,13 @@ class UpstreamBuildTest < Minitest::Test
       FileUtils.mkdir_p(File.join(dir, "upstream/.moon"))
       FileUtils.mkdir_p(File.join(dir, ".bin"))
       assert system("bash", File.join(kase.overlay_dir, "prepare.sh"), chdir: dir)
-      assert_equal "../upstream/node_modules/.bin/moon", File.readlink(File.join(dir, ".bin/moon"))
+      refute File.symlink?(File.join(dir, ".bin/moon"))
+      bin = File.join(dir, "upstream/node_modules/.bin")
+      FileUtils.mkdir_p(bin)
+      FileUtils.ln_s(RbConfig.ruby, File.join(bin, "moon"))
+      env = kase.env(ENV.to_h.merge("BENCH_DIR" => dir))
+      path = IO.popen(env, ["bash", "-c", "command -v moon"], chdir: File.join(dir, "upstream"), &:read)
+      assert_equal File.join(bin, "moon"), path.strip
       refute system("bash", "-c", kase.check, chdir: dir)
       %w[internal apps/api/internal].each do |base|
         output = File.join(dir, "upstream", base, "staticui/console/dist/index.html")

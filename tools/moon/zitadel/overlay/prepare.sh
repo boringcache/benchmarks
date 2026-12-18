@@ -1,6 +1,5 @@
 set -eu
 if [ -d upstream/.moon ]; then
-  ln -s ../upstream/node_modules/.bin/moon .bin/moon
   exit 0
 fi
 case "$(uname -sm)" in
