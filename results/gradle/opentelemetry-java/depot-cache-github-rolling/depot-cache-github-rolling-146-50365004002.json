@@ -1,0 +1,67 @@
+{
+  "adapter_command": "gradle",
+  "case": "opentelemetry-java",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 146,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "open-telemetry/opentelemetry-java",
+  "sha": "759962acb842fae8aa8fa204bd4ef1a2cccf8f8f",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50365004002",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "gradle-opentelemetry-java-depot-cache-github-rolling-145",
+  "cache_restore_tracked": true,
+  "seconds": 749.482,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 749482,
+        "cpu_busy_percent": 92.6,
+        "cpu_iowait_percent": 0.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 17.9,
+        "disk_write_iops": 69.1,
+        "disk_read_mib_s": 0.5,
+        "disk_write_mib_s": 9.4,
+        "disk_busy_percent": 5.6,
+        "disk_mean_in_flight": 2.0,
+        "cpu_pressure_percent": 67.3,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 1.8
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "fdb7a351dd2206de4b533e11c5f3718c1cd12267",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-18T18:53:05Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50365004002/job/155377377557",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-18T18:52:40Z",
+  "job_completed_at": "2026-12-18T19:05:38Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 778.0
+}
