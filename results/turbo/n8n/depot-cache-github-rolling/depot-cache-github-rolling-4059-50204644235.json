@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4059,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "831a458b6790f59af8c0919fc29f476916d8bb1b",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50204644235",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-depot-cache-github-rolling-4058",
+  "cache_restore_tracked": true,
+  "seconds": 152.526,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 152526,
+        "cpu_busy_percent": 52.9,
+        "cpu_iowait_percent": 2.9,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 8.1,
+        "disk_write_iops": 1058.5,
+        "disk_read_mib_s": 0.4,
+        "disk_write_mib_s": 56.4,
+        "disk_busy_percent": 10.0,
+        "disk_mean_in_flight": 17.5,
+        "cpu_pressure_percent": 14.0,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 3.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "2e7e3280b778fd01357a68348f3c26221167d901",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-18T01:53:24Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50204644235/job/154834548226",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-18T01:52:53Z",
+  "job_completed_at": "2026-12-18T01:55:59Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 186.0
+}
