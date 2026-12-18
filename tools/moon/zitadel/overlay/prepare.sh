@@ -1,5 +1,11 @@
 set -eu
 if [ -d upstream/.moon ]; then
+  cat > .bin/moon.tmp <<'SH'
+#!/bin/sh
+exec "$BENCH_DIR/upstream/node_modules/.bin/moon" "$@"
+SH
+  chmod +x .bin/moon.tmp
+  mv .bin/moon.tmp .bin/moon
   exit 0
 fi
 case "$(uname -sm)" in

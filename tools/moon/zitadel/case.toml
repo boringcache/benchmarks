@@ -13,7 +13,7 @@ shared = [".pnpm-store"]
 
 [env]
 CI = "true"
-PATH = "${BENCH_DIR}/.bin:${BENCH_DIR}/upstream/node_modules/.bin:${PATH}"
+PATH = "${BENCH_DIR}/.bin:${PATH}"
 npm_config_store_dir = "${BENCH_DIR}/.pnpm-store"
 
 [runs]
