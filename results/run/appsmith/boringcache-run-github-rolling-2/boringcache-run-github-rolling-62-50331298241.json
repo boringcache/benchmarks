@@ -1,0 +1,75 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "boringcache-run",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 62,
+  "scope": "boringcache-run-github-rolling-2",
+  "cache_scope": "boringcache-run-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "c2f6914de3c8ce49e9835bb709199857a04335ea",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50331298241",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": null,
+  "seconds": 140.836,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 140836,
+        "cpu_busy_percent": 54.8,
+        "cpu_iowait_percent": 4.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 76.8,
+        "disk_write_iops": 66.4,
+        "disk_read_mib_s": 1.1,
+        "disk_write_mib_s": 80.9,
+        "disk_busy_percent": 18.2,
+        "disk_mean_in_flight": 25.2,
+        "cpu_pressure_percent": 16.1,
+        "memory_pressure_percent": 0.6,
+        "io_pressure_percent": 7.8
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 67
+    }
+  },
+  "evidence": [
+    "boringcache-run-github-rolling-62-50331298241.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.55.1"
+  },
+  "product_args": [
+    "--profile=build",
+    "--no-git",
+    "--fail-on-cache-error"
+  ],
+  "harness": {
+    "commit": "14cf1436d628b258c0f31d934a9d5df1a0169ff6",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-18T15:56:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50331298241/job/155260433640",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-18T15:53:26Z",
+  "job_completed_at": "2026-12-18T15:58:24Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 298.0
+}
