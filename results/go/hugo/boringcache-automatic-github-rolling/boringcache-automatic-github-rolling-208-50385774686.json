@@ -1,0 +1,92 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 208,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "c0a538442f4e16e3ca5b037ec40c26ac9b610736",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50385774686",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 72.256,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "gocache": {
+          "hits": 1731,
+          "misses": 312,
+          "writes": 502,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "go-mod-cache": [
+          "hit",
+          "save_completed"
+        ]
+      },
+      "fresh": 0,
+      "hits": 1731,
+      "misses": 312,
+      "writes": 502,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 72256,
+        "cpu_busy_percent": 49.3,
+        "cpu_iowait_percent": 0.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 3.9,
+        "disk_write_iops": 114.1,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 45.6,
+        "disk_busy_percent": 8.1,
+        "disk_mean_in_flight": 3.8,
+        "cpu_pressure_percent": 26.0,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 1.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-208-50385774686.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.56.0"
+  },
+  "harness": {
+    "commit": "3bb7c8ae4319c89de9bb0e4a3421969b14b59678",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-18T20:52:35Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50385774686/job/155451118138",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-18T20:52:17Z",
+  "job_completed_at": "2026-12-18T20:53:55Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 98.0,
+  "post_job_save_seconds": 4.269
+}
