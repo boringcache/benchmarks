@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1180,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "0f688f89a24d616898066ee1c503d0439db030ff",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50495325591",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1179",
+  "cache_restore_tracked": true,
+  "seconds": 188.56,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 188560,
+        "cpu_busy_percent": 77.7,
+        "cpu_iowait_percent": 0.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 0.5,
+        "disk_write_iops": 246.2,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 24.8,
+        "disk_busy_percent": 5.0,
+        "disk_mean_in_flight": 1.5,
+        "cpu_pressure_percent": 21.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "38a26f07af51820db5ff2f95528770d1934dfe16",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-19T13:53:21Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50495325591/job/155806974217",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-19T13:52:31Z",
+  "job_completed_at": "2026-12-19T13:56:34Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 243.0
+}
