@@ -1,0 +1,92 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4095,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "aabb44008cd5bea75da133d9df49cbdededf5254",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50507338801",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 92.494,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "turborepo": {
+          "hits": 85,
+          "misses": 1,
+          "writes": 2,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "pnpm-store": [
+          "hit",
+          "save_completed"
+        ]
+      },
+      "fresh": 0,
+      "hits": 85,
+      "misses": 1,
+      "writes": 2,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 92494,
+        "cpu_busy_percent": 33.5,
+        "cpu_iowait_percent": 7.7,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 16.6,
+        "disk_write_iops": 1030.4,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 75.0,
+        "disk_busy_percent": 35.2,
+        "disk_mean_in_flight": 21.3,
+        "cpu_pressure_percent": 7.4,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 10.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-4095-50507338801.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "harness": {
+    "commit": "d252789d439b702772d93e3b6ff73c549b6fa19c",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-19T15:53:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50507338801/job/155844152538",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-19T15:52:57Z",
+  "job_completed_at": "2026-12-19T15:55:12Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 135.0,
+  "post_job_save_seconds": 4.868
+}
