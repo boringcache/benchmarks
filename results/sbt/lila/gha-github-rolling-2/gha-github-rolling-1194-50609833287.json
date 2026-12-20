@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1194,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "21a86b3f92aeb4fe6091af2e5b45c76f06d39b2a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50609833287",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1193",
+  "cache_restore_tracked": true,
+  "seconds": 184.658,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 184658,
+        "cpu_busy_percent": 72.6,
+        "cpu_iowait_percent": 4.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 6.4,
+        "disk_write_iops": 375.9,
+        "disk_read_mib_s": 0.4,
+        "disk_write_mib_s": 42.9,
+        "disk_busy_percent": 23.5,
+        "disk_mean_in_flight": 16.5,
+        "cpu_pressure_percent": 20.3,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 8.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "4ab3dc81f26c4b798db8effadebeb79e4a5f4d7b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-20T09:53:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50609833287/job/156163910407",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-20T09:52:58Z",
+  "job_completed_at": "2026-12-20T09:56:38Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 220.0
+}
