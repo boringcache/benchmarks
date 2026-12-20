@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1193,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "6daf89cbf3a4ec4a815c9b4cb09269bf02c47c14",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50604116984",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1192",
+  "cache_restore_tracked": true,
+  "seconds": 401.585,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 401585,
+        "cpu_busy_percent": 85.7,
+        "cpu_iowait_percent": 0.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 26.0,
+        "disk_write_iops": 101.6,
+        "disk_read_mib_s": 0.4,
+        "disk_write_mib_s": 19.6,
+        "disk_busy_percent": 3.4,
+        "disk_mean_in_flight": 1.0,
+        "cpu_pressure_percent": 46.9,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 0.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "25d0abdbc3a940a8a22a8324dbfe84862ad41d6a",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-20T08:53:50Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50604116984/job/156145876631",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-20T08:53:09Z",
+  "job_completed_at": "2026-12-20T09:00:37Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 448.0
+}
