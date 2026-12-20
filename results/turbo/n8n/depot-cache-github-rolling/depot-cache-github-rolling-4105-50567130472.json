@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4105,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "8061918bf7743221c4fb5a307e4d3bef05e934b6",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50567130472",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-depot-cache-github-rolling-4104",
+  "cache_restore_tracked": true,
+  "seconds": 156.153,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 156153,
+        "cpu_busy_percent": 70.3,
+        "cpu_iowait_percent": 7.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 3.8,
+        "disk_write_iops": 1567.7,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 63.8,
+        "disk_busy_percent": 28.1,
+        "disk_mean_in_flight": 18.9,
+        "cpu_pressure_percent": 45.5,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 10.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "137c31dcaf47549abaa5774727a7f66362ad2b82",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-20T01:53:06Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50567130472/job/156030774665",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-20T01:52:32Z",
+  "job_completed_at": "2026-12-20T01:55:46Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 194.0
+}
