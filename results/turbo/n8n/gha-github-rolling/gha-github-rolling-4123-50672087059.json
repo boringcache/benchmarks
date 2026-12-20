@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4123,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "6db161371164fba5257016873bbae4d840bbfd41",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50672087059",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4122",
+  "cache_restore_tracked": true,
+  "seconds": 107.142,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 107142,
+        "cpu_busy_percent": 40.2,
+        "cpu_iowait_percent": 14.7,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 13.5,
+        "disk_write_iops": 2346.6,
+        "disk_read_mib_s": 0.7,
+        "disk_write_mib_s": 135.6,
+        "disk_busy_percent": 65.9,
+        "disk_mean_in_flight": 53.7,
+        "cpu_pressure_percent": 6.9,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 24.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 76
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "19e24a7a7987651dc23b07d8629ffe706d62063b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-20T19:53:38Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50672087059/job/156358628181",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-20T19:53:06Z",
+  "job_completed_at": "2026-12-20T19:55:29Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 143.0
+}
