@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1221,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "bff9db79cce913d533b9062120d488bd2eba7cc7",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50873835776",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1220",
+  "cache_restore_tracked": true,
+  "seconds": 197.236,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 197236,
+        "cpu_busy_percent": 63.5,
+        "cpu_iowait_percent": 8.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 8.1,
+        "disk_write_iops": 411.8,
+        "disk_read_mib_s": 0.5,
+        "disk_write_mib_s": 59.8,
+        "disk_busy_percent": 33.4,
+        "disk_mean_in_flight": 27.2,
+        "cpu_pressure_percent": 15.8,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 14.1
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 76
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "880307233afef680deba936d33b8d5d32cd1996f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-21T18:53:30Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50873835776/job/157028214668",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-21T18:52:56Z",
+  "job_completed_at": "2026-12-21T18:56:50Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 234.0
+}
