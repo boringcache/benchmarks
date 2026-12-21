@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4149,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "582dbf0a26b590ef68139e3ab6bf7c5d82048ff7",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50907626580",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-depot-cache-github-rolling-4148",
+  "cache_restore_tracked": true,
+  "seconds": 172.432,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 172432,
+        "cpu_busy_percent": 74.6,
+        "cpu_iowait_percent": 5.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 7.0,
+        "disk_write_iops": 1393.0,
+        "disk_read_mib_s": 0.4,
+        "disk_write_mib_s": 53.0,
+        "disk_busy_percent": 23.4,
+        "disk_mean_in_flight": 15.3,
+        "cpu_pressure_percent": 47.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 7.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "8cb7e15559323d71bf5087f19441666d3170c297",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-21T21:53:18Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50907626580/job/157144888217",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-21T21:52:44Z",
+  "job_completed_at": "2026-12-21T21:56:14Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 210.0
+}
