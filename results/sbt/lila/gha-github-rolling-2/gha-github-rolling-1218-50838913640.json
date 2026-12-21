@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1218,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "e38d97a05fb15c2bf66c13e4f979a0927315d176",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50838913640",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1210",
+  "cache_restore_tracked": true,
+  "seconds": 385.581,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 385581,
+        "cpu_busy_percent": 86.9,
+        "cpu_iowait_percent": 0.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 7.2,
+        "disk_write_iops": 109.8,
+        "disk_read_mib_s": 0.2,
+        "disk_write_mib_s": 22.8,
+        "disk_busy_percent": 4.0,
+        "disk_mean_in_flight": 1.2,
+        "cpu_pressure_percent": 46.9,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 0.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 76
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d4e73823b6f5fb16a2a51d06663d200e165dbd83",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-21T15:54:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50838913640/job/156906663644",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-21T15:53:25Z",
+  "job_completed_at": "2026-12-21T16:00:29Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 424.0
+}
