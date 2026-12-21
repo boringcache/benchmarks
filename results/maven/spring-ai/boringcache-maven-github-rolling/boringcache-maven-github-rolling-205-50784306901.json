@@ -1,0 +1,697 @@
+{
+  "adapter_command": "maven",
+  "case": "spring-ai",
+  "lane": "boringcache-maven",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 205,
+  "scope": "boringcache-maven-github-rolling",
+  "cache_scope": "boringcache-maven-github-rolling",
+  "cache_seeded": false,
+  "repo": "spring-projects/spring-ai",
+  "sha": "4a8d3fd9047b31363f69d820e1c001a54e51f37e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50784306901",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 124.751,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1797850534947,
+      "run_id": "50784306901",
+      "session_id": "proxy-summary-396bc945-7a3a-43ef-a1f2-16f2a9febd65",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 109320,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "cache-registry",
+      "adapter": "maven",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 70.0,
+          "cpu_iowait_percent": 3.6,
+          "cpu_pressure_percent": 5.9,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 9.1,
+          "disk_read_mb": 1.4,
+          "disk_written_mb": 6054.6,
+          "interval_ms": 123595,
+          "io_pressure_percent": 4.3,
+          "memory_pressure_percent": 0.0,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "disk_available_gb": 83,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "maven",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 109320,
+        "fail_on_cache_error": true,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "cache-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 630,
+        "storage_download_failed_attempts": 0,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 80,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 46,
+          "cache_blobs_download_urls": 74,
+          "cache_blobs_upload_urls": 63,
+          "cache_kv_entries_current_version": 65,
+          "cache_kv_entries_download_urls": 227,
+          "cache_kv_entries_upsert": 58,
+          "cache_kv_entry_reads": 40,
+          "cache_rollups_ingest": 79,
+          "cache_session_evidence_confirm": 108,
+          "cache_session_evidence_prepare": 55
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 72,
+          "cache_blobs_download_urls": 203,
+          "cache_blobs_upload_urls": 77,
+          "cache_kv_entries_current_version": 65,
+          "cache_kv_entries_download_urls": 227,
+          "cache_kv_entries_upsert": 75,
+          "cache_kv_entry_reads": 40,
+          "cache_rollups_ingest": 95,
+          "cache_session_evidence_confirm": 115,
+          "cache_session_evidence_prepare": 85
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 15,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 25,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 10,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 6,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 65,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_commit": 46,
+          "cache_blobs_download_urls": 74,
+          "cache_blobs_upload_urls": 63,
+          "cache_kv_entries_current_version": 65,
+          "cache_kv_entries_download_urls": 227,
+          "cache_kv_entries_upsert": 58,
+          "cache_kv_entry_reads": 40,
+          "cache_rollups_ingest": 79,
+          "cache_session_evidence_confirm": 108,
+          "cache_session_evidence_prepare": 55
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_commit": 72,
+          "cache_blobs_download_urls": 203,
+          "cache_blobs_upload_urls": 77,
+          "cache_kv_entries_current_version": 65,
+          "cache_kv_entries_download_urls": 227,
+          "cache_kv_entries_upsert": 75,
+          "cache_kv_entry_reads": 40,
+          "cache_rollups_ingest": 95,
+          "cache_session_evidence_confirm": 115,
+          "cache_session_evidence_prepare": 85
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_commit": 15,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 25,
+          "cache_kv_entries_current_version": 1,
+          "cache_kv_entries_download_urls": 1,
+          "cache_kv_entries_upsert": 10,
+          "cache_kv_entry_reads": 1,
+          "cache_rollups_ingest": 6,
+          "cache_session_evidence_confirm": 2,
+          "cache_session_evidence_prepare": 2
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_kv_entries_current_version": 0,
+          "cache_kv_entries_download_urls": 0,
+          "cache_kv_entries_upsert": 0,
+          "cache_kv_entry_reads": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 65,
+        "total_retry_count": 0
+      },
+      "storage": {},
+      "lifecycle": {
+        "publication_drain_duration_ms": 358
+      },
+      "oci": {
+        "buildkit_enrichment": "not_applicable",
+        "oci_negative_generation": 0
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 345043,
+        "startup_prefetch_blobs_per_sec": 346,
+        "startup_prefetch_bytes_per_sec": 119701161,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 194,
+        "startup_prefetch_concurrency_adjustment_count": 1,
+        "startup_prefetch_concurrency_adjustments": "shared_download_policy:64->80",
+        "startup_prefetch_concurrency_reason": "machine_governor",
+        "startup_prefetch_concurrency_source": "auto",
+        "startup_prefetch_deferred_trial_blobs": 0,
+        "startup_prefetch_deferred_trial_bytes": 0,
+        "startup_prefetch_demand_max_wait_ms": 0,
+        "startup_prefetch_demand_wait_ms": 0,
+        "startup_prefetch_demand_waits": 0,
+        "startup_prefetch_duration_ms": 1816,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 80,
+        "startup_prefetch_generation": 157,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 0,
+        "startup_prefetch_initial_concurrency": 64,
+        "startup_prefetch_inserted": 630,
+        "startup_prefetch_max_concurrency": 1000,
+        "startup_prefetch_max_observed_concurrency": 80,
+        "startup_prefetch_mode": "recent-reads",
+        "startup_prefetch_observation_count": 2,
+        "startup_prefetch_recent_read_blobs": 1,
+        "startup_prefetch_recent_read_bytes": 8759,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 630,
+        "startup_prefetch_target_bytes": 217377310,
+        "startup_prefetch_total_unique_blobs": 3207,
+        "startup_prefetch_trial_budget_bytes": 434580262,
+        "startup_prefetch_trial_expected_read_bytes": 217290131,
+        "startup_prefetch_unplanned_blobs": 0,
+        "startup_prefetch_unplanned_bytes": 0,
+        "startup_prefetch_unused_blobs": 629,
+        "startup_prefetch_unused_bytes": 217368551,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 630,
+        "startup_prefetch_used_blobs": 1,
+        "startup_prefetch_used_bytes": 8759,
+        "startup_prefetch_write_trial_blobs": 629,
+        "startup_prefetch_write_trial_bytes": 217368551
+      },
+      "kv_upload": {
+        "kv_upload_allowed_concurrency_max": 1,
+        "kv_upload_already_present_blobs": 49,
+        "kv_upload_batches": 10,
+        "kv_upload_blobs_per_sec": 0,
+        "kv_upload_concurrency_reason": "adaptive_ramp",
+        "kv_upload_concurrency_source": "auto",
+        "kv_upload_duration_ms": 480,
+        "kv_upload_failed_blobs": 0,
+        "kv_upload_final_concurrency_max": 1,
+        "kv_upload_initial_concurrency_max": 1,
+        "kv_upload_missing_local_blobs": 0,
+        "kv_upload_requested_blobs": 0,
+        "kv_upload_uploaded_blobs": 0,
+        "kv_upload_uploaded_bytes": 0,
+        "kv_upload_writethrough_failure_bytes": 0,
+        "kv_upload_writethrough_failure_count": 0,
+        "kv_upload_writethrough_pressure_skip_bytes": 0,
+        "kv_upload_writethrough_pressure_skip_count": 0,
+        "kv_upload_writethrough_uploaded_blobs": 49,
+        "kv_upload_writethrough_uploaded_bytes": 180280722
+      },
+      "singleflight": {
+        "singleflight_kv_download_leaders": 630,
+        "singleflight_kv_lookup_leaders": 14
+      },
+      "kv_lookup": {
+        "kv_lookup_maven_after_refresh_miss": 14,
+        "kv_lookup_maven_published_fast_hit": 1,
+        "kv_lookup_maven_published_fast_miss": 14
+      },
+      "local_cache": {
+        "blob_read": {
+          "blob_read_local_avg_ms": 0,
+          "blob_read_local_bytes": 8759,
+          "blob_read_local_count": 1,
+          "blob_read_local_hit_rate_pct": 0,
+          "blob_read_remote_avg_ms": 116,
+          "blob_read_remote_bytes": 217377310,
+          "blob_read_remote_count": 630
+        },
+        "blob_read_cache_bytes": 397658032,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "oci_body": {}
+      },
+      "buildkit": {
+        "run_classification": "not_applicable"
+      },
+      "native_tool": {
+        "schema_version": "native_tool_evidence.v1",
+        "source": "maven_cache_report",
+        "tool": "maven"
+      },
+      "unit_evidence": {
+        "build_succeeded": false,
+        "capabilities": {
+          "cache_source": true,
+          "critical_path": false,
+          "dependencies": false,
+          "execution_reasons": false,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": false
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 1,
+          "cached_local": 0,
+          "cached_remote": 1,
+          "executed": 13,
+          "observed": 15,
+          "scope": "modules"
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "maven_cache_report",
+        "tool": "maven",
+        "truncated": false,
+        "unit_kind": "module",
+        "units": [
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-vector-store",
+              "checksum": "ced05277945ab165",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:0",
+            "key": "cfdacc9a32a69ef36615c50993f8d00a58e0ffac724a48f0c4f5bec09e4002bb",
+            "label": "org.springframework.ai:spring-ai-vector-store",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-model",
+              "checksum": "fa3e39df3c3eb583",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:1",
+            "key": "9413d80188a6d48c19790f253bd1b4510c251ea653df64564a68a04616a4e331",
+            "label": "org.springframework.ai:spring-ai-model",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-test",
+              "checksum": "9e7c8744c5d1389e",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:2",
+            "key": "d314c431158cdfc2962c96cfea9bc3ba03a1acd5f2d6784d34ccdfaa2d267735",
+            "label": "org.springframework.ai:spring-ai-test",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-bom",
+              "checksum": "feaac4bc27341437",
+              "checksum_matched": true,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": true
+            },
+            "cache_source": "remote",
+            "id": "maven-module:3",
+            "key": "89115224d89a2a582353fd2d5d78654612fc806b8c68d5aca8b74c6a5f64bda4",
+            "label": "org.springframework.ai:spring-ai-bom",
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-session",
+              "checksum": "5f0729e3cbbe28c9",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:4",
+            "key": "b5c3b6a71021cf96aa9de7edd7362127bc8d36b84a80c628e0830a688aca39a1",
+            "label": "org.springframework.ai:spring-ai-session",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-parent",
+              "checksum": "b39f0ad02117e188",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:5",
+            "key": "70cb24f4be49357e711e48e5808529a566eb5bded610c617e5b38fe07f6a9faf",
+            "label": "org.springframework.ai:spring-ai-parent",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-rag",
+              "checksum": "0d56a2357b04ca40",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:6",
+            "key": "47663e1b5a1ff0dfc88929adf95c9a54630011e3eebb278b564c2002a46324e9",
+            "label": "org.springframework.ai:spring-ai-rag",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-vector-store-advisor",
+              "checksum": "b26fb19b6dbf8bf2",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:7",
+            "key": "b596c7852e6576f9f121120b8c1f4c60ee76319e79dda49f361c97f2fe0370b2",
+            "label": "org.springframework.ai:spring-ai-vector-store-advisor",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "mcp-spring-webflux",
+              "checksum": "cd9750c57528bef7",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "source": "null"
+            },
+            "id": "maven-module:8",
+            "key": "3bbdcf9606a0b0027f10b99628a7e768f05e091ac5d14901e032750fb13ca34f",
+            "label": "org.springframework.ai:mcp-spring-webflux",
+            "state": "unknown"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-docs",
+              "checksum": "2eb7f3b476e161d3",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:9",
+            "key": "41faba9f58dbd0ec8066723d821427a3186817058150b5b744b204aaed7356b7",
+            "label": "org.springframework.ai:spring-ai-docs",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-transformers",
+              "checksum": "aaf07678bc7427e2",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:10",
+            "key": "5859144f0383313200e29b99b2635af09f205b5c43e245086ca8fb802bceb222",
+            "label": "org.springframework.ai:spring-ai-transformers",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-template-st",
+              "checksum": "bcc8309ae27ce192",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:11",
+            "key": "bfe51b896cd7d803103acc6cc1b9b6eb8bfb5b381bd8409d17465051fce491a2",
+            "label": "org.springframework.ai:spring-ai-template-st",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-tool-search-tool",
+              "checksum": "564d620433200d4e",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:12",
+            "key": "efb1683f1a7b5087fdb870946df338f1120299d92bc4671eff7fe60930f43555",
+            "label": "org.springframework.ai:spring-ai-tool-search-tool",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-commons",
+              "checksum": "8d7baaad470c468e",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:13",
+            "key": "03ee319315e8714da5fbba05a446eb3fc3cda0f479f862f2243a31fb8ab6a66c",
+            "label": "org.springframework.ai:spring-ai-commons",
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "artifact_id": "spring-ai-client-chat",
+              "checksum": "cb9974dd12b46a29",
+              "checksum_matched": false,
+              "group_id": "org.springframework.ai",
+              "lifecycle_matched": false,
+              "shared_to_remote": true
+            },
+            "id": "maven-module:14",
+            "key": "f7c7695c391eeb27dcfb9b33e6c1eafde18777dd84ba72107571e19b7300242f",
+            "label": "org.springframework.ai:spring-ai-client-chat",
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "maven",
+          "candidates": [
+            {
+              "confidence": "high",
+              "evidence": {
+                "bytes_read": 8759,
+                "hit_rate": 6.7,
+                "hits": 1,
+                "misses": 14
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 109320,
+            "errors": 0,
+            "hit_rate": 6.7,
+            "hits": 1,
+            "misses": 14,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 49
+          },
+          "primary_bottleneck": "cache_miss_quality",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 6.7,
+          "hits": 1,
+          "likely_reason": "mixed_existing_and_new_work",
+          "misses": 14,
+          "state": "warm_mixed",
+          "writes": 49
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "cache_miss_quality"
+      }
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 124751,
+        "cpu_busy_percent": 69.6,
+        "cpu_iowait_percent": 3.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 2.4,
+        "disk_write_iops": 97.2,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 48.5,
+        "disk_busy_percent": 9.0,
+        "disk_mean_in_flight": 3.1,
+        "cpu_pressure_percent": 5.8,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 4.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-maven-github-rolling-205-50784306901.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "harness": {
+    "commit": "bc2ecd3a8c2b10303198a0d70d40ded360e05d4a",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-21T10:53:30Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50784306901/job/156719275865",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-21T10:52:59Z",
+  "job_completed_at": "2026-12-21T10:55:38Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 159.0
+}
