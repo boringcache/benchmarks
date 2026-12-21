@@ -1,0 +1,66 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "buildbuddy",
+  "provider": "buildbuddy",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 314,
+  "scope": "buildbuddy-github-rolling",
+  "cache_scope": "buildbuddy-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "dcff5f8492fb852fc53ea715a9398e3e5f33179a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/50826907946",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 142.153,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 142153,
+        "cpu_busy_percent": 41.9,
+        "cpu_iowait_percent": 0.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 22.2,
+        "disk_write_iops": 115.8,
+        "disk_read_mib_s": 0.9,
+        "disk_write_mib_s": 22.4,
+        "disk_busy_percent": 4.1,
+        "disk_mean_in_flight": 1.1,
+        "cpu_pressure_percent": 23.6,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.8
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "7a8ec314b932ff0e60e87a57eb49d2d3cf9b7a02",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-21T14:53:46Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/50826907946/job/156864766495",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-21T14:53:22Z",
+  "job_completed_at": "2026-12-21T14:56:13Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 171.0
+}
