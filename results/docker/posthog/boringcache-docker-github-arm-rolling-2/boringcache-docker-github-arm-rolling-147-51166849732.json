@@ -1,0 +1,71 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "boringcache-docker",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 147,
+  "scope": "boringcache-docker-github-arm-rolling-2",
+  "cache_scope": "boringcache-docker-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "9d74a49dcf14fe3565fd4fb9fa5cf3e2cf69eccb",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51166849732",
+  "attempt": 1,
+  "capabilities": [
+    "layers"
+  ],
+  "cache_restored_key": null,
+  "seconds": 675.866,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 675866,
+        "cpu_busy_percent": 62.7,
+        "cpu_iowait_percent": 10.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 935.2,
+        "disk_write_iops": 804.5,
+        "disk_read_mib_s": 27.6,
+        "disk_write_mib_s": 51.9,
+        "disk_busy_percent": 33.7,
+        "disk_mean_in_flight": 12.8,
+        "cpu_pressure_percent": 32.3,
+        "memory_pressure_percent": 1.7,
+        "io_pressure_percent": 14.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    },
+    "image_platform": "linux/arm64"
+  },
+  "evidence": [],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "harness": {
+    "commit": "3b69aea4b6c0fbcef846aeb94d73dadaca0b0bbd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-22T20:54:04Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51166849732/job/158026984821",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-22T20:53:05Z",
+  "job_completed_at": "2026-12-22T21:05:24Z",
+  "queue_seconds": 4.0,
+  "job_seconds": 739.0
+}

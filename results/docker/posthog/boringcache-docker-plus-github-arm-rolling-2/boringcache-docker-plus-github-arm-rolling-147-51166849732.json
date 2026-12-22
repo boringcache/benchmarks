@@ -1,0 +1,73 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "boringcache-docker-plus",
+  "provider": "boringcache",
+  "level": "plus",
+  "runner": "github-arm",
+  "runner_label": "ubuntu-24.04-arm",
+  "machine": "github arm 4c",
+  "phase": "rolling",
+  "step": 147,
+  "scope": "boringcache-docker-plus-github-arm-rolling-2",
+  "cache_scope": "boringcache-docker-plus-github-arm-rolling-2",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "9d74a49dcf14fe3565fd4fb9fa5cf3e2cf69eccb",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51166849732",
+  "attempt": 1,
+  "capabilities": [
+    "layers",
+    "tool-cache",
+    "mount-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 637.652,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Neoverse-N2",
+      "cores": 4,
+      "memory_mb": 15941,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 637652,
+        "cpu_busy_percent": 64.0,
+        "cpu_iowait_percent": 8.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 924.7,
+        "disk_write_iops": 877.9,
+        "disk_read_mib_s": 28.9,
+        "disk_write_mib_s": 53.8,
+        "disk_busy_percent": 28.6,
+        "disk_mean_in_flight": 11.0,
+        "cpu_pressure_percent": 32.7,
+        "memory_pressure_percent": 1.5,
+        "io_pressure_percent": 11.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 79
+    },
+    "image_platform": "linux/arm64"
+  },
+  "evidence": [],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "harness": {
+    "commit": "3b69aea4b6c0fbcef846aeb94d73dadaca0b0bbd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-22T20:54:05Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51166849732/job/158026984933",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-22T20:53:06Z",
+  "job_completed_at": "2026-12-22T21:04:49Z",
+  "queue_seconds": 5.0,
+  "job_seconds": 703.0
+}
