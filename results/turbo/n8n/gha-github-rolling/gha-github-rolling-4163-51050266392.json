@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4163,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "528a88a4531c4692c17e210731ba160d355eeb88",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51050266392",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4162",
+  "cache_restore_tracked": true,
+  "seconds": 235.297,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 235297,
+        "cpu_busy_percent": 58.8,
+        "cpu_iowait_percent": 12.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 117.4,
+        "disk_write_iops": 1206.1,
+        "disk_read_mib_s": 5.3,
+        "disk_write_mib_s": 82.7,
+        "disk_busy_percent": 40.5,
+        "disk_mean_in_flight": 40.0,
+        "cpu_pressure_percent": 34.1,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 18.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 74
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "3e994a6168306eddad2caeb64fd98dd0a8daf2e8",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-22T11:53:31Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51050266392/job/157621331197",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-22T11:52:55Z",
+  "job_completed_at": "2026-12-22T11:57:31Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 276.0
+}
