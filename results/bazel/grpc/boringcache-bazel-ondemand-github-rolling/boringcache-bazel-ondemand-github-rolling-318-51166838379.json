@@ -1,0 +1,72 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "boringcache-bazel-ondemand",
+  "provider": "boringcache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 318,
+  "scope": "boringcache-bazel-ondemand-github-rolling",
+  "cache_scope": "boringcache-bazel-ondemand-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "b93d80c57c96d7d2f710b3a8539510c43d3c4a9a",
+  "cache_save_timing": "in-phase",
+  "experimental": true,
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51166838379",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 2590.834,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 2590834,
+        "cpu_busy_percent": 99.2,
+        "cpu_iowait_percent": 0.1,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.8,
+        "disk_write_iops": 22.7,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 2.1,
+        "disk_busy_percent": 1.7,
+        "disk_mean_in_flight": 0.6,
+        "cpu_pressure_percent": 37.5,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "product_args": [
+    "--on-demand"
+  ],
+  "harness": {
+    "commit": "3b69aea4b6c0fbcef846aeb94d73dadaca0b0bbd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-22T20:53:54Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51166838379/job/158027316695",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-22T20:53:31Z",
+  "job_completed_at": "2026-12-22T21:37:09Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 2618.0
+}
