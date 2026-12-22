@@ -1,0 +1,67 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 753,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "bbb31f49a9fe1f405125bac316fcb695f3f6944d",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51114974279",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-storybook-gha-github-rolling-749",
+  "cache_restore_tracked": true,
+  "seconds": 6.619,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 6619,
+        "cpu_busy_percent": 27.5,
+        "cpu_iowait_percent": 10.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 4.5,
+        "disk_write_iops": 863.9,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 112.3,
+        "disk_busy_percent": 58.8,
+        "disk_mean_in_flight": 29.6,
+        "cpu_pressure_percent": 2.1,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 13.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "d6616947b34d6c269ffad338e093ab251bba5949",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-22T16:53:09Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51114974279/job/157845905489",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-22T16:52:47Z",
+  "job_completed_at": "2026-12-22T16:53:19Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 32.0
+}
