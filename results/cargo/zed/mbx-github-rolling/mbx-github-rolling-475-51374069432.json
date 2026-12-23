@@ -1,0 +1,69 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "mbx",
+  "provider": "mbx",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 475,
+  "scope": "mbx-github-rolling",
+  "cache_scope": "mbx-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "7fc0876349576444bde0d3f09c4a342e5f3832b8",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51374069432",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3015.361,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 3015361,
+        "cpu_busy_percent": 91.6,
+        "cpu_iowait_percent": 0.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 84.9,
+        "disk_write_iops": 34.1,
+        "disk_read_mib_s": 2.3,
+        "disk_write_mib_s": 9.3,
+        "disk_busy_percent": 2.2,
+        "disk_mean_in_flight": 0.4,
+        "cpu_pressure_percent": 30.9,
+        "memory_pressure_percent": 0.2,
+        "io_pressure_percent": 0.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "3a535f6792c7e3e54ef32f557ce578d7e50a6efc",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-23T15:56:22Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51374069432/job/158727458608",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-23T15:53:36Z",
+  "job_completed_at": "2026-12-23T16:46:42Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 3186.0,
+  "post_job_save_seconds": 0.154
+}
