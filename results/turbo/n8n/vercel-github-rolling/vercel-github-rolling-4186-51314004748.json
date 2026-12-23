@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4186,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "edb2c67da02478eae95830a6df0592435b1c0355",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51314004748",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4185",
+  "cache_restore_tracked": true,
+  "seconds": 88.206,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 88206,
+        "cpu_busy_percent": 40.9,
+        "cpu_iowait_percent": 13.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 5.9,
+        "disk_write_iops": 2631.0,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 108.7,
+        "disk_busy_percent": 48.5,
+        "disk_mean_in_flight": 32.8,
+        "cpu_pressure_percent": 8.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 17.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a7d16943449dd3f0807d9d196575b520712b5655",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-23T10:54:06Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51314004748/job/158521169211",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-23T10:53:28Z",
+  "job_completed_at": "2026-12-23T10:55:39Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 131.0
+}
