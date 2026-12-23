@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4180,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "7f0c943aada0294ff17818c245b4b533a2f693b7",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51250779096",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4179",
+  "cache_restore_tracked": true,
+  "seconds": 89.567,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 89567,
+        "cpu_busy_percent": 41.9,
+        "cpu_iowait_percent": 13.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 5.2,
+        "disk_write_iops": 2660.0,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 109.0,
+        "disk_busy_percent": 54.9,
+        "disk_mean_in_flight": 35.0,
+        "cpu_pressure_percent": 14.1,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 18.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "976186d6b6ec9c7f7afe8ed864ed3530fec12c9b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-23T04:54:04Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51250779096/job/158310199788",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-23T04:53:31Z",
+  "job_completed_at": "2026-12-23T04:55:39Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 128.0
+}
