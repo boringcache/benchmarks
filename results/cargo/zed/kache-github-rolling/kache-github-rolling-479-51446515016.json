@@ -1,0 +1,67 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "kache",
+  "provider": "kache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 479,
+  "scope": "kache-github-rolling",
+  "cache_scope": "kache-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "d1bef1b40ccca70c10f9412689617d30fcd66cfd",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51446515016",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache"
+  ],
+  "cache_restored_key": null,
+  "seconds": 2257.405,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 2257405,
+        "cpu_busy_percent": 80.8,
+        "cpu_iowait_percent": 1.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 112.4,
+        "disk_write_iops": 131.7,
+        "disk_read_mib_s": 4.2,
+        "disk_write_mib_s": 16.7,
+        "disk_busy_percent": 4.0,
+        "disk_mean_in_flight": 3.2,
+        "cpu_pressure_percent": 20.6,
+        "memory_pressure_percent": 0.7,
+        "io_pressure_percent": 2.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a6da1a3c9a15216b9642faa02b87aa8e9ad209ea",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-23T21:55:19Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51446515016/job/158977864767",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-23T21:52:40Z",
+  "job_completed_at": "2026-12-23T22:33:57Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 2477.0,
+  "post_job_save_seconds": 54.8
+}
