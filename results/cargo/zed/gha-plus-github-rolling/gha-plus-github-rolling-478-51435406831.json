@@ -1,0 +1,69 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 478,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "62e2c49adb55cf69fb547fa6d0851c02a85ee44c",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51435406831",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": "cargo-zed-gha-plus-github-rolling-477",
+  "cache_restore_tracked": true,
+  "seconds": 1446.835,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 1446835,
+        "cpu_busy_percent": 65.4,
+        "cpu_iowait_percent": 13.9,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 566.1,
+        "disk_write_iops": 251.0,
+        "disk_read_mib_s": 46.1,
+        "disk_write_mib_s": 56.2,
+        "disk_busy_percent": 37.2,
+        "disk_mean_in_flight": 14.8,
+        "cpu_pressure_percent": 18.5,
+        "memory_pressure_percent": 0.4,
+        "io_pressure_percent": 21.1
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 54
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "74f3a21556bdf710df9e3a7cc7b03d108e787da2",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-23T20:56:39Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51435406831/job/158939571103",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-23T20:53:17Z",
+  "job_completed_at": "2026-12-23T21:20:51Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 1654.0
+}
