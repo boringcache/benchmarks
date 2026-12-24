@@ -1,4 +1,4 @@
-FROM ruby:4.0.7-slim-trixie
+FROM ruby:4.0.10-slim-trixie
 
 ARG BORINGCACHE_VERSION
 ARG TARGETARCH
