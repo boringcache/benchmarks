@@ -1,0 +1,67 @@
+{
+  "adapter_command": "pants",
+  "case": "backend-ai",
+  "lane": "nativelink",
+  "provider": "nativelink",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 181,
+  "scope": "nativelink-github-rolling-2",
+  "cache_scope": "nativelink-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lablup/backend.ai",
+  "sha": "0715220ddeb78b2d1a2200a14554be70869457c3",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51539635489",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "pants-backend-ai-nativelink-github-rolling-2-179",
+  "cache_restore_tracked": true,
+  "seconds": 149.714,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 149714,
+        "cpu_busy_percent": 46.0,
+        "cpu_iowait_percent": 2.0,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 5.1,
+        "disk_write_iops": 107.0,
+        "disk_read_mib_s": 0.2,
+        "disk_write_mib_s": 61.4,
+        "disk_busy_percent": 9.1,
+        "disk_mean_in_flight": 7.3,
+        "cpu_pressure_percent": 12.3,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 3.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 75
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "b22629f7e03c1e0b0f1334aa4f516111768a6ffd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-24T07:52:44Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51539635489/job/159285660672",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-24T07:51:48Z",
+  "job_completed_at": "2026-12-24T07:55:19Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 211.0
+}
