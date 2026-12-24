@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4216,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "b3583bedb29dc6f577dce1147ffe749218571f8b",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51628642520",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4215",
+  "cache_restore_tracked": true,
+  "seconds": 97.95,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 97950,
+        "cpu_busy_percent": 61.1,
+        "cpu_iowait_percent": 5.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 6.5,
+        "disk_write_iops": 1842.8,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 86.6,
+        "disk_busy_percent": 16.1,
+        "disk_mean_in_flight": 28.3,
+        "cpu_pressure_percent": 13.0,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 6.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "832bea6e58349388b3dbd021a51df4127355b782",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-24T16:53:58Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51628642520/job/159583142361",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-24T16:53:24Z",
+  "job_completed_at": "2026-12-24T16:55:39Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 135.0
+}
