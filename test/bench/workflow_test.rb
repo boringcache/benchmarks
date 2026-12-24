@@ -144,7 +144,7 @@ class WorkflowTest < Minitest::Test
     workflow = YAML.load_file(File.expand_path("../../.github/workflows/project.yml", __dir__), aliases: true)
     cold = workflow.dig("jobs", "cold")
     warm = workflow.dig("jobs", "warm")
-    assert_equal "${{ inputs.release_check && 35 || 180 }}", cold.fetch("timeout-minutes")
+    assert_equal "${{ inputs.release_check && (inputs.project == 'bazel/grpc' && 60 || 35) || 180 }}", cold.fetch("timeout-minutes")
     assert_equal "${{ inputs.release_check && 15 || 180 }}", warm.fetch("timeout-minutes")
     assert_includes warm.fetch("needs"), "cold"
     assert_includes warm.fetch("if"), "(!inputs.release_check || needs.cold.result == 'success')"
