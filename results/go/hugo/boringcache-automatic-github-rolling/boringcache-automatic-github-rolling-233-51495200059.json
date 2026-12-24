@@ -1,0 +1,92 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 233,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "ee4f6ed622e945f1472c51726d3af7579e046ee1",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51495200059",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 141.3,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "gocache": {
+          "hits": 1847,
+          "misses": 253,
+          "writes": 329,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "go-mod-cache": [
+          "hit",
+          "save_completed"
+        ]
+      },
+      "fresh": 0,
+      "hits": 1847,
+      "misses": 253,
+      "writes": 329,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 141300,
+        "cpu_busy_percent": 9.4,
+        "cpu_iowait_percent": 0.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 2.2,
+        "disk_write_iops": 54.6,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 17.5,
+        "disk_busy_percent": 2.2,
+        "disk_mean_in_flight": 0.5,
+        "cpu_pressure_percent": 1.3,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-233-51495200059.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.56.1"
+  },
+  "harness": {
+    "commit": "13f964ab0dadf6507c9899777d8bd2b69afbaae9",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-24T02:53:57Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51495200059/job/159141167285",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-24T02:53:31Z",
+  "job_completed_at": "2026-12-24T02:56:31Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 180.0,
+  "post_job_save_seconds": 8.896
+}
