@@ -20,9 +20,9 @@ runs:
         printf '%s' "$JOB" > "$dir/job.json"
         echo "THROUGHPUT_DIR=$dir" >> "$GITHUB_ENV"
 
-    - uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+    - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
       with:
-        ruby-version: '4.0.7'
+        ruby-version: '4.0.10'
 
     - if: fromJSON(inputs.job).lane == 'boringcache'
       shell: bash
