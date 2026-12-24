@@ -110,7 +110,7 @@ An optional `setup` list applies to every lane of the tool, for example `setup =
 
 `release.toml` selects one project, BoringCache lane and hosted runner for each tool. Prefer a small upstream build with a verified output and a measured cold and warm run. Review elapsed job time, including setup, when changing a selection. Record the machine and both phases. Keep the broader projects and provider comparisons in their regular benchmark schedules.
 
-Release checks run the selected projects in parallel. The cold job has 35 minutes. A successful cold job starts a fresh runner for the warm job, which has 15 minutes. A failed or timed-out job stays visible in the release results.
+Release checks run the selected projects in parallel. The cold job has 35 minutes, or 60 minutes for Bazel gRPC. A successful cold job starts a fresh runner for the warm job, which has 15 minutes. A failed or timed-out job stays visible in the release results.
 
 ## lanes/<lane>.toml
 
