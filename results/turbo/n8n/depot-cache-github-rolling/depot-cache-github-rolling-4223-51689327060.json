@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4223,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "6f270c81be90d5d3fb78413b978cdda137cc8c54",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51689327060",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-depot-cache-github-rolling-4222",
+  "cache_restore_tracked": true,
+  "seconds": 197.69,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 197690,
+        "cpu_busy_percent": 73.0,
+        "cpu_iowait_percent": 5.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 3.5,
+        "disk_write_iops": 1161.1,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 43.0,
+        "disk_busy_percent": 23.9,
+        "disk_mean_in_flight": 23.5,
+        "cpu_pressure_percent": 47.5,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 7.9
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "e378081ddcc647aff3a2a9e34d7b6e5910d6696e",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-24T23:53:37Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51689327060/job/159784248953",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-24T23:52:57Z",
+  "job_completed_at": "2026-12-24T23:56:59Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 242.0
+}
