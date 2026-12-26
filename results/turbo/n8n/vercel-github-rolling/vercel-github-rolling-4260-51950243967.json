@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4260,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "154b265da34d32b1dda8c329a9d8ae80bea32c01",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51950243967",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4259",
+  "cache_restore_tracked": true,
+  "seconds": 49.291,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 49291,
+        "cpu_busy_percent": 40.2,
+        "cpu_iowait_percent": 13.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 23.8,
+        "disk_write_iops": 3511.9,
+        "disk_read_mib_s": 1.4,
+        "disk_write_mib_s": 154.0,
+        "disk_busy_percent": 35.4,
+        "disk_mean_in_flight": 55.6,
+        "cpu_pressure_percent": 5.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 14.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a336edba7059072e369968ffd95800675b811b21",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-26T12:52:59Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51950243967/job/160620764389",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-26T12:52:24Z",
+  "job_completed_at": "2026-12-26T12:53:53Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 89.0
+}
