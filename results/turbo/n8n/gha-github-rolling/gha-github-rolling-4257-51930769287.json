@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4257,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "d15553b186cc956e2ee481ed3c69ff09a5a9f9b3",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/51930769287",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4256",
+  "cache_restore_tracked": true,
+  "seconds": 387.302,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 387302,
+        "cpu_busy_percent": 36.2,
+        "cpu_iowait_percent": 21.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 872.8,
+        "disk_write_iops": 825.9,
+        "disk_read_mib_s": 31.7,
+        "disk_write_mib_s": 69.2,
+        "disk_busy_percent": 64.0,
+        "disk_mean_in_flight": 33.9,
+        "cpu_pressure_percent": 19.5,
+        "memory_pressure_percent": 0.3,
+        "io_pressure_percent": 37.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 72
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "425e5f34c299870dbcd1bcd414d2f602d00c3db4",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-26T10:04:07Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/51930769287/job/160562901932",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-26T10:03:30Z",
+  "job_completed_at": "2026-12-26T10:10:38Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 428.0
+}
