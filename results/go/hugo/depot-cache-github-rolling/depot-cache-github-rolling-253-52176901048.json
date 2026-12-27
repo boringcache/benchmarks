@@ -1,0 +1,67 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 253,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "a6bbad4293536ad2ce1d22e36deef122e5a8ae11",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52176901048",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "go-hugo-depot-cache-github-rolling-252",
+  "cache_restore_tracked": true,
+  "seconds": 88.392,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 88392,
+        "cpu_busy_percent": 68.0,
+        "cpu_iowait_percent": 1.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.7,
+        "disk_write_iops": 178.0,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 26.9,
+        "disk_busy_percent": 14.3,
+        "disk_mean_in_flight": 6.6,
+        "cpu_pressure_percent": 40.5,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 2.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "77455b050621007dcad4c2f09de7134fffb27cc9",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-27T21:53:35Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52176901048/job/161345434344",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-27T21:53:07Z",
+  "job_completed_at": "2026-12-27T21:55:07Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 120.0
+}
