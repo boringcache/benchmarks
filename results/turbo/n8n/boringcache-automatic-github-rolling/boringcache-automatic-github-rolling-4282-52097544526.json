@@ -1,0 +1,87 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4282,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "091c1a5cb227efdd7b7e4f0277693c38e08d126e",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52097544526",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 106.395,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "turborepo": {
+          "hits": 84,
+          "misses": 2,
+          "writes": 4,
+          "errors": 0
+        }
+      },
+      "archives": {},
+      "fresh": 0,
+      "hits": 84,
+      "misses": 2,
+      "writes": 4,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 106395,
+        "cpu_busy_percent": 45.8,
+        "cpu_iowait_percent": 7.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 13.8,
+        "disk_write_iops": 782.0,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 66.7,
+        "disk_busy_percent": 33.8,
+        "disk_mean_in_flight": 25.6,
+        "cpu_pressure_percent": 9.0,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 9.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-4282-52097544526.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.57.0"
+  },
+  "harness": {
+    "commit": "60287538b380742301e64f2541d7af543932c1c2",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-27T10:53:28Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52097544526/job/161091071374",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-27T10:52:51Z",
+  "job_completed_at": "2026-12-27T10:55:20Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 149.0,
+  "post_job_save_seconds": 1.483
+}
