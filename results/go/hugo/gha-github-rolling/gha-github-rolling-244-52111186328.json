@@ -1,0 +1,67 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 244,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "8ca8cb53d9cee98fa5ef5c388acf890b8f8dd085",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52111186328",
+  "attempt": 1,
+  "capabilities": [
+    "build-cache"
+  ],
+  "cache_restored_key": "go-hugo-gha-github-rolling-243",
+  "cache_restore_tracked": true,
+  "seconds": 74.34,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 74340,
+        "cpu_busy_percent": 21.1,
+        "cpu_iowait_percent": 22.7,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.9,
+        "disk_write_iops": 673.7,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 139.7,
+        "disk_busy_percent": 71.1,
+        "disk_mean_in_flight": 72.3,
+        "cpu_pressure_percent": 1.8,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 34.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 76
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c31a02df5c4daddbc07a1414683b5056bdd3d57f",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-27T12:52:45Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52111186328/job/161134807510",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-27T12:52:19Z",
+  "job_completed_at": "2026-12-27T12:54:04Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 105.0
+}
