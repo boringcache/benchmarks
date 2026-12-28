@@ -358,7 +358,7 @@ runs:
 
     - id: automatic-cache
       if: steps.prepare.outputs.ready == 'true' && inputs.lane == 'boringcache-automatic'
-      uses: boringcache/one@0c6d1e974189e39f4498280f3bbd57c749a7d78d
+      uses: boringcache/one@9b1893f7ca1636ca4ceb3d8405e9095d8c4cda8e
       with:
         mode: ci
         cli-version: ${{ inputs.cli-release || format('v{0}', steps.prepare.outputs.boringcache_version) }}
