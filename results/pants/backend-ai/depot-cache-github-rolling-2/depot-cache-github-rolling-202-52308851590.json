@@ -1,0 +1,67 @@
+{
+  "adapter_command": "pants",
+  "case": "backend-ai",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 202,
+  "scope": "depot-cache-github-rolling-2",
+  "cache_scope": "depot-cache-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lablup/backend.ai",
+  "sha": "cc9d9250b6027d0deae90b9a29c4bec49839b8a4",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52308851590",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "pants-backend-ai-depot-cache-github-rolling-2-201",
+  "cache_restore_tracked": true,
+  "seconds": 152.383,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 152383,
+        "cpu_busy_percent": 59.9,
+        "cpu_iowait_percent": 7.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1.2,
+        "disk_write_iops": 368.0,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 66.2,
+        "disk_busy_percent": 33.2,
+        "disk_mean_in_flight": 22.5,
+        "cpu_pressure_percent": 18.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 11.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 77
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "7be95aee5dc2e7ba4334e776609881dbf652399e",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-28T13:53:46Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52308851590/job/161774784845",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-28T13:52:58Z",
+  "job_completed_at": "2026-12-28T13:56:23Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 205.0
+}
