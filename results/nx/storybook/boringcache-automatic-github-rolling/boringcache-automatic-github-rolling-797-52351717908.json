@@ -1,0 +1,69 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 797,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "a3e14e771f32d6f6511f69b953fed4b6dbf81122",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52351717908",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 3.625,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 3625,
+        "cpu_busy_percent": 11.4,
+        "cpu_iowait_percent": 2.4,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 8.0,
+        "disk_write_iops": 257.4,
+        "disk_read_mib_s": 0.3,
+        "disk_write_mib_s": 18.4,
+        "disk_busy_percent": 11.6,
+        "disk_mean_in_flight": 8.1,
+        "cpu_pressure_percent": 0.4,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 5.0
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 83
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-797-52351717908.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.59.0"
+  },
+  "harness": {
+    "commit": "08fd6347e2ba6e9f79cc0782ca342a3074e63719",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-28T17:52:58Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52351717908/job/161921499717",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-28T17:52:36Z",
+  "job_completed_at": "2026-12-28T17:53:06Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 30.0,
+  "post_job_save_seconds": 0.0
+}
