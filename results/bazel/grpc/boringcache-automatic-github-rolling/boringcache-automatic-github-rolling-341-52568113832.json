@@ -1,0 +1,132 @@
+{
+  "adapter_command": "bazel",
+  "case": "grpc",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 341,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "grpc/grpc",
+  "sha": "a1834d03b9a9bafb445907d7dcd1c1f44fcfbb66",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52568113832",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 315.867,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "bazel": {
+          "hits": 11102,
+          "misses": 3,
+          "writes": 13,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "pip-cache": [
+          "miss",
+          "unused"
+        ],
+        "composer-cache": [
+          "miss",
+          "unused"
+        ],
+        "bundler": [
+          "miss",
+          "unused"
+        ],
+        "swiftpm-cache": [
+          "miss",
+          "unused"
+        ],
+        "uv-cache": [
+          "miss",
+          "unused"
+        ],
+        "nuget-packages": [
+          "miss",
+          "unused"
+        ],
+        "go-mod-cache": [
+          "miss",
+          "unused"
+        ],
+        "golangci-lint": [
+          "miss",
+          "unused"
+        ],
+        "gradle-modules": [
+          "miss",
+          "unused"
+        ],
+        "gradle-wrapper": [
+          "miss",
+          "unused"
+        ],
+        "cocoapods-cache": [
+          "miss",
+          "unused"
+        ]
+      },
+      "fresh": 0,
+      "hits": 11102,
+      "misses": 3,
+      "writes": 13,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 315867,
+        "cpu_busy_percent": 21.0,
+        "cpu_iowait_percent": 0.7,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 7.3,
+        "disk_write_iops": 78.9,
+        "disk_read_mib_s": 0.4,
+        "disk_write_mib_s": 10.4,
+        "disk_busy_percent": 6.9,
+        "disk_mean_in_flight": 2.8,
+        "cpu_pressure_percent": 11.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 1.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-341-52568113832.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.59.0"
+  },
+  "harness": {
+    "commit": "e786229f8cbc0f85bcfd4ed2a91e0dc8e1ba36ee",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T16:52:48Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52568113832/job/162653451909",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-29T16:52:23Z",
+  "job_completed_at": "2026-12-29T16:58:13Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 350.0,
+  "post_job_save_seconds": 5.164
+}
