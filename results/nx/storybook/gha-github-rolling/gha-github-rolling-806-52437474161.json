@@ -1,0 +1,67 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 806,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "905b310b5fd89c89e166ca896da2d2d4a297b919",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52437474161",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "nx-storybook-gha-github-rolling-749",
+  "cache_restore_tracked": true,
+  "seconds": 6.92,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 6920,
+        "cpu_busy_percent": 35.0,
+        "cpu_iowait_percent": 1.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 19.5,
+        "disk_write_iops": 501.7,
+        "disk_read_mib_s": 0.8,
+        "disk_write_mib_s": 141.1,
+        "disk_busy_percent": 27.6,
+        "disk_mean_in_flight": 10.9,
+        "cpu_pressure_percent": 3.4,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 2.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "dcba4a73fdbda1e848df213248831bc10e211694",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T03:02:06Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52437474161/job/162212565074",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-29T03:01:26Z",
+  "job_completed_at": "2026-12-29T03:02:17Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 51.0
+}
