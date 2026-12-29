@@ -1,0 +1,69 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "mbx",
+  "provider": "mbx",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 485,
+  "scope": "mbx-github-rolling",
+  "cache_scope": "mbx-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "a83ce67129ca2ba66addf5f5707cd2aa775f9f5b",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52429208764",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": null,
+  "seconds": 3046.755,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 3046755,
+        "cpu_busy_percent": 91.9,
+        "cpu_iowait_percent": 0.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 87.0,
+        "disk_write_iops": 23.2,
+        "disk_read_mib_s": 2.7,
+        "disk_write_mib_s": 9.6,
+        "disk_busy_percent": 2.1,
+        "disk_mean_in_flight": 0.3,
+        "cpu_pressure_percent": 29.5,
+        "memory_pressure_percent": 0.1,
+        "io_pressure_percent": 0.7
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 82
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "a6a0384d24a3d07084d4d165b0802325b9484309",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T02:01:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52429208764/job/162184728119",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-29T01:58:40Z",
+  "job_completed_at": "2026-12-29T02:51:52Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 3192.0,
+  "post_job_save_seconds": 0.147
+}
