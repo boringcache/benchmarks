@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1286,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "a44f331ba221b2f3ab93b1eb612bf9659e8ba541",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52568141966",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1285",
+  "cache_restore_tracked": true,
+  "seconds": 451.35,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 451350,
+        "cpu_busy_percent": 62.2,
+        "cpu_iowait_percent": 9.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 565.2,
+        "disk_write_iops": 320.6,
+        "disk_read_mib_s": 32.9,
+        "disk_write_mib_s": 53.7,
+        "disk_busy_percent": 33.5,
+        "disk_mean_in_flight": 14.8,
+        "cpu_pressure_percent": 30.3,
+        "memory_pressure_percent": 0.2,
+        "io_pressure_percent": 15.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 71
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "e786229f8cbc0f85bcfd4ed2a91e0dc8e1ba36ee",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T16:53:39Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52568141966/job/162653848807",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-29T16:52:59Z",
+  "job_completed_at": "2026-12-29T17:01:14Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 495.0
+}
