@@ -107,7 +107,7 @@ class CLITest < Minitest::Test
     end
 
     assert_equal 0, Bench::CLI.new(%W[report --results #{@root}/tmp/results --out #{@root}/report], catalog:, out: StringIO.new).call
-    rows = JSON.parse(File.read(File.join(@root, "report/results.json"))).fetch("rows")
+    rows = JSON.parse(Zlib::GzipReader.open(File.join(@root, "report/results.json.gz"), &:read)).fetch("rows")
     assert_equal ["remote"], rows.map { it["lane"] }
   end
 
@@ -125,7 +125,7 @@ class CLITest < Minitest::Test
     end
 
     assert_equal 0, Bench::CLI.new(%W[report --results #{@root}/tmp/results --out #{@root}/report], catalog:, out: StringIO.new).call
-    report = JSON.parse(File.read(File.join(@root, "report/results.json")))
+    report = JSON.parse(Zlib::GzipReader.open(File.join(@root, "report/results.json.gz"), &:read))
     assert_equal %w[boringcache-demo gha], report.fetch("matched").map { it["lane"] }.sort
     assert_equal ["remote"], report.fetch("samples").map { it["lane"] }
     refute report.fetch("latest").any? { it["lane"] == "remote" }

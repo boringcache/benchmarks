@@ -1,12 +1,17 @@
 workspace = "boringcache/benchmarks"
 
+[entries.pnpm-store]
+tag = "storybook-pnpm-store"
+path-env = "PNPM_CONFIG_STORE_DIR"
+default-path = ".pnpm-store"
+
 [entries.yarn-global]
 tag = "storybook-yarn-global"
 path-env = "YARN_GLOBAL_FOLDER"
 default-path = ".yarn-global"
 
 [profiles.deps]
-entries = ["yarn-global"]
+entries = ["pnpm-store", "yarn-global"]
 
 [adapters.nx]
 fail-on-cache-error = true
@@ -15,4 +20,4 @@ profiles = ["deps"]
 no-platform = true
 no-git = true
 metadata-hints = ["benchmark=storybook-nx"]
-command = ["bash", "-c", "corepack yarn install --immutable && corepack yarn nx run-many -t compile -c production -p react-vite --parallel=8"]
+command = ["bash", "-c", "if [ -f pnpm-lock.yaml ]; then corepack pnpm install --frozen-lockfile && corepack pnpm nx run-many -t compile -c production -p react-vite --parallel=8; else corepack yarn install --immutable && corepack yarn nx run-many -t compile -c production -p react-vite --parallel=8; fi"]

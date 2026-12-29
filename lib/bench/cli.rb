@@ -584,7 +584,7 @@ module Bench
           end
         end
         Report.new(options[:results], runs:, nightly:, sample_runs:).write(options[:out])
-        @out.puts "wrote #{File.join(options[:out], "results.json")}, report.md and observations.jsonl"
+        @out.puts "wrote #{File.join(options[:out], "results.json.gz")}, report.md and observations.jsonl"
         0
       end
 

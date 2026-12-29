@@ -8,7 +8,7 @@ shared = [".m2/repository", ".m2/wrapper/dists"]
 
 [env]
 JAVA_HOME = "${HOME}/.local/share/mise/installs/java/liberica-17.0.20+10"
-MAVEN_OPTS = "-Dmaven.repo.local=${BENCH_DIR}/.m2/repository"
+MAVEN_OPTS = "${MAVEN_OPTS} -Dmaven.repo.local=${BENCH_DIR}/.m2/repository"
 MAVEN_USER_HOME = "${BENCH_DIR}/.m2"
 
 [runs]

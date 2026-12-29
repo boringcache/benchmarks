@@ -1,3 +1,5 @@
+require "zlib"
+
 module Bench
   class Report
     KEY = %w[adapter_command case lane level runner phase step sha boringcache attempt cache_seeded cache_save_timing machine cpu cores memory_mb disk_gb].freeze
@@ -25,7 +27,9 @@ module Bench
     def write(out_dir)
       FileUtils.mkdir_p(out_dir)
       measurements = rows
-      File.write(File.join(out_dir, "results.json"), JSON.generate("rows" => measurements, "cache_comparisons" => CacheComparisons.new(measurements).summaries, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
+      Zlib::GzipWriter.open(File.join(out_dir, "results.json.gz")) do |gz|
+        gz.write(JSON.generate("rows" => measurements, "cache_comparisons" => CacheComparisons.new(measurements).summaries, "matched" => matched, "read_only" => read_only, "samples" => samples, "latest" => latest) + "\n")
+      end
       File.write(File.join(out_dir, "report.md"), markdown)
       File.open(File.join(out_dir, "observations.jsonl"), "w") do |file|
         records.each do |record|
