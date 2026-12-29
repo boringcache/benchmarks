@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1285,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "a8dcee6e215daa2111dd83f0381dd08c6e3fc6f8",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52556910824",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1284",
+  "cache_restore_tracked": true,
+  "seconds": 262.989,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 262989,
+        "cpu_busy_percent": 38.5,
+        "cpu_iowait_percent": 16.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 929.3,
+        "disk_write_iops": 565.6,
+        "disk_read_mib_s": 52.5,
+        "disk_write_mib_s": 90.0,
+        "disk_busy_percent": 57.2,
+        "disk_mean_in_flight": 27.2,
+        "cpu_pressure_percent": 10.9,
+        "memory_pressure_percent": 0.3,
+        "io_pressure_percent": 27.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 72
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "735bc2dbd7cf0b416c3bcd779756be44e7b7af0b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T15:53:13Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52556910824/job/162614356344",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-29T15:52:31Z",
+  "job_completed_at": "2026-12-29T15:57:41Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 310.0
+}
