@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4365,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "03dc1fe6a96e4d9e347d4e9e364d76564961cbac",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52847270091",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4364",
+  "cache_restore_tracked": true,
+  "seconds": 112.387,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 112387,
+        "cpu_busy_percent": 56.8,
+        "cpu_iowait_percent": 4.8,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 5.3,
+        "disk_write_iops": 1540.0,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 75.0,
+        "disk_busy_percent": 16.3,
+        "disk_mean_in_flight": 23.2,
+        "cpu_pressure_percent": 14.6,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 5.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "f827b0058fe646fc32c1294606e1d6c478f87a30",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-30T21:52:54Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52847270091/job/163596205667",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-30T21:52:21Z",
+  "job_completed_at": "2026-12-30T21:54:52Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 151.0
+}
