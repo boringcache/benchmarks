@@ -57,7 +57,7 @@ fi
 
 if [[ -n "${CANDIDATE_CLI_ARTIFACT:-}" ]]; then
   candidate="$staging/candidate"
-  "$dir/$executable" ci run --oidc-provider github-actions -- \
+  "$dir/$executable" ci run --oidc-provider auto -- \
     "$dir/$executable" artifact pull "$CANDIDATE_CLI_ARTIFACT" "$candidate" --workspace boringcache/benchmarks
   install -m 0755 "$candidate/${assets[0]}" "$dir/$executable"
   "$dir/$executable" --version

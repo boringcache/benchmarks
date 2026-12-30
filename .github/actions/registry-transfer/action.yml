@@ -37,7 +37,7 @@ runs:
         OPERATION: ${{ inputs.operation }}
       run: |
         if [ "$PROVIDER" = boringcache ]; then
-          boringcache ci run --oidc-provider github-actions -- ruby scripts/registry-benchmark.rb "$PROVIDER" "$OPERATION"
+          boringcache ci run --oidc-provider auto -- ruby scripts/registry-benchmark.rb "$PROVIDER" "$OPERATION"
         else
           ruby scripts/registry-benchmark.rb "$PROVIDER" "$OPERATION"
         fi

@@ -256,7 +256,7 @@ class ThroughputJob
     end
 
     def cli_prefix
-      actions? ? %w[boringcache ci run --oidc-provider github-actions --] : []
+      actions? ? %w[boringcache ci run --oidc-provider auto --] : []
     end
 
     def run_url

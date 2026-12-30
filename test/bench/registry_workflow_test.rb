@@ -31,7 +31,7 @@ class RegistryWorkflowTest < Minitest::Test
       assert status.success?, output
       assert_equal [
         "docker login",
-        "ci run --oidc-provider github-actions -- ruby scripts/registry-benchmark.rb boringcache #{operation}",
+        "ci run --oidc-provider auto -- ruby scripts/registry-benchmark.rb boringcache #{operation}",
         "transfer scripts/registry-benchmark.rb boringcache #{operation}"
       ], calls.lines.map(&:chomp)
     end
@@ -56,7 +56,7 @@ class RegistryWorkflowTest < Minitest::Test
             set -eu
             echo "$*" >> "$CALLS"
             if [ "$*" = "docker login" ]; then exit 0; fi
-            test "$1 $2 $3 $4 $5" = "ci run --oidc-provider github-actions --"
+            test "$1 $2 $3 $4 $5" = "ci run --oidc-provider auto --"
             shift 5
             export REGISTRY_TEST_SESSION=active
             exec "$@"
