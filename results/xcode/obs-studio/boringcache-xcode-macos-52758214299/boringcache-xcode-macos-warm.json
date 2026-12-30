@@ -397,11 +397,5 @@
     "commit": "cf10f4309b1d0d709dbdea1cc27f535ad72b9c3b",
     "timer": "restore, build, save; post-job saves in post_job_save_seconds"
   },
-  "started_at": "2026-12-30T13:32:37Z",
-  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52758214299/job/163299453161",
-  "job_conclusion": "success",
-  "job_started_at": "2026-12-30T13:31:47Z",
-  "job_completed_at": "2026-12-30T13:37:56Z",
-  "queue_seconds": 3.0,
-  "job_seconds": 369.0
+  "started_at": "2026-12-30T13:32:37Z"
 }
