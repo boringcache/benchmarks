@@ -1,0 +1,92 @@
+{
+  "adapter_command": "gradle",
+  "case": "opentelemetry-java",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 157,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "open-telemetry/opentelemetry-java",
+  "sha": "8d19abbc603e5c46372ff4afaf2a8527d8e68e09",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52640479459",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 1004.015,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": false,
+      "tools": {},
+      "archives": {
+        "mise": [
+          "local_data"
+        ],
+        "gradle-modules": [
+          "hit",
+          "save_completed"
+        ],
+        "gradle-wrapper": [
+          "miss",
+          "save_completed"
+        ]
+      },
+      "fresh": 0,
+      "hits": 0,
+      "misses": 0,
+      "writes": 0,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 1004015,
+        "cpu_busy_percent": 94.2,
+        "cpu_iowait_percent": 0.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 8.1,
+        "disk_write_iops": 27.8,
+        "disk_read_mib_s": 0.3,
+        "disk_write_mib_s": 5.3,
+        "disk_busy_percent": 1.9,
+        "disk_mean_in_flight": 0.3,
+        "cpu_pressure_percent": 70.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 0.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-157-52640479459.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.59.0"
+  },
+  "harness": {
+    "commit": "b1f2153b1b7995d4ffde55846f26a630a4c75abb",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-29T23:53:24Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52640479459/job/162901244675",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-29T23:52:54Z",
+  "job_completed_at": "2026-12-30T00:10:21Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 1047.0,
+  "post_job_save_seconds": 7.221
+}
