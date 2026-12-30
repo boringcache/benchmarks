@@ -225,8 +225,7 @@ to `ghcr.io` with permission to publish packages before running them.
 After timing, the harness checks the published digest and platform.
 Discourse checks all eight Bake outputs. Euro-Office publishes only the
 standalone Bake target for its full image builds. Runtime checks use the
-published image by digest. The separate PostHog registry comparison pulls
-the verified image before preparing its source archive.
+published image by digest.
 
 Cases that previously loaded images start new rolling series. Compare
 timings within a series. The main n8n image starts series 2 at

@@ -281,9 +281,3 @@ jobs:
             git pull --rebase --quiet origin main
           done
           exit 1
-      - name: Dispatch PostHog registry transfers
-        if: inputs.tool == 'Docker' && inputs.project == 'posthog' && github.run_attempt == 1
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.run_id }}
-        run: bash scripts/dispatch-registry.sh
