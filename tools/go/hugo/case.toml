@@ -13,5 +13,6 @@ GOMODCACHE = "${BENCH_DIR}/.go/mod-cache"
 [runs]
 boringcache-go = ["github", "local"]
 boringcache-go-ondemand = ["github"]
+boringcache-go-r2 = ["github"]
 gha = ["github"]
 depot-cache = ["github"]

@@ -1,0 +1,5 @@
+provider = "boringcache"
+level = "base"
+plan = "r2"
+label = "boringcache r2"
+experimental = true
