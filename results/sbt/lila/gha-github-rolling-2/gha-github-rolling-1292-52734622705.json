@@ -1,0 +1,67 @@
+{
+  "adapter_command": "sbt",
+  "case": "lila",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 1292,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lichess-org/lila",
+  "sha": "b2bff5e050b0b7f42d6a964e4e014e0e5d9cfe8e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52734622705",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "sbt-lila-gha-github-rolling-2-1291",
+  "cache_restore_tracked": true,
+  "seconds": 233.784,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 233784,
+        "cpu_busy_percent": 54.4,
+        "cpu_iowait_percent": 4.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1113.3,
+        "disk_write_iops": 333.2,
+        "disk_read_mib_s": 62.4,
+        "disk_write_mib_s": 104.0,
+        "disk_busy_percent": 29.6,
+        "disk_mean_in_flight": 5.3,
+        "cpu_pressure_percent": 15.3,
+        "memory_pressure_percent": 0.5,
+        "io_pressure_percent": 5.8
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 71
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "8822f58f33c1b19edcdceafe5d4ac0fb97ffefdd",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-30T10:53:35Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52734622705/job/163213107269",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-30T10:52:44Z",
+  "job_completed_at": "2026-12-30T10:57:34Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 290.0
+}
