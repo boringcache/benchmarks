@@ -38,6 +38,10 @@ on:
         description: Apply short cold and warm job limits to a release regression check
         type: boolean
         default: false
+      skip_collect:
+        description: Skip collecting and publishing results (optional)
+        type: boolean
+        default: false
       step:
         description: rolling only, re-run this recorded step with the current harness for lanes without a passing record (optional)
         type: string
@@ -185,7 +189,7 @@ jobs:
 
   collect:
     needs: [plan, cold, warm, rolling]
-    if: ${{ always() && needs.plan.result == 'success' && inputs.mode != 'preflight' && needs.plan.outputs.matrix != '[]' }}
+    if: ${{ always() && needs.plan.result == 'success' && inputs.mode != 'preflight' && !inputs.skip_collect && needs.plan.outputs.matrix != '[]' }}
     runs-on: ubuntu-24.04
     outputs:
       has-results: ${{ steps.files.outputs.present }}
