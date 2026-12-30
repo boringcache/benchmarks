@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4346,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "2afa45c2aa88b0a122902f93275aab1c2be19182",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52666156748",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4345",
+  "cache_restore_tracked": true,
+  "seconds": 306.381,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 306381,
+        "cpu_busy_percent": 24.8,
+        "cpu_iowait_percent": 24.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1326.7,
+        "disk_write_iops": 1141.2,
+        "disk_read_mib_s": 62.8,
+        "disk_write_mib_s": 114.8,
+        "disk_busy_percent": 69.1,
+        "disk_mean_in_flight": 43.2,
+        "cpu_pressure_percent": 6.4,
+        "memory_pressure_percent": 0.6,
+        "io_pressure_percent": 34.5
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 69
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "09334eaed675d1ca9bd3dc9c4ceaf192cd750db0",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-30T02:53:01Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52666156748/job/162986619093",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-30T02:52:24Z",
+  "job_completed_at": "2026-12-30T02:58:11Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 347.0
+}
