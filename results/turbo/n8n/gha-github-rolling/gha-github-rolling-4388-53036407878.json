@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4388,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "fe67f8a4b556780e48a0ed1b16620eb5f29deaf8",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53036407878",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4387",
+  "cache_restore_tracked": true,
+  "seconds": 313.577,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 313577,
+        "cpu_busy_percent": 35.2,
+        "cpu_iowait_percent": 8.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1335.0,
+        "disk_write_iops": 631.2,
+        "disk_read_mib_s": 70.8,
+        "disk_write_mib_s": 118.0,
+        "disk_busy_percent": 40.6,
+        "disk_mean_in_flight": 13.8,
+        "cpu_pressure_percent": 7.8,
+        "memory_pressure_percent": 0.7,
+        "io_pressure_percent": 12.1
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 68
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "6e4590ff2aa64e39c8ed8f6e6969cf3fa34e1fa8",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-31T20:53:27Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53036407878/job/164225555333",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-31T20:52:49Z",
+  "job_completed_at": "2026-12-31T20:58:46Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 357.0
+}
