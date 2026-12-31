@@ -1,0 +1,67 @@
+{
+  "adapter_command": "run",
+  "case": "appsmith",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 93,
+  "scope": "gha-github-rolling-2",
+  "cache_scope": "gha-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "appsmithorg/appsmith",
+  "sha": "dfa910a92ebcd25abc84d7058594ba99d9eaf72e",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52959582790",
+  "attempt": 1,
+  "capabilities": [
+    "archive"
+  ],
+  "cache_restored_key": "run-appsmith-gha-github-rolling-2-92",
+  "cache_restore_tracked": true,
+  "seconds": 176.565,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 176565,
+        "cpu_busy_percent": 32.5,
+        "cpu_iowait_percent": 19.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 541.4,
+        "disk_write_iops": 365.2,
+        "disk_read_mib_s": 45.9,
+        "disk_write_mib_s": 84.6,
+        "disk_busy_percent": 52.6,
+        "disk_mean_in_flight": 46.7,
+        "cpu_pressure_percent": 8.1,
+        "memory_pressure_percent": 0.5,
+        "io_pressure_percent": 32.1
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 66
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "c426770372326324667a73dafe44989a845589e8",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-31T11:54:39Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52959582790/job/163969306028",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-31T11:52:50Z",
+  "job_completed_at": "2026-12-31T11:57:40Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 290.0
+}
