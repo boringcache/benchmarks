@@ -1,0 +1,97 @@
+{
+  "adapter_command": "pants",
+  "case": "backend-ai",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 267,
+  "scope": "boringcache-automatic-github-rolling-2",
+  "cache_scope": "boringcache-automatic-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "lablup/backend.ai",
+  "sha": "5ecadf26e9ca9b6754e2f30005fdaa319c1ec9bb",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53003110818",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 177.727,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": false,
+      "tools": {},
+      "archives": {
+        "pip-cache": [
+          "miss",
+          "unused"
+        ],
+        "uv-cache": [
+          "miss",
+          "unused"
+        ],
+        "go-mod-cache": [
+          "miss",
+          "unused"
+        ],
+        "golangci-lint": [
+          "miss",
+          "unused"
+        ]
+      },
+      "fresh": 0,
+      "hits": 0,
+      "misses": 0,
+      "writes": 0,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 177727,
+        "cpu_busy_percent": 54.3,
+        "cpu_iowait_percent": 6.1,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 2.6,
+        "disk_write_iops": 313.6,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 50.8,
+        "disk_busy_percent": 25.9,
+        "disk_mean_in_flight": 16.7,
+        "cpu_pressure_percent": 21.0,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 9.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-267-53003110818.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.60.0"
+  },
+  "harness": {
+    "commit": "fda3d5d66220cd71b72015b597867e6d0e8cdc84",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-31T16:53:47Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53003110818/job/164114706474",
+  "job_conclusion": "failure",
+  "job_started_at": "2026-12-31T16:53:14Z",
+  "job_completed_at": "2026-12-31T16:56:47Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 213.0,
+  "post_job_save_seconds": 0.535
+}
