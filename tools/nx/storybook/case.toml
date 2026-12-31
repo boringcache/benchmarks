@@ -2,7 +2,7 @@ repo = "storybookjs/storybook"
 branch = "next"
 start_sha = "68fc24482b0c4de8b0f96109bba1a4afc990b461"
 directory = "upstream"
-prepare = ["mise trust && mise install", "ruby overlay/configure-nx-cache.rb", "cd upstream && corepack enable && corepack install"]
+prepare = ["mkdir -p .pnpm-store .yarn-global", "mise trust && mise install", "ruby overlay/configure-nx-cache.rb", "cd upstream && corepack enable && corepack install"]
 check = "test -s upstream/code/frameworks/react-vite/dist/index.js"
 shared = [".pnpm-store", ".yarn-global"]
 
