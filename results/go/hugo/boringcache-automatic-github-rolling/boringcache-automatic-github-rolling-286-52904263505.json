@@ -1,0 +1,96 @@
+{
+  "adapter_command": "go",
+  "case": "hugo",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 286,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "gohugoio/hugo",
+  "sha": "b34cc9604f1d3df6077317c70b9b5090d2172565",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/52904263505",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 52.853,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "gocache": {
+          "hits": 1700,
+          "misses": 328,
+          "writes": 554,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "go-mod-cache": [
+          "hit",
+          "save_completed"
+        ],
+        "golangci-lint": [
+          "miss",
+          "unused"
+        ]
+      },
+      "fresh": 0,
+      "hits": 1700,
+      "misses": 328,
+      "writes": 554,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 52853,
+        "cpu_busy_percent": 70.0,
+        "cpu_iowait_percent": 2.9,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 8.9,
+        "disk_write_iops": 435.8,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 84.3,
+        "disk_busy_percent": 44.3,
+        "disk_mean_in_flight": 31.5,
+        "cpu_pressure_percent": 41.2,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 10.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 80
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-286-52904263505.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.59.0"
+  },
+  "harness": {
+    "commit": "e474580b102ba68dead4ef30092ebdb5465bcc1d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-31T04:52:55Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/52904263505/job/163786660561",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-31T04:52:37Z",
+  "job_completed_at": "2026-12-31T04:53:56Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 79.0,
+  "post_job_save_seconds": 4.77
+}
