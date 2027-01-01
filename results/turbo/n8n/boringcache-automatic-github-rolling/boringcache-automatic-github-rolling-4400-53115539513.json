@@ -1,0 +1,96 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4400,
+  "scope": "boringcache-automatic-github-rolling",
+  "cache_scope": "boringcache-automatic-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "8704a9371d72bc5be7b63f4609fcb13eeb956066",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53115539513",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 151.102,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "turborepo": {
+          "hits": 33,
+          "misses": 55,
+          "writes": 110,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "uv-cache": [
+          "miss",
+          "unused"
+        ],
+        "playwright-browsers": [
+          "miss",
+          "unused"
+        ]
+      },
+      "fresh": 0,
+      "hits": 33,
+      "misses": 55,
+      "writes": 110,
+      "errors": 0
+    }
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 151102,
+        "cpu_busy_percent": 75.5,
+        "cpu_iowait_percent": 10.5,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 13.7,
+        "disk_write_iops": 928.5,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 58.5,
+        "disk_busy_percent": 36.8,
+        "disk_mean_in_flight": 24.2,
+        "cpu_pressure_percent": 49.4,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 17.1
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-4400-53115539513.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.60.0"
+  },
+  "harness": {
+    "commit": "29eba63370cd383ab26f8e0f3010a6e28aa59015",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2027-01-01T08:53:28Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53115539513/job/164479252479",
+  "job_conclusion": "success",
+  "job_started_at": "2027-01-01T08:52:53Z",
+  "job_completed_at": "2027-01-01T08:56:03Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 190.0,
+  "post_job_save_seconds": 1.369
+}
