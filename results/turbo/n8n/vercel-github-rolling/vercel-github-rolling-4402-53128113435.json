@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "vercel",
+  "provider": "vercel",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4402,
+  "scope": "vercel-github-rolling",
+  "cache_scope": "vercel-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "e8aa1ee4864db477b9a94b27c0a6b0ef7bc3096a",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53128113435",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-vercel-github-rolling-4401",
+  "cache_restore_tracked": true,
+  "seconds": 83.922,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 83922,
+        "cpu_busy_percent": 44.7,
+        "cpu_iowait_percent": 14.0,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 6.3,
+        "disk_write_iops": 2669.8,
+        "disk_read_mib_s": 0.0,
+        "disk_write_mib_s": 97.6,
+        "disk_busy_percent": 47.6,
+        "disk_mean_in_flight": 40.5,
+        "cpu_pressure_percent": 8.9,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 17.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 78
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "fcdb480de4b964d364cc0bbc9379f24b6b739c4b",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2027-01-01T10:53:42Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53128113435/job/164518668936",
+  "job_conclusion": "success",
+  "job_started_at": "2027-01-01T10:53:05Z",
+  "job_completed_at": "2027-01-01T10:55:10Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 125.0
+}
