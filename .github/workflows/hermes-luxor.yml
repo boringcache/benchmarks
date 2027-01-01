@@ -1,0 +1,107 @@
+name: Hermes Luxor replay
+on:
+  push:
+    branches: [hermes-luxor-replay]
+    paths: [.github/workflows/hermes-luxor.yml, .github/workflows/hermes-luxor-commit.yml]
+concurrency:
+  group: hermes-luxor-replay
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  seed:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: df65e0814ef1918ebbf1807978da24238d1bdc9f
+  commit-01:
+    needs: seed
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: 2973acab88a1580343b65a9811748f0c3e14840f
+  commit-02:
+    needs: [seed, commit-01]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: f396d3e6f237204cf90a9820764f299e2e9da324
+  commit-03:
+    needs: [seed, commit-02]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: a37f350ede053c2592ddfcb6e6b209193dbc1792
+  commit-04:
+    needs: [seed, commit-03]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: c65b16e7a5b9ec3b0b4f2745f91bb37f121118dd
+  commit-05:
+    needs: [seed, commit-04]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: c114eb784f916effc3eeb60ecc428834f45659b5
+  commit-06:
+    needs: [seed, commit-05]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: e8b4b3f5ed2477d1c5c230795fa6bf6149d9a9c5
+  commit-07:
+    needs: [seed, commit-06]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: a12e3c4e18d3aeaea55d9fb2eed9b0fbf7adbdb7
+  commit-08:
+    needs: [seed, commit-07]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: 8a96a1b7d66957da27148b1fc3640f613fa5d6e1
+  commit-09:
+    needs: [seed, commit-08]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: 3e8f47f161eb83ed59b2f2b201fcd2086ca5ac4b
+  commit-10:
+    needs: [seed, commit-09]
+    if: ${{ !cancelled() && needs.seed.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/hermes-luxor-commit.yml
+    with:
+      commit: f16227c85290c5b4696596425d68707016afbb98

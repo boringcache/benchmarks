@@ -1,0 +1,152 @@
+name: Replay one commit
+on:
+  workflow_call:
+    inputs:
+      commit:
+        required: true
+        type: string
+permissions: {}
+env:
+  IMAGE_NAME: nousresearch/hermes-agent
+  CANDIDATE_COMMIT: ${{ inputs.commit }}
+  BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
+  GIT_TAG: hermes-luxor-source.git
+jobs:
+  build:
+    name: ${{ matrix.variant }}/${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64]
+        variant: [slim, desktop]
+    runs-on: luxor-ubuntu-large-8c-16g
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Install CLI
+        run: curl -sSL https://install.boringcache.com/install.sh | sh
+
+      - name: Restore checkout cache
+        run: |
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache git-cache restore --tag "$GIT_TAG" --url https://github.com/NousResearch/hermes-agent
+
+      - name: Checkout upstream commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NousResearch/hermes-agent
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+
+      - name: Apply the two cache fixes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          ignore = Path(".dockerignore")
+          ignore.write_text(ignore.read_text() + "\n**/__pycache__\n**/*.py[cod]\n**/.boringcache.toml\n")
+
+          dockerfile = Path("Dockerfile")
+          text = dockerfile.read_text()
+          assemble = "RUN /opt/hermes/.venv/bin/python -m docker.build_agent\n"
+          assert text.count(assemble) == 1
+          marker = "plugins/platforms/photon/sidecar/node_modules/.package-lock.json"
+          dockerfile.write_text(text.replace(assemble, f"RUN touch {marker} && \\\n    /opt/hermes/.venv/bin/python -m docker.build_agent\n"))
+          PY
+          git diff --stat
+
+      - name: Write install stamp
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_COMMIT"
+          display="$(python3 -m scripts.releases.distance)"
+          identity=(--commit "$CANDIDATE_COMMIT")
+          if [ -n "$display" ]; then
+            base="${display%%+*}"
+            development="${display#*+}"
+            case "$development" in
+              "$display") distance=0 ;;
+              [0-9]*) distance="${development%%.*}" ;;
+              *) distance=0 ;;
+            esac
+            identity+=(--base-version "$base" --display-version "$display" --distance "$distance")
+          fi
+          python3 scripts/write_install_stamp.py --output install-stamp.json \
+            --distribution docker --update-mechanism external --source ci "${identity[@]}"
+          echo "IMAGE_VERSION=$display" >> "$GITHUB_ENV"
+
+      - name: Reject profile exports in the build context
+        run: python3 scripts/ci/check_profile_archive_boundary.py
+
+      - name: Write the Docker cache plan
+        env:
+          VARIANT: ${{ matrix.variant }}
+          DESKTOP: ${{ matrix.variant == 'desktop' && '1' || '0' }}
+        run: |
+          cat > .boringcache.toml <<EOF
+          workspace = "boringcache/benchmarks"
+
+          [adapters.docker]
+          tag = "hermes-luxor-${VARIANT}"
+          no-git = true
+          fail-on-cache-error = true
+          command = [
+            "docker", "buildx", "build",
+            "--file", "Dockerfile",
+            "--build-arg", "HERMES_BOT_DESKTOP=${DESKTOP}",
+            "--build-arg", "APT_REFRESH=$(date -u +%G-W%V)",
+            "--label", "org.opencontainers.image.version=${IMAGE_VERSION}",
+            "--label", "org.opencontainers.image.revision=${CANDIDATE_COMMIT}",
+            "--tag", "${IMAGE_NAME}:test",
+            "--load",
+            ".",
+          ]
+          EOF
+
+      - name: Build image
+        uses: boringcache/one@9ec5c5aece8528d29b7298cbb40ac80e462251ff # v1.60.0
+        with:
+          mode: docker
+          trust-policy: publish
+          fail-on-cache-error: true
+          diagnostics: summary
+
+      - name: Park the image install stamp while provisioning the runner toolchain
+        run: mv install-stamp.json "$RUNNER_TEMP/install-stamp.json"
+
+      - name: Set up locked Python and test dependencies
+        uses: ./.github/actions/setup-pm
+        with:
+          extras: '[]'
+          test-environment: 'true'
+          prune-python-cache: true
+
+      - name: Restore the image install stamp for the docker tests
+        run: mv "$RUNNER_TEMP/install-stamp.json" install-stamp.json
+
+      - name: Run docker integration tests
+        env:
+          HERMES_TEST_IMAGE: ${{ env.IMAGE_NAME }}:test
+          OPENROUTER_API_KEY: ""
+          OPENAI_API_KEY: ""
+          NOUS_API_KEY: ""
+        run: HERMES_TEST_WORKERS=$(nproc) scripts/run_tests.sh tests/docker/
+
+      - name: Verify image version label matches the install stamp
+        run: |
+          label="$(docker image inspect "${IMAGE_NAME}:test" \
+            --format '{{ index .Config.Labels "org.opencontainers.image.version" }}')"
+          test "$label" = "$IMAGE_VERSION"
+
+      - name: Save checkout cache
+        if: matrix.variant == 'slim'
+        run: |
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache git-cache save --tag "$GIT_TAG"
