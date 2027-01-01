@@ -1,0 +1,67 @@
+{
+  "adapter_command": "turbo",
+  "case": "n8n",
+  "lane": "gha",
+  "provider": "github-actions-cache",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 4391,
+  "scope": "gha-github-rolling",
+  "cache_scope": "gha-github-rolling",
+  "cache_seeded": false,
+  "repo": "n8n-io/n8n",
+  "sha": "de858ba7d1a55b9e2384a9eea5e0083a451d79e4",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53058104225",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": "turbo-n8n-gha-github-rolling-4390",
+  "cache_restore_tracked": true,
+  "seconds": 341.422,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 341422,
+        "cpu_busy_percent": 54.3,
+        "cpu_iowait_percent": 8.3,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 1277.9,
+        "disk_write_iops": 618.4,
+        "disk_read_mib_s": 65.4,
+        "disk_write_mib_s": 109.6,
+        "disk_busy_percent": 37.9,
+        "disk_mean_in_flight": 12.9,
+        "cpu_pressure_percent": 26.9,
+        "memory_pressure_percent": 0.7,
+        "io_pressure_percent": 11.6
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 68
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "1e6b3a0cdd9d585a705e5f0de26543dd35972a87",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2026-12-31T23:54:00Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53058104225/job/164296687688",
+  "job_conclusion": "success",
+  "job_started_at": "2026-12-31T23:53:28Z",
+  "job_completed_at": "2026-12-31T23:59:44Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 376.0
+}
