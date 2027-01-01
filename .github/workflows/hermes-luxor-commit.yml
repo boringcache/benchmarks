@@ -12,6 +12,35 @@ env:
   BORINGCACHE_DEFAULT_WORKSPACE: boringcache/benchmarks
   GIT_TAG: hermes-luxor-source.git
 jobs:
+  source:
+    name: save source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Install CLI
+        run: curl -sSL https://install.boringcache.com/install.sh | sh
+
+      - name: Restore checkout cache
+        run: |
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache git-cache restore --tag "$GIT_TAG" --url https://github.com/NousResearch/hermes-agent
+
+      - name: Checkout upstream commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NousResearch/hermes-agent
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Save checkout cache
+        run: |
+          boringcache ci run --oidc-provider github-actions -- \
+            boringcache git-cache save --tag "$GIT_TAG"
+
   build:
     name: ${{ matrix.variant }}/${{ matrix.arch }}
     strategy:
@@ -144,9 +173,3 @@ jobs:
           label="$(docker image inspect "${IMAGE_NAME}:test" \
             --format '{{ index .Config.Labels "org.opencontainers.image.version" }}')"
           test "$label" = "$IMAGE_VERSION"
-
-      - name: Save checkout cache
-        if: matrix.variant == 'slim'
-        run: |
-          boringcache ci run --oidc-provider github-actions -- \
-            boringcache git-cache save --tag "$GIT_TAG"
