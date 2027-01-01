@@ -1,0 +1,67 @@
+{
+  "adapter_command": "nx",
+  "case": "storybook",
+  "lane": "depot-cache",
+  "provider": "depot",
+  "level": "base",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 833,
+  "scope": "depot-cache-github-rolling",
+  "cache_scope": "depot-cache-github-rolling",
+  "cache_seeded": false,
+  "repo": "storybookjs/storybook",
+  "sha": "a1617d02954bf317f698838ce85a074c2610a45f",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53183479880",
+  "attempt": 1,
+  "capabilities": [
+    "remote-cache"
+  ],
+  "cache_restored_key": null,
+  "cache_restore_tracked": true,
+  "seconds": 21.988,
+  "exit_status": 1,
+  "output_ok": false,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 21988,
+        "cpu_busy_percent": 61.2,
+        "cpu_iowait_percent": 6.2,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 21.8,
+        "disk_write_iops": 2568.2,
+        "disk_read_mib_s": 0.1,
+        "disk_write_mib_s": 111.1,
+        "disk_busy_percent": 21.1,
+        "disk_mean_in_flight": 25.7,
+        "cpu_pressure_percent": 14.5,
+        "memory_pressure_percent": 0.0,
+        "io_pressure_percent": 7.2
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 81
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "42de96179db67356531621ba17933c0a5ff79abe",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2027-01-01T18:53:59Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53183479880/job/164692973498",
+  "job_conclusion": "failure",
+  "job_started_at": "2027-01-01T18:53:32Z",
+  "job_completed_at": "2027-01-01T18:54:26Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 54.0
+}
