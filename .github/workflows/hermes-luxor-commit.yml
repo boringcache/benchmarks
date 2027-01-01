@@ -141,6 +141,8 @@ jobs:
 
       - name: Build image
         uses: boringcache/one@9ec5c5aece8528d29b7298cbb40ac80e462251ff # v1.60.0
+        env:
+          BORINGCACHE_EPHEMERAL_PRIVILEGED_RUNNER: "1"
         with:
           mode: docker
           trust-policy: publish
