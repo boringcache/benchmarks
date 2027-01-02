@@ -1,0 +1,69 @@
+{
+  "adapter_command": "cargo",
+  "case": "zed",
+  "lane": "gha-plus",
+  "provider": "github-actions-cache",
+  "level": "plus",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 488,
+  "scope": "gha-plus-github-rolling",
+  "cache_scope": "gha-plus-github-rolling",
+  "cache_seeded": false,
+  "repo": "zed-industries/zed",
+  "sha": "9e085372bd00dcf5013b2961a13a011a132b4cd2",
+  "cache_save_timing": "in-phase",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53231971264",
+  "attempt": 1,
+  "capabilities": [
+    "compiler-cache",
+    "registry",
+    "target"
+  ],
+  "cache_restored_key": "cargo-zed-gha-plus-github-rolling-487",
+  "cache_restore_tracked": true,
+  "seconds": 1479.404,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {},
+  "observed": {
+    "machine": {
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "cores": 4,
+      "memory_mb": 15982,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 1479404,
+        "cpu_busy_percent": 75.1,
+        "cpu_iowait_percent": 4.9,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 532.0,
+        "disk_write_iops": 53.7,
+        "disk_read_mib_s": 47.8,
+        "disk_write_mib_s": 56.7,
+        "disk_busy_percent": 17.0,
+        "disk_mean_in_flight": 4.9,
+        "cpu_pressure_percent": 22.6,
+        "memory_pressure_percent": 0.3,
+        "io_pressure_percent": 6.4
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 52
+    }
+  },
+  "evidence": [],
+  "versions": {},
+  "harness": {
+    "commit": "fc9b2ccd69f9904f7d242b4d763e30bf3694f60d",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2027-01-02T01:55:26Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53231971264/job/164847443814",
+  "job_conclusion": "success",
+  "job_started_at": "2027-01-02T01:52:49Z",
+  "job_completed_at": "2027-01-02T02:20:11Z",
+  "queue_seconds": 3.0,
+  "job_seconds": 1642.0
+}
