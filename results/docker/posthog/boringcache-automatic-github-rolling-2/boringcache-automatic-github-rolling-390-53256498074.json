@@ -1,0 +1,1605 @@
+{
+  "adapter_command": "docker",
+  "case": "posthog",
+  "lane": "boringcache-automatic",
+  "provider": "boringcache",
+  "level": "automatic",
+  "runner": "github",
+  "runner_label": "ubuntu-24.04",
+  "machine": "github 4c",
+  "phase": "rolling",
+  "step": 390,
+  "scope": "boringcache-automatic-github-rolling-2",
+  "cache_scope": "boringcache-automatic-github-rolling-2",
+  "cache_seeded": false,
+  "repo": "PostHog/posthog",
+  "upstream_workflow": ".github/workflows/container-images-ci.yml",
+  "upstream_job": "posthog_build",
+  "sha": "865031c123941fe2a72905ab55cda0f86550533e",
+  "cache_save_timing": "post-job",
+  "run_url": "https://github.com/boringcache/benchmarks/actions/runs/53256498074",
+  "attempt": 1,
+  "capabilities": [],
+  "cache_restored_key": null,
+  "seconds": 648.345,
+  "exit_status": 0,
+  "output_ok": true,
+  "provider_reported": {
+    "cache_session_summary": {
+      "ts_ms": 1798869968136,
+      "run_id": "53256498074",
+      "session_id": "proxy-summary-1c51adec-f6f9-40f1-9f2e-6fd93de4cd6b",
+      "trace_id": null,
+      "request_id": null,
+      "source": "cache_registry",
+      "operation": "cache_session_summary",
+      "method": "SUMMARY",
+      "path": "/_boringcache/session",
+      "status": null,
+      "status_class": null,
+      "duration_ms": 639184,
+      "request_bytes": null,
+      "response_bytes": null,
+      "batch_index": null,
+      "batch_count": null,
+      "batch_size": null,
+      "retry_count": null,
+      "workspace": "boringcache/benchmarks",
+      "tag": null,
+      "cache_entry_id": null,
+      "error": null,
+      "details": null,
+      "schema": "cache-session-v2",
+      "mode": "docker-registry",
+      "adapter": "oci",
+      "runner": {
+        "arch": "x86_64",
+        "os": "linux"
+      },
+      "machine": {
+        "activity": {
+          "cpu_busy_percent": 54.7,
+          "cpu_iowait_percent": 13.6,
+          "cpu_pressure_percent": 31.5,
+          "cpu_steal_percent": 0.0,
+          "disk_busy_percent": 42.7,
+          "disk_read_mb": 11263.2,
+          "disk_written_mb": 48170.8,
+          "interval_ms": 644108,
+          "io_pressure_percent": 20.3,
+          "memory_pressure_percent": 1.3,
+          "scope": "host"
+        },
+        "available_cpus": 4,
+        "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+        "disk_available_gb": 100,
+        "disk_total_gb": 144,
+        "emulated": false,
+        "hosting": "github-hosted",
+        "memory_source": "host",
+        "memory_total_mb": 15984
+      },
+      "proxy": {
+        "adapter": "oci",
+        "blob_download_max_concurrency": 10,
+        "blob_prefetch_concurrency_source": "auto",
+        "blob_prefetch_max_concurrency": 1000,
+        "duration_ms": 639184,
+        "fail_on_cache_error": false,
+        "h2_initial_connection_window_bytes": 33554432,
+        "h2_initial_stream_window_bytes": 262144,
+        "h2_max_concurrent_streams": 128,
+        "http2_enabled": true,
+        "http_transport": "h1+h2c-auto",
+        "kv_demand_download_adaptive": true,
+        "kv_demand_download_adjustment_count": 0,
+        "kv_demand_download_completed": 0,
+        "kv_demand_download_current_concurrency": 10,
+        "kv_demand_download_failures": 0,
+        "kv_demand_download_in_flight": 0,
+        "kv_demand_download_initial_concurrency": 10,
+        "kv_demand_download_last_adjustment": "hold",
+        "kv_demand_download_max_concurrency": 256,
+        "kv_demand_download_max_observed_in_flight": 0,
+        "kv_demand_download_max_observed_queued": 0,
+        "kv_demand_download_queued": 0,
+        "kv_demand_url_batches": 0,
+        "kv_demand_url_blobs": 0,
+        "kv_demand_url_max_batch_size": 0,
+        "kv_demand_url_max_in_flight": 0,
+        "kv_demand_url_requests": 0,
+        "mode": "docker-registry",
+        "oci_alias_promotion_refs": [],
+        "oci_stream_through_enabled": true,
+        "oci_stream_through_min_bytes": 1,
+        "oci_stream_through_mode": "full_body_always",
+        "read_only": false,
+        "storage_download_completed_attempts": 62,
+        "storage_download_failed_attempts": 3,
+        "storage_download_in_flight": 0,
+        "storage_download_max_concurrency": 1272,
+        "storage_download_max_observed_in_flight": 10,
+        "storage_download_max_observed_queued": 0,
+        "storage_download_queued": 0
+      },
+      "backend_api": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0,
+          "oci_blob_upload": 0,
+          "oci_blob_upload_batch": 0,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_check": 65,
+          "cache_blobs_commit": 74,
+          "cache_blobs_download_urls": 105,
+          "cache_blobs_upload_urls": 79,
+          "cache_finalize_publish": 224,
+          "cache_flush_upload": 215,
+          "cache_rollups_ingest": 112,
+          "cache_session_evidence_confirm": 189,
+          "cache_session_evidence_prepare": 83,
+          "oci_blob_upload": 213,
+          "oci_blob_upload_batch": 358,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_check": 101,
+          "cache_blobs_commit": 80,
+          "cache_blobs_download_urls": 109,
+          "cache_blobs_upload_urls": 238,
+          "cache_finalize_publish": 224,
+          "cache_flush_upload": 215,
+          "cache_rollups_ingest": 326,
+          "cache_session_evidence_confirm": 189,
+          "cache_session_evidence_prepare": 83,
+          "oci_blob_upload": 213,
+          "oci_blob_upload_batch": 358,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 25,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 68,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_rollups_ingest": 13,
+          "cache_session_evidence_confirm": 1,
+          "cache_session_evidence_prepare": 1,
+          "oci_blob_upload": 1,
+          "oci_blob_upload_batch": 1,
+          "oci_blob_upload_plan": 1,
+          "oci_blob_upload_start": 1,
+          "oci_blob_writethrough_handoff": 1
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0,
+          "oci_blob_upload": 0,
+          "oci_blob_upload_batch": 0,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 156,
+        "total_retry_count": 0
+      },
+      "rails": {
+        "cache_operation_error_count": 0,
+        "error_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0,
+          "oci_blob_upload": 0,
+          "oci_blob_upload_batch": 0,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "p50_ms_by_operation": {
+          "cache_blobs_check": 65,
+          "cache_blobs_commit": 74,
+          "cache_blobs_download_urls": 105,
+          "cache_blobs_upload_urls": 79,
+          "cache_finalize_publish": 224,
+          "cache_flush_upload": 215,
+          "cache_rollups_ingest": 112,
+          "cache_session_evidence_confirm": 189,
+          "cache_session_evidence_prepare": 83,
+          "oci_blob_upload": 213,
+          "oci_blob_upload_batch": 358,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "p95_ms_by_operation": {
+          "cache_blobs_check": 101,
+          "cache_blobs_commit": 80,
+          "cache_blobs_download_urls": 109,
+          "cache_blobs_upload_urls": 238,
+          "cache_finalize_publish": 224,
+          "cache_flush_upload": 215,
+          "cache_rollups_ingest": 326,
+          "cache_session_evidence_confirm": 189,
+          "cache_session_evidence_prepare": 83,
+          "oci_blob_upload": 213,
+          "oci_blob_upload_batch": 358,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "reporting_error_count": 0,
+        "request_count_by_operation": {
+          "cache_blobs_check": 39,
+          "cache_blobs_commit": 25,
+          "cache_blobs_download_urls": 2,
+          "cache_blobs_upload_urls": 68,
+          "cache_finalize_publish": 1,
+          "cache_flush_upload": 1,
+          "cache_rollups_ingest": 13,
+          "cache_session_evidence_confirm": 1,
+          "cache_session_evidence_prepare": 1,
+          "oci_blob_upload": 1,
+          "oci_blob_upload_batch": 1,
+          "oci_blob_upload_plan": 1,
+          "oci_blob_upload_start": 1,
+          "oci_blob_writethrough_handoff": 1
+        },
+        "retry_count_by_operation": {
+          "cache_blobs_check": 0,
+          "cache_blobs_commit": 0,
+          "cache_blobs_download_urls": 0,
+          "cache_blobs_upload_urls": 0,
+          "cache_finalize_publish": 0,
+          "cache_flush_upload": 0,
+          "cache_rollups_ingest": 0,
+          "cache_session_evidence_confirm": 0,
+          "cache_session_evidence_prepare": 0,
+          "oci_blob_upload": 0,
+          "oci_blob_upload_batch": 0,
+          "oci_blob_upload_plan": 0,
+          "oci_blob_upload_start": 0,
+          "oci_blob_writethrough_handoff": 0
+        },
+        "total_error_count": 0,
+        "total_request_count": 156,
+        "total_retry_count": 0
+      },
+      "storage": {
+        "body_duration_ms": 471,
+        "body_duration_ms_p50": 0,
+        "body_duration_ms_p90": 1000,
+        "body_duration_ms_p95": 5000,
+        "body_duration_ms_p99": 20000,
+        "body_duration_ms_sum": 24065,
+        "body_idle_timeout_count": 0,
+        "body_read_throughput_mbps": 615.25,
+        "bytes": 1850749551,
+        "client_send_count": 0,
+        "client_send_duration_ms_sum": 0,
+        "client_send_timeout_count": 0,
+        "delivery": "direct",
+        "delivery_counts": {
+          "direct": 51
+        },
+        "direction": "download",
+        "error_count": 0,
+        "fallback_count": 0,
+        "object_kind": "oci_blob",
+        "object_size_band": "small",
+        "object_size_band_bytes": {
+          "large": 316224326,
+          "medium": 352406017,
+          "small": 32756941,
+          "xlarge": 1149362267
+        },
+        "object_size_band_counts": {
+          "large": 2,
+          "medium": 10,
+          "small": 38,
+          "xlarge": 1
+        },
+        "oci_engine_cache_promotion_count": 88,
+        "oci_engine_cache_promotion_duration_ms": 47,
+        "oci_engine_local_spool_bytes": 1850749551,
+        "oci_engine_local_spool_write_duration_ms": 1079,
+        "oci_engine_storage_delivery": "direct",
+        "oci_engine_storage_delivery_count": 51,
+        "oci_engine_storage_delivery_direct_count": 51,
+        "oci_engine_storage_get_body_duration_ms": 24065,
+        "oci_engine_storage_get_body_duration_ms_p50": 0,
+        "oci_engine_storage_get_body_duration_ms_p90": 1000,
+        "oci_engine_storage_get_body_duration_ms_p95": 5000,
+        "oci_engine_storage_get_body_duration_ms_p99": 20000,
+        "oci_engine_storage_get_bytes": 1850749551,
+        "oci_engine_storage_get_count": 51,
+        "oci_engine_storage_get_task_duration_ms": 14615,
+        "oci_engine_storage_get_task_duration_ms_p50": 0,
+        "oci_engine_storage_get_task_duration_ms_p90": 1000,
+        "oci_engine_storage_get_task_duration_ms_p95": 2000,
+        "oci_engine_storage_get_task_duration_ms_p99": 10000,
+        "oci_engine_storage_get_transfer_duration_us": 24062213,
+        "oci_engine_storage_get_ttfb_ms": 9408,
+        "oci_engine_storage_get_ttfb_ms_p50": 200,
+        "oci_engine_storage_get_ttfb_ms_p90": 500,
+        "oci_engine_storage_get_ttfb_ms_p95": 500,
+        "oci_engine_storage_get_ttfb_ms_p99": 1000,
+        "oci_engine_storage_object_size_band": "small",
+        "oci_engine_storage_object_size_band_count": 38,
+        "oci_engine_storage_object_size_band_large_bytes": 316224326,
+        "oci_engine_storage_object_size_band_large_count": 2,
+        "oci_engine_storage_object_size_band_medium_bytes": 352406017,
+        "oci_engine_storage_object_size_band_medium_count": 10,
+        "oci_engine_storage_object_size_band_small_bytes": 32756941,
+        "oci_engine_storage_object_size_band_small_count": 38,
+        "oci_engine_storage_object_size_band_xlarge_bytes": 1149362267,
+        "oci_engine_storage_object_size_band_xlarge_count": 1,
+        "oci_engine_storage_probe_bytes": 99020607,
+        "oci_engine_storage_probe_count": 23,
+        "oci_engine_storage_probe_duration_ms": 2007,
+        "oci_engine_storage_probe_enabled_count": 62,
+        "oci_engine_storage_probe_setup_count": 62,
+        "oci_engine_storage_put_already_present_count": 86,
+        "oci_engine_storage_put_blob_count": 1,
+        "oci_engine_storage_put_bytes": 99108,
+        "oci_engine_storage_put_count": 2,
+        "oci_engine_storage_put_duration_ms": 413,
+        "oci_engine_storage_put_header_regions": "usa",
+        "oci_engine_storage_put_header_regions_count": 2,
+        "oci_engine_storage_put_location_policy": "multi_region",
+        "oci_engine_storage_put_location_policy_count": 2,
+        "oci_engine_storage_put_requested_regions": "usa",
+        "oci_engine_storage_put_requested_regions_count": 2,
+        "oci_engine_storage_put_synced_regions": "usa",
+        "oci_engine_storage_put_synced_regions_count": 2,
+        "oci_engine_storage_range_rescue_bytes": 1465424039,
+        "oci_engine_storage_range_rescue_completed_count": 3,
+        "oci_engine_storage_range_rescue_duration_ms": 19825,
+        "oci_engine_storage_range_rescue_segment_count": 11,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p50": 2000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p90": 5000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p95": 10000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p99": 10000,
+        "oci_engine_storage_range_rescue_started_count": 3,
+        "oci_engine_storage_ranged_default_started_count": 3,
+        "oci_engine_storage_region": "ord1",
+        "oci_engine_storage_region_count": 51,
+        "oci_engine_storage_source": "origin",
+        "oci_engine_storage_source_count": 51,
+        "oci_engine_storage_source_origin_count": 51,
+        "read_outcome": "ok",
+        "region": "ord1",
+        "request_count": 51,
+        "retry_count": 0,
+        "source": "origin",
+        "source_counts": {
+          "origin": 51
+        },
+        "task_duration_ms": 286,
+        "task_duration_ms_p50": 0,
+        "task_duration_ms_p90": 1000,
+        "task_duration_ms_p95": 2000,
+        "task_duration_ms_p99": 10000,
+        "task_duration_ms_sum": 14615,
+        "throughput_basis": "transfer_elapsed",
+        "throughput_mbps": 615.3214755434174,
+        "timeout_count": 0,
+        "transfer_duration_us_sum": 24062213,
+        "ttfb_ms": 184,
+        "ttfb_ms_p50": 200,
+        "ttfb_ms_p90": 500,
+        "ttfb_ms_p95": 500,
+        "ttfb_ms_p99": 1000,
+        "ttfb_ms_sum": 9408,
+        "write": {
+          "already_present_count": 86,
+          "blob_count": 1,
+          "body_duration_ms": 413,
+          "body_duration_ms_sum": 413,
+          "bytes": 99108,
+          "direction": "upload",
+          "error_count": 0,
+          "header_regions": "usa",
+          "location_policy": "multi_region",
+          "object_kind": "oci_publish_artifact",
+          "request_count": 2,
+          "requested_regions": "usa",
+          "retry_count": 0,
+          "synced_regions": "usa",
+          "throughput_mbps": 1.92
+        },
+        "writethrough": {
+          "already_present_count": 5,
+          "blob_count": 36,
+          "bytes": 3396066814,
+          "direction": "upload",
+          "object_kind": "oci_blob_writethrough",
+          "request_count": 88
+        }
+      },
+      "lifecycle": {
+        "miss_reason_counts": {
+          "entry_missing": 7
+        },
+        "product_behavior_reason_counts": {
+          "negative_cache_hit": 3
+        },
+        "publication_drain_duration_ms": 0
+      },
+      "oci": {
+        "buildkit_enrichment": "export_uploaded_blobs",
+        "oci_body_local_bytes": 0,
+        "oci_body_local_duration_ms": 0,
+        "oci_body_local_hits": 0,
+        "oci_body_remote_bytes": 1850749551,
+        "oci_body_remote_duration_ms": 24057,
+        "oci_body_remote_fetches": 51,
+        "oci_engine_availability_bytes": 6266576700,
+        "oci_engine_availability_local_body_cache": 38,
+        "oci_engine_availability_manifest_reference_session": 1,
+        "oci_engine_availability_mounted_session": 12,
+        "oci_engine_availability_total": 87,
+        "oci_engine_availability_upload_session": 36,
+        "oci_engine_blob_head_duration_ms": 5554,
+        "oci_engine_blob_head_hits": 50,
+        "oci_engine_blob_head_misses": 1,
+        "oci_engine_blob_head_requests": 51,
+        "oci_engine_blob_local_reads": 51,
+        "oci_engine_blob_read_throughs": 51,
+        "oci_engine_blob_remote_fetched_bytes": 1850749551,
+        "oci_engine_blob_remote_reads": 51,
+        "oci_engine_blob_served_bytes": 3701499102,
+        "oci_engine_blob_writethrough_upload_already_present_count": 5,
+        "oci_engine_blob_writethrough_upload_blob_count": 36,
+        "oci_engine_blob_writethrough_upload_bytes": 3396066814,
+        "oci_engine_blob_writethrough_upload_request_count": 88,
+        "oci_engine_borrowed_upload_session_bytes": 1850699241,
+        "oci_engine_borrowed_upload_session_count": 50,
+        "oci_engine_buildkit_publish_canonical_rewrite_count": 1,
+        "oci_engine_buildkit_publish_canonical_rewrite_layers": 1,
+        "oci_engine_cache_promotion_count": 88,
+        "oci_engine_cache_promotion_duration_ms": 47,
+        "oci_engine_graph_descriptors": 87,
+        "oci_engine_graph_expansions": 1,
+        "oci_engine_local_spool_bytes": 1850749551,
+        "oci_engine_local_spool_write_duration_ms": 1079,
+        "oci_engine_miss_blob_locator": 1,
+        "oci_engine_miss_manifest": 6,
+        "oci_engine_negative_cache_hit_manifest_ref": 3,
+        "oci_engine_negative_cache_insert_blob_locator": 1,
+        "oci_engine_negative_cache_insert_manifest_ref": 3,
+        "oci_engine_publish_alias_count": 1,
+        "oci_engine_publish_alias_duration_ms": 0,
+        "oci_engine_publish_blobs_count": 1,
+        "oci_engine_publish_blobs_duration_ms": 1135,
+        "oci_engine_publish_confirm_count": 1,
+        "oci_engine_publish_confirm_duration_ms": 287,
+        "oci_engine_publish_pointer_count": 1,
+        "oci_engine_publish_pointer_duration_ms": 199,
+        "oci_engine_publish_save_count": 1,
+        "oci_engine_publish_save_duration_ms": 215,
+        "oci_engine_publish_total_count": 1,
+        "oci_engine_publish_total_duration_ms": 1839,
+        "oci_engine_storage_delivery": "direct",
+        "oci_engine_storage_delivery_count": 51,
+        "oci_engine_storage_delivery_direct_count": 51,
+        "oci_engine_storage_get_body_duration_ms": 24065,
+        "oci_engine_storage_get_body_duration_ms_p50": 0,
+        "oci_engine_storage_get_body_duration_ms_p90": 1000,
+        "oci_engine_storage_get_body_duration_ms_p95": 5000,
+        "oci_engine_storage_get_body_duration_ms_p99": 20000,
+        "oci_engine_storage_get_bytes": 1850749551,
+        "oci_engine_storage_get_count": 51,
+        "oci_engine_storage_get_task_duration_ms": 14615,
+        "oci_engine_storage_get_task_duration_ms_p50": 0,
+        "oci_engine_storage_get_task_duration_ms_p90": 1000,
+        "oci_engine_storage_get_task_duration_ms_p95": 2000,
+        "oci_engine_storage_get_task_duration_ms_p99": 10000,
+        "oci_engine_storage_get_transfer_duration_us": 24062213,
+        "oci_engine_storage_get_ttfb_ms": 9408,
+        "oci_engine_storage_get_ttfb_ms_p50": 200,
+        "oci_engine_storage_get_ttfb_ms_p90": 500,
+        "oci_engine_storage_get_ttfb_ms_p95": 500,
+        "oci_engine_storage_get_ttfb_ms_p99": 1000,
+        "oci_engine_storage_object_size_band": "small",
+        "oci_engine_storage_object_size_band_count": 38,
+        "oci_engine_storage_object_size_band_large_bytes": 316224326,
+        "oci_engine_storage_object_size_band_large_count": 2,
+        "oci_engine_storage_object_size_band_medium_bytes": 352406017,
+        "oci_engine_storage_object_size_band_medium_count": 10,
+        "oci_engine_storage_object_size_band_small_bytes": 32756941,
+        "oci_engine_storage_object_size_band_small_count": 38,
+        "oci_engine_storage_object_size_band_xlarge_bytes": 1149362267,
+        "oci_engine_storage_object_size_band_xlarge_count": 1,
+        "oci_engine_storage_probe_bytes": 99020607,
+        "oci_engine_storage_probe_count": 23,
+        "oci_engine_storage_probe_duration_ms": 2007,
+        "oci_engine_storage_probe_enabled_count": 62,
+        "oci_engine_storage_probe_setup_count": 62,
+        "oci_engine_storage_put_already_present_count": 86,
+        "oci_engine_storage_put_blob_count": 1,
+        "oci_engine_storage_put_bytes": 99108,
+        "oci_engine_storage_put_count": 2,
+        "oci_engine_storage_put_duration_ms": 413,
+        "oci_engine_storage_put_header_regions": "usa",
+        "oci_engine_storage_put_header_regions_count": 2,
+        "oci_engine_storage_put_location_policy": "multi_region",
+        "oci_engine_storage_put_location_policy_count": 2,
+        "oci_engine_storage_put_requested_regions": "usa",
+        "oci_engine_storage_put_requested_regions_count": 2,
+        "oci_engine_storage_put_synced_regions": "usa",
+        "oci_engine_storage_put_synced_regions_count": 2,
+        "oci_engine_storage_range_rescue_bytes": 1465424039,
+        "oci_engine_storage_range_rescue_completed_count": 3,
+        "oci_engine_storage_range_rescue_duration_ms": 19825,
+        "oci_engine_storage_range_rescue_segment_count": 11,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p50": 2000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p90": 5000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p95": 10000,
+        "oci_engine_storage_range_rescue_segment_duration_ms_p99": 10000,
+        "oci_engine_storage_range_rescue_started_count": 3,
+        "oci_engine_storage_ranged_default_started_count": 3,
+        "oci_engine_storage_region": "ord1",
+        "oci_engine_storage_region_count": 51,
+        "oci_engine_storage_source": "origin",
+        "oci_engine_storage_source_count": 51,
+        "oci_engine_storage_source_origin_count": 51,
+        "oci_engine_stream_through_bytes": 1850749551,
+        "oci_engine_stream_through_count": 51,
+        "oci_engine_upload_post_bytes": 4543459537,
+        "oci_engine_upload_post_duration_ms": 3471,
+        "oci_engine_upload_post_first_byte_observations": 40,
+        "oci_engine_upload_post_requests": 41,
+        "oci_engine_upload_put_bytes": 50312,
+        "oci_engine_upload_put_first_byte_observations": 1,
+        "oci_engine_upload_put_requests": 1,
+        "oci_negative_generation": 2
+      },
+      "startup_prefetch": {
+        "startup_prefetch_already_local": 0,
+        "startup_prefetch_average_blob_bytes": 0,
+        "startup_prefetch_cold_blobs": 0,
+        "startup_prefetch_concurrency": 0,
+        "startup_prefetch_concurrency_adjustment_count": 0,
+        "startup_prefetch_duration_ms": 0,
+        "startup_prefetch_failures": 0,
+        "startup_prefetch_final_concurrency": 0,
+        "startup_prefetch_hedge_wins": 0,
+        "startup_prefetch_hedges": 0,
+        "startup_prefetch_initial_concurrency": 0,
+        "startup_prefetch_inserted": 0,
+        "startup_prefetch_max_concurrency": 0,
+        "startup_prefetch_max_observed_concurrency": 0,
+        "startup_prefetch_oci_cold_blobs": 87,
+        "startup_prefetch_oci_duration_ms": 697,
+        "startup_prefetch_oci_failures": 3,
+        "startup_prefetch_oci_refs": 4,
+        "startup_prefetch_oci_total_unique_blobs": 87,
+        "startup_prefetch_retries": 0,
+        "startup_prefetch_target_blobs": 0,
+        "startup_prefetch_target_bytes": 0,
+        "startup_prefetch_total_unique_blobs": 0,
+        "startup_prefetch_url_missing": 0,
+        "startup_prefetch_url_resolved": 0
+      },
+      "kv_upload": {},
+      "singleflight": {
+        "singleflight_oci_blob_spool_leaders": 51,
+        "singleflight_oci_blob_spool_post_flight_local_hits": 51,
+        "singleflight_oci_manifest_leaders": 5
+      },
+      "kv_lookup": {},
+      "local_cache": {
+        "blob_read": {},
+        "blob_read_cache_bytes": 6266627010,
+        "blob_read_cache_max_bytes": 68719476736,
+        "blob_read_memory_cache_bytes": 0,
+        "blob_read_memory_cache_max_bytes": 0,
+        "kv_pack": {},
+        "oci_body": {
+          "oci_body_local_bytes": 0,
+          "oci_body_local_duration_ms": 0,
+          "oci_body_local_hits": 0,
+          "oci_body_remote_bytes": 1850749551,
+          "oci_body_remote_duration_ms": 24057,
+          "oci_body_remote_fetches": 51
+        }
+      },
+      "buildkit": {
+        "blob_head_duration_ms": 5554,
+        "blob_head_errors": 0,
+        "blob_head_hits": 50,
+        "blob_head_misses": 1,
+        "blob_head_requests": 51,
+        "buildkit_cache_backend": "boringcache",
+        "cache_graph": "buildkit-boringcache",
+        "cache_read_hits": 104,
+        "cache_read_misses": 4,
+        "cache_write_bytes": 4543539444,
+        "cache_write_count": 42,
+        "cache_write_degraded_count": 0,
+        "canonical_rewrite_count": 1,
+        "canonical_rewrite_layers": 1,
+        "local_body_bytes": 0,
+        "local_body_hits": 0,
+        "mount_accepted": 0,
+        "mount_attempts": 0,
+        "mount_created": 0,
+        "mount_remote_error": 0,
+        "mount_remote_locator": 0,
+        "mount_remote_miss": 0,
+        "mountcache": {
+          "archive_tags": [],
+          "byte_cap": 8192,
+          "cache_ids": [],
+          "configure_events": 9,
+          "configured": false,
+          "emitted_archive_tags": 0,
+          "emitted_cache_ids": 0,
+          "emitted_samples": 0,
+          "failed_mounts": 0,
+          "failures": [],
+          "hydrate_compressed_bytes": 0,
+          "hydrate_download_ms": 0,
+          "hydrate_errors": 0,
+          "hydrate_extract_ms": 0,
+          "hydrate_hits": 0,
+          "hydrate_miss_all": 0,
+          "hydrate_misses": 0,
+          "hydrate_requests": 0,
+          "hydrate_skips": 0,
+          "hydrate_spool_ms": 0,
+          "hydrate_total_ms": 0,
+          "plans": 0,
+          "prewarm_compressed_bytes": 0,
+          "prewarm_errors": 0,
+          "prewarm_misses": 0,
+          "prewarm_reason_counts": {},
+          "prewarm_staged": 0,
+          "prewarm_started": 0,
+          "publish_archive_built": 0,
+          "publish_archive_ms": 0,
+          "publish_compressed_bytes": 0,
+          "publish_done": 0,
+          "publish_encoded_bytes": 0,
+          "publish_errors": 0,
+          "publish_marks": 0,
+          "publish_skip_reason_counts": {},
+          "publish_skips": 0,
+          "publish_total_ms": 0,
+          "publish_transferred_bytes": 0,
+          "publish_upload_ms": 0,
+          "samples": [],
+          "schema_version": "buildkit_mountcache.v1",
+          "skipped_unsafe_symlinks": 0,
+          "source": "managed_buildkit_trace",
+          "total_archive_tags": 0,
+          "total_cache_ids": 0,
+          "total_samples": 0,
+          "transfer_counts": {},
+          "truncated": false,
+          "worker_exits": 0,
+          "worker_outcome_counts": {},
+          "worker_result_counts": {},
+          "worker_timeouts": 0,
+          "write_tracking_changed": 0,
+          "write_tracking_complete": 0,
+          "write_tracking_unreliable": 0
+        },
+        "prewarm": {
+          "body_active": 0,
+          "body_active_max": 1,
+          "body_backlog_reliefs": 0,
+          "body_downshifts": 0,
+          "body_max_seconds": 0.0,
+          "body_phase": "image-output",
+          "body_prepared": 45,
+          "body_scaleups": 0,
+          "body_slots_current": 1,
+          "body_slots_max": 8,
+          "body_spool": {
+            "bytes": 0,
+            "files": 0,
+            "free_disk_bytes": 69285904384,
+            "free_disk_floor_bytes": 268435456,
+            "limit_bytes": 2147483648,
+            "limit_files": 64,
+            "observed_at": "2027-01-02T06:05:47.712504338Z",
+            "peak_bytes": 2147483648,
+            "peak_files": 5,
+            "scope": "daemon",
+            "skip_reason": "bytes",
+            "skipped_bodies": 1
+          },
+          "body_time_seconds": 119.7,
+          "body_wait_max_seconds": 21.8,
+          "body_wait_seconds": 82.0,
+          "cache_only_transitions": 0,
+          "canceled": 0,
+          "committed_bodies": 42,
+          "cpu_pressure_seconds": 46.0,
+          "daemon_rss_peak_bytes": 705429504,
+          "deferred": 48,
+          "dropped": 0,
+          "failed": 0,
+          "image_output_overlap_seconds": 0.2,
+          "io_pressure_seconds": 121.0,
+          "max_queue_depth": 4,
+          "memory_headroom_min_bytes": 2176036864,
+          "memory_limited_seconds": 22.0,
+          "memory_pressure_seconds": 18.0,
+          "memory_samples": 619,
+          "observed_summaries": 1,
+          "owned_bodies": 83,
+          "owned_body_bytes": 7939486627,
+          "owned_body_max": 1147432543,
+          "owned_body_skipped": 1,
+          "prepared": 0,
+          "queue_depth": 0,
+          "queued": 87,
+          "remote_probe_failed": 0,
+          "remote_probe_misses": 0,
+          "remote_reuse_bytes": 1850699241,
+          "remote_reuse_hits": 50,
+          "resolve_max_seconds": 0.0,
+          "resolve_time_seconds": 0.3,
+          "resolved": 0,
+          "resource_admission": {
+            "cache_upload": {
+              "active": 0,
+              "active_peak": 2,
+              "cpu_pressure": "unknown",
+              "cpu_pressure_seconds": 0,
+              "daemon_rss_peak_bytes": 671858688,
+              "io_pressure": "unknown",
+              "io_pressure_seconds": 0,
+              "limit": 7,
+              "max": 8,
+              "memory_headroom_min_bytes": 14602829824,
+              "memory_limited_seconds": 8,
+              "memory_pressure": "low",
+              "memory_pressure_seconds": 3,
+              "observed_at": "2027-01-02T06:05:47.70771298Z",
+              "queued": 0,
+              "scope": "daemon",
+              "wait_ms": 1364
+            },
+            "cache_work": {
+              "active": 0,
+              "active_peak": 1,
+              "cpu_pressure": "high",
+              "cpu_pressure_seconds": 46.993843423,
+              "daemon_rss_peak_bytes": 681955328,
+              "io_pressure": "very_high",
+              "io_pressure_seconds": 124.988900267,
+              "limit": 1,
+              "max": 8,
+              "memory_headroom_min_bytes": 13517230080,
+              "memory_limited_seconds": 46.997176418,
+              "memory_pressure": "low",
+              "memory_pressure_seconds": 17.999110878,
+              "observed_at": "2027-01-02T06:05:47.691141545Z",
+              "queued": 0,
+              "scope": "daemon",
+              "wait_ms": 0
+            }
+          },
+          "reused": 0,
+          "schema_version": "buildkit_prewarm_counters.v1",
+          "shared_upload_reused": 67,
+          "shared_upload_reused_bytes": 9169695350,
+          "shared_upload_waits": 67,
+          "slot_limit_max": 1,
+          "slot_limit_min": 1,
+          "source": "managed_buildkit_progress",
+          "upload_max_seconds": 0.8,
+          "upload_time_seconds": 4.9,
+          "uploaded": 1,
+          "workers_current": 24,
+          "workers_max": 24
+        },
+        "remote_body_bytes": 1850749551,
+        "remote_body_duration_ms": 24057,
+        "remote_body_fetches": 51,
+        "run_classification": "export_uploaded_blobs",
+        "schema_version": "buildkit_proxy_evidence.v1",
+        "storage_body_duration_ms": 24065,
+        "storage_body_idle_timeouts": 0,
+        "storage_client_send_count": 0,
+        "storage_client_send_duration_ms": 0,
+        "storage_client_send_timeouts": 0,
+        "storage_download_bytes": 1850749551,
+        "storage_task_duration_ms": 14615,
+        "storage_upload_already_present_count": 86,
+        "storage_upload_blob_count": 1,
+        "storage_upload_bytes": 99108,
+        "storage_upload_duration_ms": 413,
+        "storage_upload_error_count": 0,
+        "storage_upload_header_regions": "usa",
+        "storage_upload_location_policy": "multi_region",
+        "storage_upload_requested_regions": "usa",
+        "storage_upload_requests": 2,
+        "storage_upload_retry_count": 0,
+        "storage_upload_synced_regions": "usa",
+        "storage_writethrough_upload_bytes": 3396066814,
+        "upload_body_aborts": 0,
+        "upload_body_bytes": 4543509849,
+        "upload_duration_ms": 3471,
+        "upload_first_byte_latency_ms": 0,
+        "upload_first_byte_observations": 41,
+        "upload_patch_bytes": 0,
+        "upload_post_bytes": 4543459537,
+        "upload_put_bytes": 50312,
+        "upload_requests": 42,
+        "vertex_spans": {
+          "byte_cap": 32768,
+          "cached_count": 40,
+          "cached_duration_ms": 7174,
+          "cap": 512,
+          "duplicate_records_dropped": 97,
+          "emitted_spans": 54,
+          "error_count": 0,
+          "executed_count": 57,
+          "executed_duration_ms": 564238,
+          "identity_confidence": "vertex_digest",
+          "load_duration_ms": 80818,
+          "loaded_count": 5,
+          "raw_span_records": 194,
+          "schema_version": "buildkit_vertex_spans.v1",
+          "source": "managed_buildkit_trace",
+          "sum_duration_ms": 571412,
+          "top_scope": "all_observed_spans",
+          "total_spans": 97,
+          "truncated": true,
+          "units_in": "unit_evidence"
+        },
+        "vertex_timing": {
+          "command_succeeded": true,
+          "schema_version": "buildkit_vertex_timing.v1",
+          "status": "reported"
+        }
+      },
+      "unit_evidence": {
+        "capabilities": {
+          "cache_source": false,
+          "critical_path": true,
+          "dependencies": true,
+          "execution_reasons": true,
+          "scheduling": false,
+          "unit_identity": true,
+          "unit_outcome": true,
+          "unit_timing": true
+        },
+        "collection_state": "reported",
+        "counts": {
+          "cached": 40,
+          "executed": 57,
+          "failed": 0,
+          "observed": 97,
+          "scope": "vertices"
+        },
+        "critical_path": {
+          "completed_at_ms": 1798869796871,
+          "ready_gap_ms": 31586,
+          "source": "buildkit_vertex_inputs",
+          "started_at_ms": 1798869329840,
+          "truncated": false,
+          "unit_count": 27,
+          "unit_duration_ms": 435445,
+          "units": [
+            {
+              "duration_ms": 8,
+              "id": "sha256:a70baa64e7ab3325df774a6b7ada60ac7a398c6788eaf29f82322c21219fb44c",
+              "label": "[sourcemap-upload 1/4] FROM docker.io/library/node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d1543"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:414dc71068e680b0e5b4b9c4bce8b646930683f825220183515df8f19176c68d",
+              "label": "[sourcemap-upload 2/4] WORKDIR /code"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:f02155ca9fb3add35d062d2114e5bb76e9148a75918b3c4d6f38e788c818a9de",
+              "label": "[node-base 3/4] COPY package.json ./"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:84425945d844027b98d34279292c8dc7147972861dfe05b001bb5440f810e119",
+              "label": "[node-base 4/4] RUN corepack enable && corepack install"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:85c12046f3ee1f93918872181d17143710913f3c7af97f113865f34296f55a34",
+              "label": "[node-scripts-build 1/9] COPY turbo.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json ./"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:8e564dbd574ffdf7ba6f224416a89029814de208d029737f315333240134d98c",
+              "label": "[frontend-build  2/16] COPY frontend/package.json frontend/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:4aeb52f8013be7016e602c4fa8b38bbccb49ca1d6c3bba8fad398b9ee12382b3",
+              "label": "[frontend-build  3/16] COPY frontend/bin/ frontend/bin/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:5c6156b7b6c4d3478bd3c009a1923928fd2adbf87a6321159b52da446ee5dcc0",
+              "label": "[frontend-build  4/16] COPY bin/ bin/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:bf1f5e9bdfd6d75e77c5abea40d5f10e8521761f8d8d6a024b490e162f469448",
+              "label": "[frontend-build  5/16] COPY patches/ patches/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:52b50abc817c7414749c3facfb1945923d8439301f094c76cb0683bec3be7332",
+              "label": "[frontend-build  6/16] COPY common/hogvm/typescript/ common/hogvm/typescript/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:d9f2fc466cb3f8dfaea9c5383617b1c042e07051c8a05f517e3351b4e45c730b",
+              "label": "[frontend-build  7/16] COPY common/esbuilder/ common/esbuilder/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:05a7d2d583f720d31dabc72e9ea20d283e98f93abcd3e132b26c9eb56be5c133",
+              "label": "[frontend-build  8/16] COPY common/replay-shared/ common/replay-shared/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:2af529afad701364a5cbf9f04c4611088a71125fb59dc0a7bd09de03dcddd92b",
+              "label": "[frontend-build  9/16] COPY common/tailwind/ common/tailwind/"
+            },
+            {
+              "duration_ms": 0,
+              "id": "sha256:0b4b574d875fa2f8f0bae180c6d1f79890860c60fdea3b23450b20d34c177924",
+              "label": "[frontend-build 10/16] COPY packages/quill/ packages/quill/"
+            },
+            {
+              "duration_ms": 260,
+              "id": "sha256:2e0e1a5827426dc0e9df62a3e899a5139a3aab91e3b2a304514a1ee7cc8e9f3d",
+              "label": "[frontend-build 11/16] COPY packages/llm-normalizer/ packages/llm-normalizer/"
+            },
+            {
+              "duration_ms": 30487,
+              "id": "sha256:886f450f9f8a11edca1b1cf494b3194c8538600694a93ad4e34e89249c2ccb62",
+              "label": "[frontend-build 12/16] COPY products/ products/"
+            },
+            {
+              "duration_ms": 2123,
+              "id": "sha256:c1bbaa2e8888f29c34c47d9f258cf8fc88731c32949f2956ff33e7af98f18af6",
+              "label": "[frontend-build 13/16] COPY docs/onboarding/ docs/onboarding/"
+            },
+            {
+              "duration_ms": 38870,
+              "id": "sha256:07040f5734a7e9112c14afecd40fb0f23164a91908b367a7c6dc1e56fbe5709b",
+              "label": "[frontend-build 14/16] RUN --mount=type=cache,id=pnpm,target=/tmp/pnpm-store-v24     CI=1 pnpm --filter=@posthog/fronten"
+            },
+            {
+              "duration_ms": 3963,
+              "id": "sha256:8eb9d0186592c7832363a988921d5af8582844c805cf083fb8678b7590e3f59a",
+              "label": "[frontend-build 15/16] COPY frontend/ frontend/"
+            },
+            {
+              "duration_ms": 101967,
+              "id": "sha256:c301decab68538ffa3bda9f414b8c1d028dbf9341861586c73c7f2b9975d729f",
+              "label": "[frontend-build 16/16] RUN bin/turbo --filter=@posthog/frontend build"
+            },
+            {
+              "duration_ms": 12093,
+              "id": "sha256:4900baf0958c01da41f774c848b1f085428867485a8e343780d2fb3843dc2959",
+              "label": "[sourcemap-upload 3/4] COPY --from=frontend-build /code/frontend/dist /code/frontend/dist"
+            },
+            {
+              "duration_ms": 91,
+              "id": "sha256:0d78fef28daa5821fb955800179c359f5a708f367c357f530ea6168997107428",
+              "label": "[sourcemap-upload 4/4] RUN --mount=type=secret,id=posthog_upload_sourcemaps_cli_api_key     if (         [ -f /run/secre"
+            },
+            {
+              "duration_ms": 10240,
+              "id": "sha256:023553928dac468a3ffaba2a7b69326b64c88308d9e920c9de01f76296911c8e",
+              "label": "[posthog-build 14/18] COPY --from=sourcemap-upload /code/frontend/dist /code/frontend/dist"
+            },
+            {
+              "duration_ms": 47,
+              "id": "sha256:1ef6eb49c61dc2f862984324b53cff1562fcbcddfcb132dfa9fc35ebbb267d1c",
+              "label": "[posthog-build 15/18] COPY --from=frontend-build /code/frontend/src/products.json /code/frontend/src/products.json"
+            },
+            {
+              "duration_ms": 235008,
+              "id": "sha256:aa5b29cd2f6a88159a02eeb187ff8ebe9195fd8a552595ea99c120737ff9d72a",
+              "label": "[posthog-build 16/18] RUN SKIP_SERVICE_VERSION_REQUIREMENTS=1 STATIC_COLLECTION=1 DATABASE_URL='postgres:///' REDIS_URL="
+            },
+            {
+              "duration_ms": 195,
+              "id": "sha256:02cc6dd90a24631b89169a128c5abb7a524262087eede44d730946f7a7a2f102",
+              "label": "[posthog-build 17/18] COPY --from=sourcemap-upload /tmp/.sourcemaps-status /tmp/.sourcemaps-status"
+            },
+            {
+              "duration_ms": 93,
+              "id": "sha256:8884b83a8bc9177b32e379c702176b43519061ba1303957c80f7b3112bf35d91",
+              "label": "[posthog-build 18/18] RUN if [ \"$(cat /tmp/.sourcemaps-status)\" = uploaded ]; then         echo \"sourcemaps uploaded — s"
+            }
+          ]
+        },
+        "ranking_scope": "all_observed_units",
+        "schema_version": "unit_evidence.v1",
+        "source": "managed_buildkit_trace",
+        "tool": "buildkit",
+        "truncated": true,
+        "unit_kind": "vertex",
+        "units": [
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 1,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869796580,
+            "critical_path": true,
+            "duration_ms": 235007,
+            "id": "sha256:aa5b29cd2f6a88159a02eeb187ff8ebe9195fd8a552595ea99c120737ff9d72a",
+            "key": "aa5b29cd2f6a88159a02eeb187ff8ebe9195fd8a552595ea99c120737ff9d72a",
+            "label": "[posthog-build 16/18] RUN SKIP_SERVICE_VERSION_REQUIREMENTS=1 STATIC_COLLECTION=1 DATABASE_URL='postgres:///' REDIS_URL=",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869561572,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 1,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869536660,
+            "critical_path": true,
+            "duration_ms": 101967,
+            "id": "sha256:c301decab68538ffa3bda9f414b8c1d028dbf9341861586c73c7f2b9975d729f",
+            "key": "c301decab68538ffa3bda9f414b8c1d028dbf9341861586c73c7f2b9975d729f",
+            "label": "[frontend-build 16/16] RUN bin/turbo --filter=@posthog/frontend build",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869434693,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "dependency_count": 2,
+              "load_duration_ms": 39767
+            },
+            "cache_source": "unknown",
+            "completed_at_ms": 1798869336598,
+            "duration_ms": 229,
+            "id": "sha256:0994e34919cddd2f9825a8ec5b98b901cab952d3c3df7ae32d9038ef18b03c04",
+            "key": "0994e34919cddd2f9825a8ec5b98b901cab952d3c3df7ae32d9038ef18b03c04",
+            "label": "[posthog-build 11/18] COPY posthog posthog/",
+            "started_at_ms": 1798869336369,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 1,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869429723,
+            "critical_path": true,
+            "duration_ms": 38869,
+            "id": "sha256:07040f5734a7e9112c14afecd40fb0f23164a91908b367a7c6dc1e56fbe5709b",
+            "key": "07040f5734a7e9112c14afecd40fb0f23164a91908b367a7c6dc1e56fbe5709b",
+            "label": "[frontend-build 14/16] RUN --mount=type=cache,id=pnpm,target=/tmp/pnpm-store-v24     CI=1 pnpm --filter=@posthog/fronten",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869390853,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869388537,
+            "critical_path": true,
+            "duration_ms": 30486,
+            "id": "sha256:886f450f9f8a11edca1b1cf494b3194c8538600694a93ad4e34e89249c2ccb62",
+            "key": "886f450f9f8a11edca1b1cf494b3194c8538600694a93ad4e34e89249c2ccb62",
+            "label": "[frontend-build 12/16] COPY products/ products/",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869358050,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "dependency_count": 2,
+              "load_duration_ms": 21379
+            },
+            "cache_source": "unknown",
+            "completed_at_ms": 1798869336659,
+            "critical_path": true,
+            "duration_ms": 260,
+            "id": "sha256:2e0e1a5827426dc0e9df62a3e899a5139a3aab91e3b2a304514a1ee7cc8e9f3d",
+            "key": "2e0e1a5827426dc0e9df62a3e899a5139a3aab91e3b2a304514a1ee7cc8e9f3d",
+            "label": "[frontend-build 11/16] COPY packages/llm-normalizer/ packages/llm-normalizer/",
+            "started_at_ms": 1798869336399,
+            "state": "cached"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869390851,
+            "duration_ms": 14477,
+            "id": "sha256:e9838b550fe39c8326c577587f359d43006dfa0c93e89a8406df3270fa129aaf",
+            "key": "e9838b550fe39c8326c577587f359d43006dfa0c93e89a8406df3270fa129aaf",
+            "label": "[posthog-build 12/18] COPY products/ products/",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869376373,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869550072,
+            "critical_path": true,
+            "duration_ms": 12093,
+            "id": "sha256:4900baf0958c01da41f774c848b1f085428867485a8e343780d2fb3843dc2959",
+            "key": "4900baf0958c01da41f774c848b1f085428867485a8e343780d2fb3843dc2959",
+            "label": "[sourcemap-upload 3/4] COPY --from=frontend-build /code/frontend/dist /code/frontend/dist",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869537979,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869561523,
+            "critical_path": true,
+            "duration_ms": 10240,
+            "id": "sha256:023553928dac468a3ffaba2a7b69326b64c88308d9e920c9de01f76296911c8e",
+            "key": "023553928dac468a3ffaba2a7b69326b64c88308d9e920c9de01f76296911c8e",
+            "label": "[posthog-build 14/18] COPY --from=sourcemap-upload /code/frontend/dist /code/frontend/dist",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869551283,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869434691,
+            "critical_path": true,
+            "duration_ms": 3962,
+            "id": "sha256:8eb9d0186592c7832363a988921d5af8582844c805cf083fb8678b7590e3f59a",
+            "key": "8eb9d0186592c7832363a988921d5af8582844c805cf083fb8678b7590e3f59a",
+            "label": "[frontend-build 15/16] COPY frontend/ frontend/",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869430728,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869390852,
+            "critical_path": true,
+            "duration_ms": 2122,
+            "id": "sha256:c1bbaa2e8888f29c34c47d9f258cf8fc88731c32949f2956ff33e7af98f18af6",
+            "key": "c1bbaa2e8888f29c34c47d9f258cf8fc88731c32949f2956ff33e7af98f18af6",
+            "label": "[frontend-build 13/16] COPY docs/onboarding/ docs/onboarding/",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869388729,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329823,
+            "duration_ms": 678,
+            "id": "sha256:9d9cb84e0510cc41bdc6be8b2b1e0ded0fcdb14b16c4f357c502480cc40f20b9",
+            "key": "9d9cb84e0510cc41bdc6be8b2b1e0ded0fcdb14b16c4f357c502480cc40f20b9",
+            "label": "[internal] load metadata for docker.io/library/node:24.13.0-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d154",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329145,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329758,
+            "duration_ms": 613,
+            "id": "sha256:5642dfc6649e80048641ba3b6bd9b1c06c21d62462def594931ef4fedd68f086",
+            "key": "5642dfc6649e80048641ba3b6bd9b1c06c21d62462def594931ef4fedd68f086",
+            "label": "[internal] load metadata for docker.io/library/node:24.13.0-bookworm-slim",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329145,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329740,
+            "duration_ms": 594,
+            "id": "sha256:e06376676dc67f5d8f3f3e34614b1c25da2bebd883b7ebb18eb0018cdd30affd",
+            "key": "e06376676dc67f5d8f3f3e34614b1c25da2bebd883b7ebb18eb0018cdd30affd",
+            "label": "[internal] load metadata for docker.io/library/python:3.14.7-slim-bookworm@sha256:9ab8d9c8514b44f90cf0029dd42fdd7e9e211e",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329145,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329659,
+            "duration_ms": 514,
+            "id": "sha256:7f62c2751522512f5590acd8896f004674351b86a155722f273a3c098d42dd20",
+            "key": "7f62c2751522512f5590acd8896f004674351b86a155722f273a3c098d42dd20",
+            "label": "[internal] load metadata for docker.io/library/debian:bookworm-slim",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329144,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329616,
+            "duration_ms": 471,
+            "id": "sha256:b36cd59702f91b5175cd650144d8bef7f052e90728ccbc9f8c8b381f64472619",
+            "key": "b36cd59702f91b5175cd650144d8bef7f052e90728ccbc9f8c8b381f64472619",
+            "label": "[internal] load metadata for ghcr.io/astral-sh/uv:0.12.13",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329144,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869391371,
+            "duration_ms": 369,
+            "id": "sha256:1cc9501b8bd2f3c4b2f12d6f3a18a5395725ea4b1f5493343edbab5f77f1cfe9",
+            "key": "1cc9501b8bd2f3c4b2f12d6f3a18a5395725ea4b1f5493343edbab5f77f1cfe9",
+            "label": "[posthog-build 13/18] COPY ee ee/",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869391001,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 2,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869796776,
+            "critical_path": true,
+            "duration_ms": 195,
+            "id": "sha256:02cc6dd90a24631b89169a128c5abb7a524262087eede44d730946f7a7a2f102",
+            "key": "02cc6dd90a24631b89169a128c5abb7a524262087eede44d730946f7a7a2f102",
+            "label": "[posthog-build 17/18] COPY --from=sourcemap-upload /tmp/.sourcemaps-status /tmp/.sourcemaps-status",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869796581,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869329972,
+            "duration_ms": 136,
+            "id": "sha256:2fee3cec0adc6d105249a7c47923cdea38f5cb9e5222a577f8d39380ce80b192",
+            "key": "2fee3cec0adc6d105249a7c47923cdea38f5cb9e5222a577f8d39380ce80b192",
+            "label": "importing cache manifest from boringcache:16438282497680025162",
+            "reasons": [
+              "frontier_miss"
+            ],
+            "started_at_ms": 1798869329836,
+            "state": "executed"
+          },
+          {
+            "attributes": {
+              "attribution_confidence": "high",
+              "dependency_count": 1,
+              "miss_frontier": [
+                "[internal] load build context"
+              ],
+              "miss_status": "observed_execution"
+            },
+            "completed_at_ms": 1798869796871,
+            "critical_path": true,
+            "duration_ms": 93,
+            "id": "sha256:8884b83a8bc9177b32e379c702176b43519061ba1303957c80f7b3112bf35d91",
+            "key": "8884b83a8bc9177b32e379c702176b43519061ba1303957c80f7b3112bf35d91",
+            "label": "[posthog-build 18/18] RUN if [ \"$(cat /tmp/.sourcemaps-status)\" = uploaded ]; then         echo \"sourcemaps uploaded — s",
+            "reasons": [
+              "upstream_unit_missed"
+            ],
+            "started_at_ms": 1798869796778,
+            "state": "executed"
+          }
+        ]
+      },
+      "classification": {
+        "bottleneck": {
+          "adapter": "oci",
+          "candidates": [
+            {
+              "confidence": "medium",
+              "evidence": {
+                "duration_ms": 639184,
+                "executed_unit_count": 57,
+                "executed_unit_duration_ms": 564238,
+                "storage_body_duration_ms": 24065
+              },
+              "kind": "native_tool_work",
+              "summary": "Executed native tool work exceeded cache storage transfer time."
+            },
+            {
+              "confidence": "low",
+              "evidence": {
+                "bytes_read": 3701537568,
+                "hit_rate": 96.3,
+                "hits": 104,
+                "misses": 4
+              },
+              "kind": "cache_miss_quality",
+              "summary": "The wrapped tool asked for cache keys that were not available in the published cache tag."
+            }
+          ],
+          "evidence": {
+            "duration_ms": 639184,
+            "errors": 0,
+            "hit_rate": 96.3,
+            "hits": 104,
+            "misses": 4,
+            "write_degraded": 0,
+            "write_errors": 0,
+            "writes": 42
+          },
+          "primary_bottleneck": "native_tool_work",
+          "state": "bottleneck_detected"
+        },
+        "cache_key_lookup": {
+          "state": "not_applicable"
+        },
+        "cache_temperature": {
+          "errors": 0,
+          "hit_rate": 96.3,
+          "hits": 104,
+          "likely_reason": "stored_entry_or_blob_missing",
+          "misses": 4,
+          "state": "mostly_hot_with_misses",
+          "writes": 42
+        },
+        "issue_candidates": [],
+        "primary_bottleneck": "native_tool_work"
+      }
+    },
+    "automatic": {
+      "ok": true,
+      "tools": {
+        "oci": {
+          "hits": 104,
+          "misses": 4,
+          "writes": 42,
+          "errors": 0
+        }
+      },
+      "archives": {
+        "uv-cache": [
+          "miss",
+          "unused"
+        ],
+        "playwright-browsers": [
+          "miss",
+          "unused"
+        ],
+        "cargo-registry-cache": [
+          "miss",
+          "unused"
+        ],
+        "cargo-registry-index": [
+          "miss",
+          "unused"
+        ],
+        "cargo-git-db": [
+          "miss",
+          "unused"
+        ],
+        "go-mod-cache": [
+          "miss",
+          "unused"
+        ],
+        "golangci-lint": [
+          "miss",
+          "unused"
+        ],
+        "pip-cache": [
+          "miss",
+          "unused"
+        ]
+      },
+      "fresh": 0,
+      "hits": 104,
+      "misses": 4,
+      "writes": 42,
+      "errors": 0
+    }
+  },
+  "builder_setup": {
+    "seconds": 4.656,
+    "image_pull_seconds": 3.758,
+    "outcomes": [
+      "started"
+    ],
+    "timed": true
+  },
+  "observed": {
+    "machine": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cores": 4,
+      "memory_mb": 15983,
+      "activity": {
+        "scope": "host",
+        "interval_ms": 648345,
+        "cpu_busy_percent": 54.4,
+        "cpu_iowait_percent": 13.6,
+        "cpu_steal_percent": 0.0,
+        "disk_read_iops": 610.3,
+        "disk_write_iops": 759.5,
+        "disk_read_mib_s": 17.4,
+        "disk_write_mib_s": 74.4,
+        "disk_busy_percent": 42.7,
+        "disk_mean_in_flight": 20.8,
+        "cpu_pressure_percent": 31.3,
+        "memory_pressure_percent": 1.3,
+        "io_pressure_percent": 20.3
+      },
+      "disk_gb": 144,
+      "disk_free_gb": 64
+    },
+    "image_platform": "linux/amd64",
+    "image_publication": {
+      "tag": "ghcr.io/boringcache/benchmarks-posthog/docker-posthog-boringcache-automatic-github-rolling-2:865031c123941fe2a72905ab55cda0f86550533e",
+      "digest": "sha256:5c6cebdaf75beb8a8c9ad4471fb520065059a167eb67a9a5ff54769005aab7da"
+    }
+  },
+  "evidence": [
+    "boringcache-automatic-github-rolling-390-53256498074.boringcache.jsonl"
+  ],
+  "versions": {
+    "boringcache": "1.60.0"
+  },
+  "harness": {
+    "commit": "0dd58ed3e551d07d098733524c12028122471abc",
+    "timer": "restore, build, save; post-job saves in post_job_save_seconds"
+  },
+  "started_at": "2027-01-02T05:55:20Z",
+  "job_url": "https://github.com/boringcache/benchmarks/actions/runs/53256498074/job/164925799389",
+  "job_conclusion": "success",
+  "job_started_at": "2027-01-02T05:52:27Z",
+  "job_completed_at": "2027-01-02T06:06:14Z",
+  "queue_seconds": 2.0,
+  "job_seconds": 827.0,
+  "post_job_save_seconds": 0.453
+}
